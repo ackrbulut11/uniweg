@@ -129,3 +129,12 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 - **Üniversite seçildikten sonra üniversite ve program adı aranmaz.** Hit@5 21/32'den 26/32'ye çıktı; %90 hedefi tutmadı. İki soruluk sözlük eklemesi alınmadı, çünkü soruya bakılarak yazılmıştı.
 - **Yarım kalan LLM cevabı hata sayılır**, kaydedilmez.
 - **İsteğe bağlı alan** ("Programın durumu"), yokluğu onaylanınca listeden kalkar.
+
+## Yeni görünüm (2 Ocak 2027)
+
+- **Renkler şehir tabelasından:** gri, beyaz, siyah; sarı yalnızca vurgu.
+- **Keşfet ayrı bir sayfa**, listelerin yanında. Elek ve harita aynı denemeyi gösterir.
+- **Yağmur efekti yok.** Denendi, beğenilmedi.
+- **Denenen değerler kaydedilmez** ve profili değiştirmez.
+- **Haritada uydurma program yok.** Programı eklenmemiş şehir küçük kare olarak durur.
+- Ayrıntı: `docs/learning/14-explore-page.md`.

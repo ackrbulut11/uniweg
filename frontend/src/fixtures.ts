@@ -24,4 +24,10 @@ export const catalog: Catalog = {
       departments: [{ name: "Bilgisayar Mühendisliği", study_fields: ["computer_engineering"] }],
     },
   ],
+  cities: {
+    Würzburg: { lat: 49.79, lon: 9.95 },
+    Kiel: { lat: 54.32, lon: 10.14 },
+    Berlin: { lat: 52.52, lon: 13.4 },
+  },
+  university_cities: { "Uni A": "Würzburg", "Uni B": "Kiel" },
 };

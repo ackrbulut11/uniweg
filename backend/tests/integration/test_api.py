@@ -79,6 +79,12 @@ def test_degree_without_programs_gives_an_empty_list(api):
     assert counts == {"bachelor": 0, "master": 2, "doctorate": 0}
 
 
+def test_catalog_places_the_universities_on_the_map(api):
+    catalog = api.get("/api/catalog").json()
+    city = catalog["university_cities"]["Universität Würzburg"]
+    assert catalog["cities"][city] == {"lat": 49.79, "lon": 9.95}
+
+
 def test_profile_is_neither_logged_nor_stored(api, conn, caplog):
     caplog.set_level(logging.DEBUG)
     marker = 417  # a number that occurs nowhere else

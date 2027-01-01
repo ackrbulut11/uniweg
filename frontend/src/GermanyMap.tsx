@@ -1,0 +1,72 @@
+import { useLayoutEffect, useRef, useState } from "react";
+import { outlinePath, placeSigns, townPoint, type Town } from "./map";
+
+export interface TownSign extends Town {
+  count: number; // 0: nothing here fits
+  label: string; // the full sentence, for screen readers and as a tooltip
+}
+
+interface Props {
+  signs: TownSign[];
+  others: Town[]; // towns without a recorded program
+  selected: string | null;
+  onSelect: (town: string) => void;
+}
+
+/** The width of an element, also after the window changes. */
+function useWidth(fallback: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(fallback);
+  useLayoutEffect(() => {
+    const measure = () => setWidth(ref.current?.clientWidth || fallback);
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [fallback]);
+  return [ref, width] as const;
+}
+
+export function GermanyMap({ signs, others, selected, onSelect }: Props) {
+  const [ref, width] = useWidth(480);
+  const fontSize = width < 400 ? 15 : width < 600 ? 17 : 21;
+  const { boxes, height } = placeSigns(signs, width, fontSize);
+  return (
+    <div ref={ref} className="map" style={{ height, fontSize }}>
+      <svg width={width} height={height} aria-hidden="true">
+        <path className="land" d={outlinePath(width)} />
+        {others.map((town) => {
+          const [x, y] = townPoint(town, width);
+          return (
+            <rect key={town.name} x={x - 4} y={y - 4} width="8" height="8" rx="2">
+              <title>{town.name}</title>
+            </rect>
+          );
+        })}
+        {boxes.map(({ name, town, left, top, width: w, height: h }) => (
+          <g key={name}>
+            <line x1={town[0]} y1={town[1]} x2={left + w / 2} y2={top + h / 2} />
+            <circle cx={town[0]} cy={town[1]} r="4" />
+          </g>
+        ))}
+      </svg>
+      {boxes.map((box, i) => {
+        const { name, count, label } = signs[i]!;
+        return (
+          <button
+            key={name}
+            type="button"
+            className={count ? "plate" : "plate shut"}
+            style={{ left: box.left, top: box.top, width: box.width, height: box.height }}
+            aria-label={label}
+            title={label}
+            aria-pressed={name === selected}
+            onClick={() => onSelect(name)}
+          >
+            {name}
+            {count > 0 && <i>{count}</i>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

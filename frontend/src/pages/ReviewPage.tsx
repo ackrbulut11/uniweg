@@ -101,7 +101,7 @@ export function ReviewPage() {
           <h1>Onay</h1>
           {items.length > 0 && (
             <>
-              <p>
+              <p className="lead">
                 {pending.length} değer kontrol bekliyor. Onaylamadığın değer bir programı tutturmaz.
               </p>
               <label className="check">
@@ -145,7 +145,7 @@ export function ReviewPage() {
     >
       {error && <p role="alert">{error}</p>}
       {selected && (
-        <>
+        <section className="card">
           <h2>{selected.label}</h2>
           <p>
             {selected.is_example && <ExampleTag />} {selected.program}, {selected.university}
@@ -199,7 +199,7 @@ export function ReviewPage() {
             item={selected}
             onSaved={() => reload(selected)}
           />
-        </>
+        </section>
       )}
     </Page>
   );

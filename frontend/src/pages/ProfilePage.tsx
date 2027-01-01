@@ -13,7 +13,9 @@ import {
   type ProfileForm,
   type Scores,
 } from "../profile";
-import { Field, Page, Row, showDetail } from "../ui";
+import { isOpen } from "../programs";
+import { Choice, Field, Page, Row, showDetail } from "../ui";
+import { useRanks } from "../useRanks";
 
 interface Props {
   catalog: Catalog;
@@ -44,22 +46,24 @@ const ENGLISH_TESTS = {
   cefr: "Seviye belgesi",
 };
 
+const TDN = [
+  ["0", "3 altı"],
+  ["3", "3"],
+  ["4", "4"],
+  ["5", "5"],
+] as const;
+
 export function ScoreInputs(props: { scores: Scores; onChange: (scores: Scores) => void }) {
   return (
-    <div className="scores">
+    <div className="form">
       {SECTIONS.map((section) => (
-        <Field key={section} label={SECTION_LABELS[section]}>
-          <select
-            value={props.scores[section]}
-            onChange={(e) => props.onChange({ ...props.scores, [section]: e.target.value })}
-          >
-            <option value="">Seç</option>
-            <option value="0">3 altı</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-          </select>
-        </Field>
+        <Choice
+          key={section}
+          label={SECTION_LABELS[section]}
+          value={props.scores[section]}
+          options={TDN}
+          onChange={(score) => props.onChange({ ...props.scores, [section]: score })}
+        />
       ))}
     </div>
   );
@@ -134,14 +138,15 @@ export function ProfilePage({ catalog, profile, setProfile }: Props) {
     fees: "Ücret",
   };
   const estimate = estimateGermanGrade(profile.grades[profile.degree]);
-  const { problems } = toApiProfile(profile, catalog);
+  const { profile: request, problems } = toApiProfile(profile, catalog);
+  const programs = useRanks([request]).results?.[0]?.programs;
 
   return (
     <Page
       left={
         <>
           <h1>Profilin</h1>
-          <p>Yazdıkların yalnızca bu tarayıcıda saklanır. Sıralama için gereken değerler, isimsiz olarak gönderilir.</p>
+          <p className="lead">Yazdıkların yalnızca bu tarayıcıda saklanır. Sıralama için gereken değerler, isimsiz olarak gönderilir.</p>
           <ul className="rows">
             {topics.map((key) => {
               const [value, detail] = summary(key, profile, catalog);
@@ -166,27 +171,40 @@ export function ProfilePage({ catalog, profile, setProfile }: Props) {
         </>
       }
     >
-      <h2>{labels[current]}</h2>
-      <TopicForm topic={current} catalog={catalog} profile={profile} setProfile={setProfile} />
-      {problems.length > 0 && (
-        <p className="notice" role="status">
-          Şunlar okunamadı, sıralamada kullanılmaz: {problems.join("; ")}.
-        </p>
-      )}
-      <div className="buttons">
-        <Link className="button primary" to="/sonuclar">
-          Programları karşılaştır
-        </Link>
-        <button
-          type="button"
-          className="button"
-          onClick={() => {
-            if (window.confirm("Bu tarayıcıdaki profilin silinsin mi?")) setProfile(emptyProfile);
-          }}
-        >
-          Profili sil
-        </button>
-      </div>
+      <section className="card">
+        <h2>{labels[current]}</h2>
+        <TopicForm topic={current} catalog={catalog} profile={profile} setProfile={setProfile} />
+        {problems.length > 0 && (
+          <p className="notice" role="status">
+            Şunlar okunamadı, sıralamada kullanılmaz: {problems.join("; ")}.
+          </p>
+        )}
+      </section>
+      <section className="strip">
+        {programs && (
+          <p>
+            <b>{programs.filter(isOpen).length}</b> / {programs.length} program bu profille açık
+            olabilir.
+          </p>
+        )}
+        <div className="buttons">
+          <Link className="button primary" to="/programlar">
+            Programları karşılaştır
+          </Link>
+          <Link className="button" to="/kesfet">
+            Keşfet’te dene
+          </Link>
+        </div>
+      </section>
+      <button
+        type="button"
+        className="button quiet"
+        onClick={() => {
+          if (window.confirm("Bu tarayıcıdaki profilin silinsin mi?")) setProfile(emptyProfile);
+        }}
+      >
+        Profili sil
+      </button>
     </Page>
   );
 }
@@ -216,10 +234,18 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
       </select>
     </Field>
   );
+  const choice = (key: keyof ProfileForm, label: string, options: [string, string][]) => (
+    <Choice
+      label={label}
+      value={profile[key] as string}
+      options={options}
+      onChange={(value) => set({ [key]: value })}
+    />
+  );
   const yesNo: [string, string][] = [
-    ["", "Seç"],
     ["yes", "Evet"],
     ["no", "Hayır"],
+    ["", "Boş"],
   ];
   const fields: [string, string][] = [["", "Seç"], ...Object.entries(catalog.study_fields)];
   const levels = CEFR.map((level): [string, string] => [level, level]);
@@ -314,13 +340,13 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
           </div>
         );
       }
-      return <MasterEducation {...{ catalog, profile, setProfile, text, select, gradeInputs, fields, yesNo }} />;
+      return <MasterEducation {...{ catalog, profile, setProfile, text, select, choice, gradeInputs, fields, yesNo }} />;
 
     case "research":
       return (
         <div className="form">
           {text("researchTopic", "Araştırma konusu (gönderilmez)")}
-          {select("hasSupervisor", "Danışman buldun mu?", yesNo)}
+          {choice("hasSupervisor", "Danışman buldun mu?", yesNo)}
         </div>
       );
 
@@ -335,8 +361,8 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
               ["cefr", "Seviye belgesi (Goethe, telc...)"],
             ])}
             {profile.germanTest === "dsh" &&
-              select("dshLevel", "DSH sonucu", [["1", "DSH-1"], ["2", "DSH-2"], ["3", "DSH-3"]])}
-            {profile.germanTest === "cefr" && select("germanLevel", "Seviye", levels)}
+              choice("dshLevel", "DSH sonucu", [["1", "DSH-1"], ["2", "DSH-2"], ["3", "DSH-3"]])}
+            {profile.germanTest === "cefr" && choice("germanLevel", "Seviye", levels)}
           </div>
           {profile.germanTest === "testdaf" && (
             <>
@@ -344,7 +370,7 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
               <ScoreInputs scores={profile.testdaf} onChange={(testdaf) => set({ testdaf })} />
               <p>
                 Daha yüksek bir sonucun neyi değiştireceğini{" "}
-                <Link to="/sonuclar">Sonuçlar sayfasında</Link> deneyebilirsin.
+                <Link to="/kesfet">Keşfet sayfasında</Link> deneyebilirsin.
               </p>
             </>
           )}
@@ -358,7 +384,7 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
             ["", "İngilizce belgem yok"],
             ...(Object.entries(ENGLISH_TESTS) as [string, string][]),
           ])}
-          {profile.englishTest === "cefr" && select("englishLevel", "Seviye", levels)}
+          {profile.englishTest === "cefr" && choice("englishLevel", "Seviye", levels)}
           {profile.englishTest !== "" &&
             profile.englishTest !== "cefr" &&
             text("englishScore", "Toplam puan", true)}
@@ -388,7 +414,7 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
     case "fees":
       return (
         <>
-          <div className="form">{select("euCitizen", "AB vatandaşı mısın?", yesNo)}</div>
+          <div className="form">{choice("euCitizen", "AB vatandaşı mısın?", yesNo)}</div>
           <label className="check">
             <input
               type="checkbox"
@@ -408,13 +434,14 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
 interface EducationProps extends Props {
   text: (key: keyof ProfileForm, label: string, numeric?: boolean) => React.ReactNode;
   select: (key: keyof ProfileForm, label: string, options: [string, string][]) => React.ReactNode;
+  choice: (key: keyof ProfileForm, label: string, options: [string, string][]) => React.ReactNode;
   gradeInputs: (label: string) => React.ReactNode;
   fields: [string, string][];
   yesNo: [string, string][];
 }
 
 function MasterEducation(props: EducationProps) {
-  const { catalog, profile, setProfile, text, select, gradeInputs, fields, yesNo } = props;
+  const { catalog, profile, setProfile, text, select, choice, gradeInputs, fields, yesNo } = props;
   const home = catalog.home_universities.find((u) => u.id === profile.homeUniversity);
   return (
     <div className="form">
@@ -444,7 +471,7 @@ function MasterEducation(props: EducationProps) {
       )}
       {gradeInputs("Not ortalaması")}
       {text("totalEcts", "Mezuniyette toplam AKTS", true)}
-      {select("degreeCompleted", "Mezun oldun mu?", yesNo)}
+      {choice("degreeCompleted", "Mezun oldun mu?", yesNo)}
       {profile.degreeCompleted !== "yes" && text("currentEcts", "Şu ana kadar aldığın AKTS", true)}
     </div>
   );

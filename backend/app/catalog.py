@@ -53,6 +53,11 @@ class HomeUniversity(BaseModel):
     departments: list[Department]
 
 
+class City(BaseModel):
+    lat: float
+    lon: float
+
+
 class Catalog(BaseModel):
     target_intake: str
     subject_areas: dict[str, str]
@@ -61,6 +66,8 @@ class Catalog(BaseModel):
     questions: dict[str, FieldQuestion]
     grade_systems: list[GradeSystem]
     home_universities: list[HomeUniversity]
+    cities: dict[str, City]
+    university_cities: dict[str, str]
 
     def field(self, degree_level: str, key: str) -> FieldSpec:
         for spec in self.degrees[degree_level].fields:
@@ -93,6 +100,7 @@ def load_catalog() -> Catalog:
         questions=_yaml(CONFIG_DIR / "extraction.yaml"),
         grade_systems=_yaml(CONFIG_DIR / "grade_systems.yaml"),
         home_universities=universities,
+        **_yaml(CONFIG_DIR / "cities.yaml"),
     )
     for degree in catalog.degrees.values():
         for spec in degree.fields:

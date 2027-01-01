@@ -1,9 +1,10 @@
 // Small pieces shared by the pages.
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { NavLink } from "react-router";
 import type { Catalog, Status } from "./api";
 import { api } from "./api";
+import { labelOf, type Slider, type Trial } from "./explore";
 
 export const STATUS_LABELS: Record<Status, string> = {
   met: "Tutuyor",
@@ -31,25 +32,44 @@ export function formatDate(iso: string): string {
 
 const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
 
-export function Page({ left, children }: { left: ReactNode; children: ReactNode }) {
+interface PageProps {
+  top?: ReactNode; // across both columns
+  left?: ReactNode;
+  children: ReactNode;
+}
+
+/** With `left` the page has a list and a detail, without it the content takes the full width. */
+export function Page({ top, left, children }: PageProps) {
   return (
     <div className="page">
-      <nav className="nav" aria-label="Sayfalar">
-        <NavLink to="/">Profil</NavLink>
-        <NavLink to="/sonuclar">Sonuçlar</NavLink>
-        <NavLink to="/soru">Soru sor</NavLink>
-        {isLocal && <NavLink to="/onay">Onay</NavLink>}
-      </nav>
-      <section className="left">
-        <div className="brand">zulassung</div>
-        {left}
-      </section>
-      <main className="right">{children}</main>
+      <header className="head">
+        <strong className="brand">zulassung</strong>
+        <nav className="nav" aria-label="Sayfalar">
+          <NavLink to="/">Profil</NavLink>
+          <NavLink to="/programlar">Programlar</NavLink>
+          <NavLink to="/kesfet">Keşfet</NavLink>
+          <NavLink to="/soru">Soru sor</NavLink>
+          {isLocal && (
+            <NavLink to="/onay" className="wide-only">
+              Onay
+            </NavLink>
+          )}
+        </nav>
+      </header>
+      {top}
+      {left ? (
+        <div className="split">
+          <section className="left">{left}</section>
+          <main className="right">{children}</main>
+        </div>
+      ) : (
+        <main>{children}</main>
+      )}
     </div>
   );
 }
 
-/** One line of a left-hand list: name, dotted line, value, small text below. */
+/** One line of a left-hand list, shaped like a road sign: name, value, small text below. */
 export function Row(props: {
   name: string;
   value: string;
@@ -61,16 +81,89 @@ export function Row(props: {
     <li>
       <button
         type="button"
-        className="row"
+        className="row way"
         aria-current={props.selected ? "true" : undefined}
         onClick={props.onSelect}
       >
-        <span>{props.name}</span>
-        <i aria-hidden="true" />
-        <b>{props.value}</b>
+        <b>{props.name}</b> <span className="value">{props.value}</span>
         {props.detail && <small>{props.detail}</small>}
       </button>
     </li>
+  );
+}
+
+type Choices<T extends string> = readonly (readonly [T, string])[];
+
+/** A few options side by side. Radio buttons underneath, so the keyboard works as usual. */
+export function Choice<T extends string>(props: {
+  label: string;
+  value: T;
+  options: Choices<T>;
+  onChange: (value: T) => void;
+}) {
+  const name = useId();
+  return (
+    <fieldset className="field">
+      <legend>{props.label}</legend>
+      <div className="set">
+        {props.options.map(([value, text]) => (
+          <label key={value}>
+            <input
+              type="radio"
+              name={name}
+              checked={value === props.value}
+              onChange={() => props.onChange(value)}
+            />
+            <span>{text}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/** Buttons that switch what a page shows. */
+export function Tabs<T extends string>(props: {
+  label: string;
+  value: T;
+  options: Choices<T>;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div className="set tabs" role="group" aria-label={props.label}>
+      {props.options.map(([value, text]) => (
+        <button
+          key={value}
+          type="button"
+          aria-pressed={value === props.value}
+          onClick={() => props.onChange(value)}
+        >
+          {text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Says that the numbers belong to tried values, and leads back to the profile. */
+export function TrialNote(props: {
+  sliders: Slider[];
+  trial: Trial;
+  setTrial: (trial: Trial) => void;
+}) {
+  const tried = props.sliders.filter(({ key }) => props.trial[key] !== undefined);
+  if (tried.length === 0) return null;
+  return (
+    <div className="trial">
+      <span>
+        <strong>Deneme:</strong>{" "}
+        {tried.map((slider) => `${slider.name}: ${labelOf(slider, props.trial)}`).join(", ")}. Profilin
+        değişmedi.
+      </span>
+      <button type="button" className="button" onClick={() => props.setTrial({})}>
+        Profilime dön
+      </button>
+    </div>
   );
 }
 

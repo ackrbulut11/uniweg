@@ -10,7 +10,7 @@ router = APIRouter()
 
 @router.get("/catalog")
 def catalog(conn: Db) -> dict:
-    """Everything the profile form needs: degrees, grade systems, home universities."""
+    """What the profile form and the map need, all from config/."""
     data = load_catalog()
     counts = queries.count_programs_by_degree(conn)
     return {
@@ -23,4 +23,6 @@ def catalog(conn: Db) -> dict:
         "study_fields": data.study_fields,
         "grade_systems": data.grade_systems,
         "home_universities": data.home_universities,
+        "cities": data.cities,
+        "university_cities": data.university_cities,
     }

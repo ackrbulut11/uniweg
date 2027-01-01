@@ -42,7 +42,7 @@ export function AskPage() {
       left={
         <>
           <h1>Soru sor</h1>
-          <p>Cevap yalnızca kayıtlı sayfalardan gelir. Kaynakta yoksa “bulamadım” der.</p>
+          <p className="lead">Cevap yalnızca kayıtlı sayfalardan gelir. Kaynakta yoksa “bulamadım” der.</p>
           <form onSubmit={submit} className="ask">
             <label htmlFor="question">Sorun</label>
             <textarea
@@ -59,15 +59,14 @@ export function AskPage() {
               Sor
             </button>
           </form>
-          <p className="foot">
+          <p className="muted">
             Sorun bir dil modeline gönderilebilir. Adını, öğrenci numaranı veya notlarını yazma.
           </p>
         </>
       }
     >
-      <Warning />
       {!asked && (
-        <div className="examples">
+        <div className="card examples">
           <h2>Ne sorabilirsin?</h2>
           <p>Bir soru seç, kutuya yazılsın. “Sor” demeden gönderilmez.</p>
           {EXAMPLE_QUESTIONS.map((example) => (
@@ -85,8 +84,8 @@ export function AskPage() {
           ))}
         </div>
       )}
-      <div aria-live="polite" className="reply">
-        {asked && <h2>{asked}</h2>}
+      <div aria-live="polite" className={asked ? "card reply" : undefined}>
+        {asked && <h2 className="asked">{asked}</h2>}
         {loading && <p>Aranıyor. Uygulama yeni açıldıysa ilk cevap bir dakika sürebilir.</p>}
         {error && <p role="alert">{error}</p>}
         {answer && (
@@ -122,13 +121,18 @@ export function AskPage() {
           </>
         )}
       </div>
-      {sources.length > 0 && <Passages title="Kaynaklar" passages={sources} />}
+      {sources.length > 0 && (
+        <section className="card">
+          <Passages title="Kaynaklar" passages={sources} />
+        </section>
+      )}
       {others.length > 0 && (
-        <details>
+        <details className="card">
           <summary>Aramada çıkan diğer parçalar ({others.length})</summary>
           <Passages passages={others} />
         </details>
       )}
+      <Warning />
     </Page>
   );
 }

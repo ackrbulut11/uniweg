@@ -18,6 +18,8 @@ export interface Catalog {
     total_ects: number;
     departments: { name: string; study_fields: string[] }[];
   }[];
+  cities: Record<string, { lat: number; lon: number }>;
+  university_cities: Record<string, string>;
 }
 
 export interface Quote {

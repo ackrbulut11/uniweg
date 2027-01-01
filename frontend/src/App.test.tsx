@@ -1,8 +1,8 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { App } from "./App";
-import type { ProgramResult, ReviewItem, Status } from "./api";
+import type { ApiProfile, ProgramResult, ReviewItem, Status } from "./api";
 import { catalog } from "./fixtures";
 import { Source } from "./ui";
 
@@ -54,12 +54,14 @@ const item: ReviewItem = {
   review_status: "pending",
 };
 
-/** Answers each path with fixed data and records what was sent. */
+/** Answers each path with fixed data, or with a function of the body, and records what was sent. */
 function open(path: string, responses: Record<string, unknown>) {
   const sent: [string, unknown][] = [];
   vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
-    sent.push([url, init.body && JSON.parse(String(init.body))]);
-    const body = ({ "/api/catalog": catalog, ...responses } as Record<string, unknown>)[url];
+    const request = init.body && JSON.parse(String(init.body));
+    sent.push([url, request]);
+    const answer = ({ "/api/catalog": catalog, ...responses } as Record<string, unknown>)[url];
+    const body = typeof answer === "function" ? answer(request) : answer;
     return body === undefined
       ? new Response(null, { status: 204 })
       : new Response(JSON.stringify(body));
@@ -73,8 +75,8 @@ function open(path: string, responses: Record<string, unknown>) {
 }
 
 test("results show the status in words, the estimate and the evidence", async () => {
-  open("/sonuclar", { "/api/rank": { german_grade: null, programs: [program] } });
-  expect((await screen.findAllByText("Belirsiz")).length).toBeGreaterThan(0);
+  open("/programlar", { "/api/rank": { german_grade: null, programs: [program] } });
+  expect(await screen.findByRole("heading", { name: "1 şart belirsiz" })).toBeTruthy();
   const main = within(screen.getByRole("main"));
   expect(main.getByText(/15 Haziran 2026 \(tahmini\)/)).toBeTruthy();
   expect(main.getByText(/kontrol edilmedi\)/)).toBeTruthy();
@@ -101,13 +103,13 @@ test.each([
     evidence: null,
   };
   const programs = [{ ...program, deadline: null, checks: [check] }];
-  open("/sonuclar", { "/api/rank": { german_grade: null, programs } });
+  open("/programlar", { "/api/rank": { german_grade: null, programs } });
   expect((await screen.findAllByText(expected)).length).toBeGreaterThan(0);
 });
 
 test("a degree without programs says so", async () => {
   localStorage.setItem("uniweg.profile", JSON.stringify({ degree: "doctorate" }));
-  open("/sonuclar", { "/api/rank": { german_grade: null, programs: [] } });
+  open("/programlar", { "/api/rank": { german_grade: null, programs: [] } });
   expect(await screen.findByText(/Doktora için henüz program yok/)).toBeTruthy();
 });
 
@@ -263,53 +265,156 @@ test("the profile survives a reload", async () => {
   expect(screen.getByText("Araştırma")).toBeTruthy();
 });
 
-test("the list names the university first and counts the requirements", async () => {
-  const check = (label: string, status: Status) => ({
-    ...program.checks[0],
-    field: label,
-    label,
-    status,
-  });
-  const reason = "Almanca: Çok uzun bir açıklama.";
+const check = (label: string, status: Status, field = label) => ({
+  ...program.checks[0]!,
+  field,
+  label,
+  status,
+});
+
+test("a row says what is missing, and the detail puts the problems first", async () => {
   const programs: ProgramResult[] = [
     {
       ...program,
-      reason,
+      university: "Uni A",
       checks: [check("İngilizce", "met"), check("Almanca", "unclear"), check("Ek sınav", "unclear")],
     },
     {
       ...program,
       program_id: "q",
       university: "Uni B",
+      program: "Data Science",
       status: "missing",
       checks: [check("Ücret", "met"), check("En düşük not", "unclear"), check("Almanca", "missing")],
     },
-    {
-      ...program,
-      program_id: "r",
-      university: "Uni C",
-      status: "met",
-      checks: [check("Almanca", "met")],
-    },
-    { ...program, program_id: "s", university: "Uni D", reason: "Henüz şart yok.", checks: [] },
   ];
-  open("/sonuclar", { "/api/rank": { german_grade: null, programs } });
+  open("/programlar?sekme=all", { "/api/rank": { german_grade: null, programs } });
 
-  const rows = (await screen.findAllByRole("button"))
-    .filter((button) => button.classList.contains("row"))
-    .map((row) => row.textContent);
-  const same = "Informatik. Son başvuru 15 Haziran 2026 (tahmini).";
-  // The order of the server stays, and no row repeats the long reason.
-  expect(rows).toEqual([
-    `ÖRNEK ÜniversitesiBelirsiz${same}1 tutuyor, 2 belirsiz: Almanca vb.`,
-    `Uni BEksik${same}1 tutuyor, 1 belirsiz, 1 eksik: Almanca.`,
-    `Uni CTutuyor${same}1 tutuyor.`,
-    `Uni DBelirsiz${same}Henüz şart yok.`,
-  ]);
+  const [first, second] = [
+    await screen.findByRole("button", { name: /Uni A/ }),
+    screen.getByRole("button", { name: /Uni B/ }),
+  ];
+  expect(first.textContent).toMatch(/^Würzburg.*Informatik.*Uni A.*Belirsiz: 2 şart/);
+  expect(within(first).getByRole("img", { name: "1 tutuyor, 2 belirsiz" })).toBeTruthy();
+  expect(second.textContent).toMatch(/^Kiel.*Data Science.*Uni B.*Eksik: Almanca/);
 
+  await userEvent.click(second);
   const main = within(screen.getByRole("main"));
-  expect(main.getByRole("heading", { name: "ÖRNEK Üniversitesi Informatik" })).toBeTruthy();
-  expect(main.getByText(new RegExp(reason))).toBeTruthy();
+  expect(main.getByRole("heading", { level: 2, name: /Kiel.*Data Science/ })).toBeTruthy();
+  expect(main.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+    "1 şart eksik",
+    "1 şart belirsiz",
+    "1 şart tutuyor",
+  ]);
+});
+
+const reachable = { ...program, university: "Uni A" };
+const shut: ProgramResult = {
+  ...program,
+  program_id: "q",
+  university: "Uni B",
+  program: "Data Science",
+  status: "missing",
+  checks: [check("Almanca", "missing", "german")],
+};
+
+test("the list opens with the programs that are still possible", async () => {
+  open("/programlar", { "/api/rank": { german_grade: null, programs: [reachable, shut] } });
+  expect(await screen.findByRole("button", { name: /Uni A/ })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: /Uni B/ })).toBeNull();
+  await userEvent.click(screen.getByRole("button", { name: "Bir şart eksik 1" }));
+  expect(screen.getByRole("button", { name: /Uni B/ })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: /Uni A/ })).toBeNull();
+});
+
+test("if nothing is possible, the list shows everything instead of an empty page", async () => {
+  open("/programlar", { "/api/rank": { german_grade: null, programs: [shut] } });
+  expect(await screen.findByRole("button", { name: /Uni B/ })).toBeTruthy();
+});
+
+test("the list can be limited to one town", async () => {
+  open("/programlar?sehir=Kiel&sekme=all", {
+    "/api/rank": { german_grade: null, programs: [reachable, shut] },
+  });
+  expect(await screen.findByRole("button", { name: /Uni B/ })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: /Uni A/ })).toBeNull();
+  await userEvent.click(screen.getByRole("button", { name: /Yalnızca Kiel/ }));
+  expect(screen.getByRole("button", { name: /Uni A/ })).toBeTruthy();
+});
+
+/** ÖRNEK rule: Uni B accepts a German certificate, everything else stays as it is. */
+const needsGerman = ({ profile }: { profile: ApiProfile }) => ({
+  german_grade: null,
+  programs: profile.german
+    ? [reachable, { ...shut, status: "met", checks: [check("Almanca", "met", "german")] }]
+    : [reachable, shut],
+});
+
+test("a slider tries a value, the list follows and the profile stays", async () => {
+  const sent = open("/kesfet", { "/api/rank": needsGerman });
+  expect(await screen.findByRole("heading", { name: "1 program sana açık olabilir." })).toBeTruthy();
+  const german = within(screen.getByRole("region", { name: "Almanca" }));
+  expect(german.getByText("1", { selector: "b" })).toBeTruthy(); // one program is stopped here
+  expect(german.getByRole("link", { name: /Kiel/ }).getAttribute("href")).toBe(
+    "/programlar?sekme=all&program=q",
+  );
+
+  const before = localStorage.getItem("uniweg.profile");
+  await userEvent.click(await german.findByRole("button", { name: /TestDaF 3 alırsan.*\+1/ }));
+  expect(await screen.findByRole("heading", { name: "2 program sana açık olabilir." })).toBeTruthy();
+  expect(screen.getByText(/Almanca: TestDaF 3/)).toBeTruthy();
+  expect(localStorage.getItem("uniweg.profile")).toBe(before);
+  expect(sent.every(([url]) => url === "/api/catalog" || url === "/api/rank")).toBe(true);
+
+  // The list uses the same trial and says so.
+  await userEvent.click(screen.getByRole("link", { name: "Programlar" }));
+  expect(await screen.findByRole("button", { name: /Uni B/ })).toBeTruthy();
+  await userEvent.click(screen.getByRole("button", { name: "Profilime dön" }));
+  await waitFor(() => expect(screen.queryByRole("button", { name: /Uni B/ })).toBeNull());
+  expect(screen.queryByText(/Deneme:/)).toBeNull();
+});
+
+test("before the answer arrives, or without one, no number is claimed", async () => {
+  vi.stubGlobal("fetch", async (url: string) =>
+    url === "/api/catalog"
+      ? new Response(JSON.stringify(catalog))
+      : new Response("{}", { status: 500 }),
+  );
+  render(
+    <MemoryRouter initialEntries={["/kesfet"]}>
+      <App />
+    </MemoryRouter>,
+  );
+  expect(await screen.findByText("Karşılaştırılıyor.")).toBeTruthy();
+  expect(screen.queryByText(/takıldı/)).toBeNull();
+  expect(await screen.findByRole("alert")).toBeTruthy();
+  expect(screen.queryByText(/takıldı|Karşılaştırılıyor/)).toBeNull();
+});
+
+test("a program stopped by something without a slider is shown, not lost", async () => {
+  const late = {
+    ...shut,
+    status: "eliminated",
+    checks: [check("Son başvuru tarihi", "eliminated", "application_deadline")],
+  };
+  open("/kesfet", { "/api/rank": { german_grade: null, programs: [late] } });
+  const others = within(await screen.findByRole("region", { name: "Diğer şartlar" }));
+  expect(others.getByRole("link", { name: /Kiel/ })).toBeTruthy();
+});
+
+test("the map counts what is possible and tells apart towns without a program", async () => {
+  open("/kesfet?gorunum=harita", {
+    "/api/rank": { german_grade: null, programs: [reachable, { ...reachable, program_id: "r" }, shut] },
+  });
+  const town = await screen.findByRole("button", { name: "Würzburg: 1 üniversite, 2 program sana açık olabilir" });
+  expect(town.textContent).toBe("Würzburg2");
+  await userEvent.click(screen.getByRole("button", { name: "Üniversite say" }));
+  expect(town.textContent).toBe("Würzburg1");
+  expect(screen.queryByRole("button", { name: /Berlin/ })).toBeNull(); // nothing recorded there
+
+  await userEvent.click(screen.getByRole("button", { name: "Kiel: sana uyan program yok" }));
+  expect(screen.getByRole("heading", { name: "Kiel" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: /Data Science.*Eksik: Almanca/ })).toBeTruthy();
 });
 
 test.each([
@@ -322,18 +427,38 @@ test.each([
     scrolledTo.push(this);
   };
   const programs = [program, { ...program, program_id: "q", university: "Uni B" }];
-  open("/sonuclar", { "/api/rank": { german_grade: null, programs } });
+  open("/programlar", { "/api/rank": { german_grade: null, programs } });
 
   const row = await screen.findByRole("button", { name: /Uni B/ });
   await userEvent.click(row);
   await new Promise(requestAnimationFrame);
-  const heading = screen.getByRole("heading", { name: "Uni B Informatik" });
+  const heading = screen.getByRole("heading", { level: 2, name: /Informatik/ });
   expect(document.activeElement).toBe(isPhone ? heading : row);
   expect(scrolledTo).toEqual(isPhone ? [screen.getByRole("main")] : []);
 
   // The way back leads to the same row.
   await userEvent.click(screen.getByRole("button", { name: "Listeye dön" }));
   expect(document.activeElement).toBe(row);
+});
+
+test("a link to a program leads to its detail on a phone", async () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  Element.prototype.scrollIntoView = () => {};
+  open("/programlar?sekme=all&program=q", {
+    "/api/rank": { german_grade: null, programs: [reachable, shut] },
+  });
+  const heading = await screen.findByRole("heading", { level: 2, name: /Data Science/ });
+  await waitFor(() => expect(document.activeElement).toBe(heading));
+});
+
+test("another page starts at the top", async () => {
+  const scrollTo = vi.fn(async () => {}); // new versions of Chrome return a promise
+  vi.stubGlobal("scrollTo", scrollTo);
+  open("/kesfet", { "/api/rank": { german_grade: null, programs: [shut] } });
+  const link = await screen.findByRole("link", { name: /Kiel Data Science/ });
+  scrollTo.mockClear();
+  await userEvent.click(link);
+  expect(scrollTo).toHaveBeenCalledWith(0, 0);
 });
 
 test("approved values are hidden until asked for, a fresh decision stays visible", async () => {
