@@ -133,3 +133,24 @@ def test_pdf_without_readable_text_is_reported():
 def test_damaged_pdf_is_reported():
     with pytest.raises(UnreadablePdf):
         pdf_to_text(b"%PDF-1.7 broken")
+
+
+def test_struck_through_text_is_no_longer_valid_and_left_out():
+    pdf = FPDF()
+    pdf.set_font("Helvetica", size=11)
+    pdf.add_page()
+    pdf.multi_cell(0, 6, FILLER, new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(text="Nachzuweisen sind ")
+    left, top = pdf.get_x(), pdf.get_y()
+    pdf.cell(text="120 ECTS ")
+    pdf.line(left + 1, top + 2.1, left + pdf.get_string_width("120 ECTS") + 1, top + 2.1)
+    pdf.cell(text="180 ECTS ")
+    pdf.set_font(style="U")
+    pdf.cell(text="in Informatik")
+    # A rule that only touches one letter, such as a footnote mark at a table border.
+    y = pdf.get_y() + 20
+    pdf.text(30, y, "b")
+    pdf.line(20, y - 1.3, 150, y - 1.3)
+    text = pdf_to_text(bytes(pdf.output()))
+    assert "Nachzuweisen sind 180 ECTS in Informatik" in text
+    assert text.endswith("b")

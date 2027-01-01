@@ -31,7 +31,7 @@ def pdf_to_text(content: bytes) -> str:
         with pdfplumber.open(io.BytesIO(content)) as pdf:
             pages = []
             for page in pdf.pages:
-                pages.append(_page_text(page))
+                pages.append(_page_text(_without_struck_text(page)))
                 page.close()  # frees memory; regulations can have 200 pages
     except Exception as error:  # pdfminer raises many unrelated types
         raise UnreadablePdf(f"PDF açılamadı ({type(error).__name__})") from error
@@ -44,6 +44,30 @@ def pdf_to_text(content: bytes) -> str:
 
 def page_number(text: str, position: int) -> int:
     return text.count("\f", 0, position) + 1
+
+
+def _without_struck_text(page):
+    """Leaves out text with a line through it. Some universities publish regulations with
+    their changes marked, and a deleted rule must not be quoted as if it were valid."""
+    struck = set()
+    for line in page.lines + page.rects:
+        if line["height"] > 2 or line["width"] < 2:
+            continue
+        y = (line["top"] + line["bottom"]) / 2
+        crossed = [
+            char
+            for char in page.chars
+            if line["x0"] - 1 <= (char["x0"] + char["x1"]) / 2 <= line["x1"] + 1
+            and char["top"] + 0.25 * char["height"] < y < char["bottom"] - 0.25 * char["height"]
+        ]
+        # A table border can touch a letter, but it does not run through text all along.
+        if sum(char["width"] for char in crossed) > 0.7 * line["width"]:
+            struck |= {_place(item) for item in [line, *crossed]}
+    return page.filter(lambda item: _place(item) not in struck) if struck else page
+
+
+def _place(item: dict) -> tuple:
+    return item["object_type"], item["x0"], item["top"], item["x1"], item["bottom"]
 
 
 def _page_text(page) -> str:
