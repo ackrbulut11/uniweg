@@ -94,16 +94,42 @@ def touch_snapshot(conn: Connection, snapshot_id: int, seen_at: datetime) -> Non
     )
 
 
-def add_source_version(conn: Connection, source_id: int, sha256: str, content: str) -> int:
-    """Stores a new version, or returns the existing one with the same hash."""
+def list_newest_files(conn: Connection) -> list[dict]:
+    """Newest downloaded file of each source in use, with the text used so far."""
+    return conn.execute(
+        """SELECT DISTINCT ON (s.source_id)
+                  s.source_id, s.program_id, s.university, s.type,
+                  n.snapshot_id, n.sha256, n.media_type, n.fetched_at,
+                  v.content AS current_content
+           FROM sources s
+           JOIN snapshots n USING (source_id)
+           LEFT JOIN source_versions v ON v.source_version_id = s.current_version_id
+           WHERE s.active
+           ORDER BY s.source_id, n.snapshot_id DESC"""
+    ).fetchall()
+
+
+def add_source_version(
+    conn: Connection,
+    source_id: int,
+    sha256: str,
+    content: str,
+    snapshot_id: int | None = None,
+    fetched_at: datetime | None = None,
+) -> int:
+    """Makes this text the current one. A text that was stored before is used again."""
     row = conn.execute(
-        """INSERT INTO source_versions (source_id, sha256, content)
-           VALUES (%s, %s, %s)
-           ON CONFLICT (source_id, sha256) DO UPDATE SET sha256 = EXCLUDED.sha256
-           RETURNING source_version_id""",
-        (source_id, sha256, content),
+        """WITH version AS (
+               INSERT INTO source_versions (source_id, sha256, content, snapshot_id, fetched_at)
+               VALUES (%s, %s, %s, %s, coalesce(%s, now()))
+               ON CONFLICT (source_id, sha256) DO UPDATE SET sha256 = EXCLUDED.sha256
+               RETURNING source_id, source_version_id)
+           UPDATE sources s SET current_version_id = version.source_version_id
+           FROM version WHERE s.source_id = version.source_id
+           RETURNING s.current_version_id""",
+        (source_id, sha256, content, snapshot_id, fetched_at),
     ).fetchone()
-    return row["source_version_id"]
+    return row["current_version_id"]
 
 
 def get_source_content(conn: Connection, source_version_id: int) -> str | None:
@@ -211,13 +237,12 @@ def _vector(values: Sequence[float]) -> str:
 
 
 def list_unindexed_versions(conn: Connection) -> list[dict]:
-    """Newest version of each source, if it has no chunks yet."""
+    """Current text of each source in use, if it has no chunks yet."""
     return conn.execute(
         """SELECT v.source_version_id, v.content
-           FROM (SELECT DISTINCT ON (source_id) source_version_id, content
-                 FROM source_versions
-                 ORDER BY source_id, fetched_at DESC, source_version_id DESC) v
-           WHERE NOT EXISTS (
+           FROM sources s
+           JOIN source_versions v ON v.source_version_id = s.current_version_id
+           WHERE s.active AND NOT EXISTS (
                SELECT 1 FROM chunks c WHERE c.source_version_id = v.source_version_id)
            ORDER BY v.source_version_id"""
     ).fetchall()
@@ -242,16 +267,13 @@ def insert_chunks(
 
 
 def search_chunks_by_vector(conn: Connection, embedding: Sequence[float], limit: int) -> list[dict]:
-    """Nearest chunks by cosine distance, newest version of each source only."""
+    """Nearest chunks by cosine distance, current text of each source only."""
     return conn.execute(
         """SELECT c.chunk_id, c.content, s.url, s.university, p.program, s.is_example,
                   v.fetched_at, 1 - (c.embedding <=> %(query)s::vector) AS similarity
-           FROM chunks c
-           JOIN (SELECT DISTINCT ON (source_id) source_version_id, source_id, fetched_at
-                 FROM source_versions
-                 ORDER BY source_id, fetched_at DESC, source_version_id DESC) v
-               USING (source_version_id)
-           JOIN sources s USING (source_id)
+           FROM sources s
+           JOIN source_versions v ON v.source_version_id = s.current_version_id
+           JOIN chunks c ON c.source_version_id = v.source_version_id
            LEFT JOIN programs p USING (program_id)
            WHERE s.active
            ORDER BY c.embedding <=> %(query)s::vector

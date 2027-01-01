@@ -41,6 +41,8 @@ Scrapy gibi hazır bir crawler. Binlerce sayfa için doğru seçim; 18 sabit lin
 
 ## Mülakatta sorulabilir
 
-- `robots.txt` teknik bir engel mi, yoksa bir rica mı?
-- Yeni sürüm gelince eskisini neden silmiyorsun?
-- Testler internete çıkmadan indirmeyi nasıl test ediyorsun? (`httpx.MockTransport` sahte cevap verir, saat ve `sleep` dışarıdan verilir; 5 saniyelik bekleme gerçekten beklenmeden ölçülür.)
+- **`robots.txt` teknik bir engel mi?** Hayır, sitenin ricası. Uymak bizim seçimimiz.
+- **Yeni sürüm gelince eskisini neden silmiyorsun?** Onaylanmış bir şartın alıntısı o sürümden geldi. Silersek kararın neye dayandığını gösteremeyiz.
+- **Özet değişti; şart da değişti mi?** Kanıtlamaz, sayfanın herhangi bir baytı değişmiş olabilir. Özet aynıysa dosya da aynıdır.
+- **Elle kaydedilen dosyanın kontrol tarihi neden kaydedildiği gün?** Sayfayı o gün gördük. Komutu çalıştırdığımız günü yazsaydık eski bilgi yeni görünürdü.
+- **İnternete çıkmadan indirme nasıl test ediliyor?** `httpx.MockTransport` sahte cevap verir, saat ve `sleep` dışarıdan verilir; 5 saniyelik bekleme gerçekten beklenmeden ölçülür.

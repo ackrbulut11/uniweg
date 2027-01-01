@@ -2,7 +2,7 @@
 
 Almanya'daki bachelor, master ve doktora programlarının başvuru şartlarını resmi kaynaktan alıntısıyla gösteren, profilini bu şartlarla karşılaştırıp programları sıralayan ve soruları kaynak göstererek cevaplayan web uygulaması.
 
-**Durum:** B1 (kaynak indirme). Gerçek programların sayfaları indiriliyor ama şartları henüz girilmedi. Şartları dolu görünen iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
+**Durum:** B2 (metin çıkarma). Gerçek programların sayfaları indiriliyor ve metne çevriliyor ama şartları henüz girilmedi. Şartları dolu görünen iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
 
 ## Kurulum (Windows, PowerShell)
 
@@ -46,6 +46,12 @@ uv run python -m app.sources.fetch
 
 Yalnızca bir üniversite için adın başını yaz: `uv run python -m app.sources.fetch fau`. Rapor "ELLE KAYDET" derse sayfayı tarayıcıda aç, söylediği adla `data/manual/` altına kaydet ve komutu yeniden çalıştır. İndirilen dosyalar git'e girmez.
 
+Ardından dosyaları metne çevir. Bu adım internete çıkmaz; metin değiştiyse değişen satırları gösterir.
+
+```powershell
+uv run python -m app.sources.extract
+```
+
 ## Testler
 
 Veritabanı açık olmalı. Testler ayrı bir `uniweg_test` veritabanı kullanır ve internete çıkmaz; embedding modeli kurulumdaki `app.rag.index` adımında inmiş olmalı.
@@ -76,7 +82,7 @@ npm.cmd test
 | `config/` | Derecelerin alan listesi, not sistemleri, TAÜ bilgileri |
 | `data/sources.csv` | Resmi sayfaların listesi |
 | `data/examples/` | ÖRNEK programlar |
-| `backend/app/sources/` | Sayfaları indirme |
+| `backend/app/sources/` | Sayfaları indirme ve metne çevirme |
 | `frontend/src/` | React arayüzü |
 | `docs/` | Kararlar ve öğrenme notları |
 

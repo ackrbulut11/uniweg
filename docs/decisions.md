@@ -53,3 +53,14 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 - **Ham dosyalar git'e girmiyor**, çünkü içerik üniversitelere ait.
 - **Tarayıcı kimliği** `uniweg/0.1` ve kişisel bilgi içermiyor.
 - **Her istek yeni bağlantı açar.** TU Darmstadt, açık bağlantıyı 5 saniyelik bekleme sırasında kapattığı için ilk denemede hata aldık.
+
+## B2: Metin çıkarma (1 Ocak 2027)
+
+- **Alıntı kontrolü ve LLM aynı metni kullanır**: `source_versions.content`. Ham dosya değil.
+- **Frankfurt'un şart metni görünen HTML'de değil**, sayfanın Next.js verisinde. Oradan okunuyor; site bu yapıyı değiştirirse metin kısalır ve B2 raporunda DEĞİŞTİ olarak görünür.
+- **Linklerin adresi metne girmez**, yalnızca yazısı kalır.
+- **Birleşik tablo hücreleri her satırda tekrarlanır.** Böylece "Informatik | VPD required" satırı tek başına anlamlı.
+- **PDF'te satır sonunda bölünen kelimeler birleştirilir**, rakamlar asla.
+- **Tablo çıkarma bir kelime bile kaybettirirse** o sayfanın düz metni kullanılır. Würzburg Informatik yönetmeliğinin üç sayfasında oldu.
+- **300 karakterden kısa sayfa hata sayılır** (giriş ya da çerez ekranı olabilir), eski metin kalır.
+- **Güncel metin `sources.current_version_id` ile işaretli.** Sayfa eski haline dönebilir, yani "en yeni satır" her zaman doğru değildir.
