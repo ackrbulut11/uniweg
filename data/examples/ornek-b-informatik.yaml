@@ -1,0 +1,103 @@
+# ÖRNEK: invented program for trying the app. Not a real university.
+# Shows an OR language group, a date of a past year, a fee, a value the source
+# does not state, an ambiguous sentence and two values waiting for review.
+program:
+  program_id: ornek-b-informatik
+  university: ÖRNEK Üniversitesi B
+  program: Informatik (M.Sc.)
+  degree_level: master
+  departments: [computer_engineering, electrical_engineering]
+
+source:
+  url: https://example.org/ornek-b/informatik-master
+  type: program_page
+  content: |
+    # ÖRNEK / BEISPIEL: Informatik (M.Sc.)
+
+    Diese Seite ist ein erfundenes Beispiel und beschreibt keine echte Hochschule.
+
+    ## Zulassung
+
+    Zugelassen werden kann, wer ein Hochschulstudium im Umfang von 180 ECTS-Punkten
+    abgeschlossen hat. Vorausgesetzt werden angemessene Kenntnisse in Mathematik und
+    Informatik.
+
+    ## Sprache
+
+    Nachzuweisen sind entweder Deutschkenntnisse durch TestDaF mit mindestens 4 Punkten
+    in allen vier Teilprüfungen oder DSH-2, oder Englischkenntnisse auf dem Niveau C1.
+
+    ## Fristen
+
+    Für das Wintersemester 2026/27 war die Bewerbung vom 15. April 2026 bis zum
+    15. Juni 2026 möglich. Internationale Bewerberinnen und Bewerber benötigen eine
+    Vorprüfungsdokumentation (VPD) von uni-assist.
+
+    Das Abschlusszeugnis muss bei der Bewerbung vorliegen.
+
+    ## Gebühren
+
+    Studierende aus Nicht-EU-Staaten zahlen Studiengebühren von 1.500 Euro pro Semester.
+
+requirements:
+  - field: min_grade
+    value: null
+    review_status: approved
+  - field: german
+    value:
+      required: true
+      accepted:
+        - {test: testdaf, reading: 4, listening: 4, writing: 4, speaking: 4}
+        - {test: dsh, level: 2}
+    quote: TestDaF mit mindestens 4 Punkten in allen vier Teilprüfungen oder DSH-2
+    alternative_group: language
+    review_status: approved
+  - field: english
+    value:
+      required: true
+      accepted: [{test: cefr, level: C1}]
+    quote: oder Englischkenntnisse auf dem Niveau C1
+    alternative_group: language
+    review_status: approved
+  - field: total_ects
+    value: {min_ects: 180}
+    quote: im Umfang von 180 ECTS-Punkten
+    review_status: pending
+  - field: subject_ects
+    value: null
+    quote: Vorausgesetzt werden angemessene Kenntnisse in Mathematik und Informatik.
+    ambiguous: true
+    note: Kaynak "uygun düzeyde bilgi" istiyor ama AKTS sayısı vermiyor.
+    review_status: approved
+  - field: tuition_non_eu
+    value: {charged: true, eur_per_semester: "1500"}
+    quote: Studierende aus Nicht-EU-Staaten zahlen Studiengebühren von 1.500 Euro pro Semester.
+    review_status: approved
+  - field: application_start
+    value:
+      type: fixed
+      intake: 2026-winter
+      entries: [{audience: all, date: "2026-04-15"}]
+    quote: >-
+      Für das Wintersemester 2026/27 war die Bewerbung vom 15. April 2026 bis zum
+      15. Juni 2026 möglich.
+    review_status: approved
+  - field: application_deadline
+    value:
+      type: fixed
+      intake: 2026-winter
+      entries: [{audience: all, date: "2026-06-15"}]
+    quote: >-
+      Für das Wintersemester 2026/27 war die Bewerbung vom 15. April 2026 bis zum
+      15. Juni 2026 möglich.
+    review_status: approved
+  - field: uni_assist
+    value: {uni_assist: false, vpd: true}
+    quote: >-
+      Internationale Bewerberinnen und Bewerber benötigen eine Vorprüfungsdokumentation (VPD)
+      von uni-assist.
+    review_status: pending
+  - field: early_application
+    value: {allowed: false}
+    quote: Das Abschlusszeugnis muss bei der Bewerbung vorliegen.
+    review_status: approved

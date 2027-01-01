@@ -1,0 +1,84 @@
+# Where the universities are. Only for the map: no requirement and no ranking uses it.
+# Coordinates are town centres, rounded to two decimals (about 1 km).
+# A new university needs a line under university_cities, otherwise it is not on the map.
+
+university_cities:
+  FAU Erlangen-Nürnberg: Erlangen
+  Goethe-Universität Frankfurt: Frankfurt
+  OTH Regensburg: Regensburg
+  TH Rosenheim: Rosenheim
+  TU Darmstadt: Darmstadt
+  UTN Nürnberg: Nürnberg
+  Universität Kassel: Kassel
+  Universität Würzburg: Würzburg
+  Universität des Saarlandes: Saarbrücken
+
+# Towns without a program are drawn as small squares.
+cities:
+  Aachen: {lat: 50.78, lon: 6.08}
+  Augsburg: {lat: 48.37, lon: 10.9}
+  Bamberg: {lat: 49.89, lon: 10.89}
+  Bayreuth: {lat: 49.95, lon: 11.58}
+  Berlin: {lat: 52.52, lon: 13.4}
+  Bielefeld: {lat: 52.02, lon: 8.53}
+  Bonn: {lat: 50.73, lon: 7.1}
+  Braunschweig: {lat: 52.27, lon: 10.53}
+  Bremen: {lat: 53.08, lon: 8.8}
+  Chemnitz: {lat: 50.83, lon: 12.92}
+  Clausthal: {lat: 51.81, lon: 10.34}
+  Cottbus: {lat: 51.76, lon: 14.33}
+  Darmstadt: {lat: 49.87, lon: 8.65}
+  Deggendorf: {lat: 48.83, lon: 12.96}
+  Dortmund: {lat: 51.51, lon: 7.47}
+  Dresden: {lat: 51.05, lon: 13.74}
+  Düsseldorf: {lat: 51.23, lon: 6.78}
+  Emden: {lat: 53.37, lon: 7.21}
+  Erfurt: {lat: 50.98, lon: 11.03}
+  Erlangen: {lat: 49.6, lon: 11.0}
+  Essen: {lat: 51.46, lon: 7.01}
+  Flensburg: {lat: 54.78, lon: 9.44}
+  Frankfurt: {lat: 50.11, lon: 8.68}
+  Freiburg: {lat: 47.99, lon: 7.85}
+  Fulda: {lat: 50.55, lon: 9.68}
+  Gießen: {lat: 50.58, lon: 8.68}
+  Greifswald: {lat: 54.09, lon: 13.38}
+  Göttingen: {lat: 51.53, lon: 9.93}
+  Halle: {lat: 51.48, lon: 11.97}
+  Hamburg: {lat: 53.55, lon: 9.99}
+  Hannover: {lat: 52.37, lon: 9.73}
+  Heidelberg: {lat: 49.4, lon: 8.69}
+  Ilmenau: {lat: 50.69, lon: 10.91}
+  Ingolstadt: {lat: 48.77, lon: 11.43}
+  Jena: {lat: 50.93, lon: 11.59}
+  Kaiserslautern: {lat: 49.44, lon: 7.77}
+  Karlsruhe: {lat: 49.01, lon: 8.4}
+  Kassel: {lat: 51.31, lon: 9.48}
+  Kempten: {lat: 47.73, lon: 10.32}
+  Kiel: {lat: 54.32, lon: 10.14}
+  Koblenz: {lat: 50.36, lon: 7.59}
+  Konstanz: {lat: 47.66, lon: 9.18}
+  Köln: {lat: 50.94, lon: 6.96}
+  Leipzig: {lat: 51.34, lon: 12.37}
+  Lübeck: {lat: 53.87, lon: 10.69}
+  Magdeburg: {lat: 52.13, lon: 11.62}
+  Mainz: {lat: 50.0, lon: 8.27}
+  Mannheim: {lat: 49.49, lon: 8.47}
+  Marburg: {lat: 50.8, lon: 8.77}
+  München: {lat: 48.14, lon: 11.58}
+  Münster: {lat: 51.96, lon: 7.63}
+  Nürnberg: {lat: 49.45, lon: 11.08}
+  Oldenburg: {lat: 53.14, lon: 8.21}
+  Osnabrück: {lat: 52.28, lon: 8.05}
+  Paderborn: {lat: 51.72, lon: 8.75}
+  Passau: {lat: 48.57, lon: 13.46}
+  Potsdam: {lat: 52.39, lon: 13.06}
+  Regensburg: {lat: 49.01, lon: 12.1}
+  Rosenheim: {lat: 47.86, lon: 12.13}
+  Rostock: {lat: 54.09, lon: 12.1}
+  Saarbrücken: {lat: 49.23, lon: 7.0}
+  Siegen: {lat: 50.87, lon: 8.02}
+  Stuttgart: {lat: 48.78, lon: 9.18}
+  Trier: {lat: 49.75, lon: 6.64}
+  Tübingen: {lat: 48.52, lon: 9.06}
+  Ulm: {lat: 48.4, lon: 9.99}
+  Würzburg: {lat: 49.79, lon: 9.95}

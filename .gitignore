@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Downloaded and hand-saved university pages belong to the universities
+data/raw/
+data/manual/
+
+# Answers of an evaluation run, with text of the pages
+data/eval/results/

@@ -1,0 +1,109 @@
+# ÖRNEK: invented program for trying the app. Not a real university.
+program:
+  program_id: ornek-a-ki
+  university: ÖRNEK Üniversitesi A
+  program: Künstliche Intelligenz (M.Sc.)
+  degree_level: master
+  departments: [computer_engineering]
+
+source:
+  url: https://example.org/ornek-a/ki-master
+  type: program_page
+  content: |
+    # ÖRNEK / BEISPIEL: Künstliche Intelligenz (M.Sc.)
+
+    Diese Seite ist ein erfundenes Beispiel und beschreibt keine echte Hochschule.
+
+    ## Zugangsvoraussetzungen
+
+    Voraussetzung ist ein Bachelorabschluss in Informatik oder einem verwandten Fach
+    mit mindestens 180 ECTS-Punkten und einer Gesamtnote von mindestens 2,5.
+    Nachzuweisen sind mindestens 30 ECTS-Punkte in Mathematik und mindestens
+    60 ECTS-Punkte in Informatik.
+
+    ## Sprachkenntnisse
+
+    Die Unterrichtssprache ist Englisch. Englischkenntnisse sind auf dem Niveau B2
+    nachzuweisen, zum Beispiel durch TOEFL iBT (mindestens 80 von 120 Punkten) oder
+    IELTS (mindestens 6,0). Deutschkenntnisse sind nicht erforderlich.
+
+    ## Bewerbung zum Wintersemester 2027/28
+
+    Die Bewerbung ist ab dem 1. April 2027 möglich. Bewerbungsschluss für Bewerberinnen
+    und Bewerber aus Nicht-EU-Staaten ist der 31. Mai 2027, für alle anderen der
+    15. Juli 2027. Mit einem ausländischen Abschluss erfolgt die Bewerbung über
+    uni-assist. Eine Vorprüfungsdokumentation (VPD) ist nicht erforderlich.
+
+    Eine Bewerbung ist auch ohne Abschlusszeugnis möglich, wenn mindestens
+    140 ECTS-Punkte nachgewiesen werden.
+
+    ## Kosten
+
+    Studiengebühren werden nicht erhoben, auch nicht für internationale Studierende.
+    Pro Semester ist ein Semesterbeitrag von 150 Euro zu zahlen.
+
+requirements:
+  - field: min_grade
+    value: {max_grade: "2.5"}
+    quote: einer Gesamtnote von mindestens 2,5
+    review_status: approved
+  - field: english
+    value:
+      required: true
+      accepted:
+        - {test: cefr, level: B2}
+        - {test: toefl_ibt_120, total: 80}
+        - {test: ielts, overall: "6.0"}
+    quote: >-
+      Englischkenntnisse sind auf dem Niveau B2 nachzuweisen, zum Beispiel durch TOEFL iBT
+      (mindestens 80 von 120 Punkten) oder IELTS (mindestens 6,0).
+    review_status: approved
+  - field: german
+    value: {required: false}
+    quote: Deutschkenntnisse sind nicht erforderlich.
+    review_status: approved
+  - field: total_ects
+    value: {min_ects: 180}
+    quote: mit mindestens 180 ECTS-Punkten
+    review_status: approved
+  - field: subject_ects
+    value:
+      areas:
+        - {area: mathematics, min_ects: 30}
+        - {area: computer_science, min_ects: 60}
+    quote: mindestens 30 ECTS-Punkte in Mathematik und mindestens 60 ECTS-Punkte in Informatik
+    review_status: approved
+  - field: tuition_non_eu
+    value: {charged: false}
+    quote: Studiengebühren werden nicht erhoben, auch nicht für internationale Studierende.
+    review_status: approved
+  - field: application_start
+    value:
+      type: fixed
+      intake: 2027-winter
+      entries: [{audience: all, date: "2027-04-01"}]
+    quote: Die Bewerbung ist ab dem 1. April 2027 möglich.
+    review_status: approved
+  - field: application_deadline
+    value:
+      type: fixed
+      intake: 2027-winter
+      entries:
+        - {audience: non_eu, date: "2027-05-31"}
+        - {audience: eu, date: "2027-07-15"}
+    quote: >-
+      Bewerbungsschluss für Bewerberinnen und Bewerber aus Nicht-EU-Staaten ist der
+      31. Mai 2027, für alle anderen der 15. Juli 2027.
+    review_status: approved
+  - field: uni_assist
+    value: {uni_assist: true, vpd: false}
+    quote: >-
+      Mit einem ausländischen Abschluss erfolgt die Bewerbung über uni-assist. Eine
+      Vorprüfungsdokumentation (VPD) ist nicht erforderlich.
+    review_status: approved
+  - field: early_application
+    value: {allowed: true, min_ects: 140}
+    quote: >-
+      Eine Bewerbung ist auch ohne Abschlusszeugnis möglich, wenn mindestens 140 ECTS-Punkte
+      nachgewiesen werden.
+    review_status: approved

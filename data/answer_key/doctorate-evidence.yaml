@@ -1,0 +1,41 @@
+# Cevap anahtarındaki değerlerin alıntıları ve sonuç sayfasında görünen notlar.
+# Değerler doctorate.yaml dosyasında. Uygulamaya yazan komut: uv run python -m app.approved
+
+saarbruecken-cs-doctorate:
+  min_grade:
+    quote:
+    - you should refrain from applying if you do not belong to the top 10% or so of your class
+    note: Okul, sınıfının yaklaşık ilk %10'unda olmanı bekliyor. Yalnızca lisansın varsa yönetmelik 1,5
+      veya daha iyi not istiyor, komisyon istisna yapabilir.
+  supervisor:
+    quote:
+    - The preparatory phase prepares you for the dissertation research phase and helps you to find an
+      advisor
+    note: Fakültenin doktora listesine girerken en az bir danışmanın yazılı kabulü gerekiyor.
+  research_proposal:
+    quote:
+    - a brief statement explaining your motivation for pursuing a doctorate in computer science at Saarland
+      University
+    note: Belge listesinde araştırma önerisi yok.
+  application_route:
+    quote:
+    - Applications must be submitted via our Online Application Platform (new).
+    note: Referans mektuplarını hocalar kurumsal e-posta adresinden kendileri gönderiyor. Not dökümü eksikse
+      başvuru doğrudan reddediliyor.
+  funding:
+    quote:
+    - a scholarship amounting to 992 euros monthly for up to 18 months
+    note: Okulun başka bir sayfası “en az 800 €” diyor.
+  english:
+    quote:
+    - must provide a proof of advanced proficiency in English (level C1 of the Common European Framework
+    note: Başvuru sayfası herkesten C1 belgesi istiyor. SSS'ye göre belgen yoksa kişisel değerlendirme
+      yazabilirsin, okul ikna olmazsa sınav belgesi gerekir.
+  german:
+    quote:
+    - No, German language skills are not required since the entire program is in English.
+  application_deadline:
+    quote:
+    - The next regular application deadline will be at the end of April 2027 for admission to the winter
+      semester beginning in October 2027.
+    note: Kaynak gün yazmıyor, “Nisan sonu 2027” diyor. Erken başvur.

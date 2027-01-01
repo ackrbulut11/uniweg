@@ -1,0 +1,105 @@
+# TASLAK, cevap anahtarı değil. Değerlerin alıntıları: master-taslak.md
+
+wuerzburg-ki:
+  min_grade: yoruma açık
+  english: B2; IELTS 6,0; TOEFL 72
+  german: B2
+  english_or_german: evet
+  total_ects: 180
+  subject_ects: yoruma açık
+  tuition_non_eu: ücretsiz
+  application_start: yoruma açık
+  application_deadline: 15.07.
+  uni_assist: VPD
+  early_application: evet 150
+
+wuerzburg-informatik:
+  min_grade: yoruma açık
+  english: C1; IELTS 7,0; TOEFL 95
+  german: B2
+  english_or_german: evet
+  total_ects: 180
+  subject_ects: yoruma açık
+  tuition_non_eu: ücretsiz
+  application_start: 23.01.
+  application_deadline: 15.03.
+  uni_assist: VPD
+  early_application: evet 150
+
+darmstadt-aiml:
+  min_grade: kaynakta yok
+  english: C1; IELTS 7,0; TOEFL 95
+  german: kaynakta yok
+  english_or_german: 
+  total_ects: 180
+  subject_ects: yoruma açık
+  tuition_non_eu: kaynakta yok
+  application_start: 01.06.
+  application_deadline: 15.07.
+  uni_assist: doğrudan
+  early_application: evet
+
+utn-ai-robotics:
+  min_grade: yoruma açık
+  english: IELTS 6,5; TOEFL 90
+  german: gerekmiyor
+  english_or_german: 
+  total_ects: kaynakta yok
+  subject_ects: Bilgisayar bilimi 24; Matematik 18
+  tuition_non_eu: ücretsiz
+  application_start: 01.03.2027
+  application_deadline: 30.04.2027
+  uni_assist: uni-assist
+  early_application: evet 140
+
+frankfurt-informatik:
+  min_grade: kaynakta yok
+  english: B1; IELTS 3,5; TOEFL 57
+  german: DSH-2; TestDaF 4 4 4 4
+  english_or_german: hayır
+  total_ects: 180
+  subject_ects: kaynakta yok
+  tuition_non_eu: kaynakta yok
+  application_start: 01.04.
+  application_deadline: 30.06.
+  uni_assist: uni-assist
+  early_application: evet
+
+fau-ai:
+  min_grade: 2,5
+  english: B2; TOEFL 80
+  german: kaynakta yok
+  english_or_german: 
+  total_ects: kaynakta yok
+  subject_ects: yoruma açık
+  tuition_non_eu: 4000
+  application_start: 15.02.
+  application_deadline: 31.05.
+  uni_assist: doğrudan
+  early_application: evet
+
+regensburg-informatik:
+  min_grade: yoruma açık
+  english: kaynakta yok
+  german: DSH-1; TestDaF 3 3 3 3; C1
+  english_or_german: 
+  total_ects: 180
+  subject_ects: kaynakta yok
+  tuition_non_eu: ücretsiz
+  application_start: 01.05.
+  application_deadline: 15.06.
+  uni_assist: VPD
+  early_application: evet
+
+rosenheim-informatik:
+  min_grade: yoruma açık
+  english: B2; IELTS 6,0; TOEFL 72
+  german: B2; DSH-1; TestDaF 3 3 3 3
+  english_or_german: hayır
+  total_ects: 180
+  subject_ects: kaynakta yok
+  tuition_non_eu: 500
+  application_start: 15.02.2027
+  application_deadline: 15.07.2027
+  uni_assist: uni-assist
+  early_application: yoruma açık

@@ -1,0 +1,81 @@
+# Field list per degree. "kind" selects the value shape (app/domain/values.py)
+# and the rule (app/domain/rules.py). Adding a field of an existing kind, or a
+# new degree, needs no code.
+#
+# optional: true  -> shown only when a value exists
+# draft: true     -> list not confirmed yet (bachelor and doctorate: step B9)
+
+target_intake: 2027-winter
+
+subject_areas:
+  mathematics: Matematik
+  computer_science: Bilgisayar bilimi
+  theoretical_cs: Teorik bilgisayar bilimi
+  practical_cs: Uygulamalı bilgisayar bilimi
+  technical_cs: Teknik bilgisayar bilimi
+  machine_learning: Yapay zekâ ve makine öğrenmesi
+
+study_fields:
+  computer_engineering: Bilgisayar mühendisliği
+  electrical_engineering: Elektrik-elektronik mühendisliği
+  industrial_engineering: Endüstri mühendisliği
+  civil_engineering: İnşaat mühendisliği
+  mechanical_engineering: Makine mühendisliği
+  mechatronics: Mekatronik mühendisliği
+  materials_science: Malzeme bilimi
+  biotechnology: Moleküler biyoteknoloji
+  energy: Enerji bilimi
+  business: İşletme
+  economics: İktisat
+  political_science: Siyaset bilimi
+  law: Hukuk
+  german_studies: Alman dili ve edebiyatı
+  media_studies: Kültür ve iletişim bilimleri
+  psychology: Psikoloji
+  sociology: Sosyoloji
+  turkish_studies: Türk dili ve edebiyatı
+
+degrees:
+  bachelor:
+    label: Bachelor
+    draft: false
+    fields:
+      - {key: school_diploma, label: Lise diplomasının geçerliliği, kind: text}
+      - {key: entrance_exam, label: Üniversite sınavı veya yerleştirme, kind: text}
+      - {key: admission_limit, label: NC / kontenjan, kind: text}
+      - {key: english, label: İngilizce, kind: language}
+      - {key: german, label: Almanca, kind: language}
+      - {key: tuition_non_eu, label: AB dışı öğrenci ücreti, kind: tuition}
+      - {key: application_start, label: Başvuru başlangıcı, kind: start_date}
+      - {key: application_deadline, label: Son başvuru tarihi, kind: deadline}
+      - {key: uni_assist, label: uni-assist / VPD, kind: uni_assist}
+      - {key: availability, label: Programın durumu, kind: availability, optional: true}
+  master:
+    label: Master
+    draft: false
+    fields:
+      - {key: min_grade, label: En düşük not, kind: grade}
+      - {key: english, label: İngilizce, kind: language}
+      - {key: german, label: Almanca, kind: language}
+      - {key: total_ects, label: Toplam AKTS, kind: ects}
+      - {key: subject_ects, label: Alan bazlı AKTS, kind: subject_ects}
+      - {key: tuition_non_eu, label: AB dışı öğrenci ücreti, kind: tuition}
+      - {key: application_start, label: Başvuru başlangıcı, kind: start_date}
+      - {key: application_deadline, label: Son başvuru tarihi, kind: deadline}
+      - {key: uni_assist, label: uni-assist / VPD, kind: uni_assist}
+      - {key: early_application, label: Diploma çıkmadan başvuru, kind: early_application}
+      - {key: extra_exam, label: Ek sınav, kind: text, optional: true}
+      - {key: availability, label: Programın durumu, kind: availability, optional: true}
+  doctorate:
+    label: Doktora
+    draft: false
+    fields:
+      - {key: min_grade, label: En düşük master notu, kind: grade}
+      - {key: supervisor, label: Danışman kabulü, kind: text}
+      - {key: research_proposal, label: Araştırma önerisi, kind: text}
+      - {key: application_route, label: Başvuru yolu, kind: text}
+      - {key: funding, label: Kadro veya burs, kind: text}
+      - {key: english, label: İngilizce, kind: language}
+      - {key: german, label: Almanca, kind: language}
+      - {key: application_deadline, label: Son başvuru tarihi, kind: deadline}
+      - {key: availability, label: Programın durumu, kind: availability, optional: true}

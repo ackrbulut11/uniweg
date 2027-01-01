@@ -1,0 +1,38 @@
+[project]
+name = "uniweg-backend"
+version = "0.1.0"
+description = "Requirement matching and cited answers for German university admissions"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.170.9",
+    "uvicorn==0.58.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "psycopg[binary]==3.3.11",
+    "psycopg-pool==3.3.4",
+    "pyyaml==6.0.5",
+    "httpx==0.29.0",
+    "protego==0.7.0",
+    "beautifulsoup4==4.15.0",
+    "lxml==6.2.1",
+    "markdownify==1.2.4",
+    "pdfplumber==0.11.11",
+    "tzdata",
+    "langchain==1.7.1",
+    "langchain-core==1.9.8",
+    "langchain-text-splitters==1.2.0",
+    "langchain-google-genai==4.6.1",
+    "langchain-huggingface==1.3.0",
+    "sentence-transformers==6.3.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "fpdf2==2.9.1"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests/unit"]
+addopts = "-q"

@@ -1,0 +1,67 @@
+# ÖRNEK: uydurma programlar. Bütün şartları belli olduğu için sıralamanın her kuralını
+# sınarlar. Biçim cevap anahtarıyla aynı (data/answer_key/).
+
+ornek-ingilizce:
+  min_grade: 2,5
+  english: B2; IELTS 6,0; TOEFL 80
+  german: gerekmiyor
+  english_or_german:
+  total_ects: 180
+  subject_ects: Matematik 30; Bilgisayar bilimi 60
+  tuition_non_eu: ücretsiz
+  application_start: 01.04.2027
+  application_deadline: 15.07.2027
+  uni_assist: VPD
+  early_application: evet 140
+
+ornek-iki-yol: # İngilizce VEYA Almanca, ücretli, diploma şart
+  min_grade: 3,0
+  english: C1
+  german: DSH-2; TestDaF 4 4 4 4
+  english_or_german: evet
+  total_ects: 180
+  subject_ects: yok
+  tuition_non_eu: 1500
+  application_start: 01.01.2027
+  application_deadline: AB 15.07.2027; AB dışı 31.03.2027
+  uni_assist: uni-assist
+  early_application: hayır
+
+ornek-iki-dil: # İngilizce VE Almanca, son başvuru günü testteki bugün
+  min_grade: sınır yok
+  english: B2; TOEFL 80
+  german: B2; TestDaF 4 4 4 4
+  english_or_german: hayır
+  total_ects: 210
+  subject_ects: yok
+  tuition_non_eu: ücretsiz
+  application_start: 01.12.2026
+  application_deadline: 15.01.2027
+  uni_assist: doğrudan
+  early_application: evet
+
+ornek-tarihi-gecmis:
+  min_grade: sınır yok
+  english: gerekmiyor
+  german: gerekmiyor
+  english_or_german:
+  total_ects: 1
+  subject_ects: yok
+  tuition_non_eu: ücretsiz
+  application_start: 01.12.2026
+  application_deadline: 14.01.2027
+  uni_assist: doğrudan
+  early_application: evet
+
+ornek-eksik-bilgi: # Ücret kaynakta yok, not yoruma açık
+  min_grade: yoruma açık
+  english: gerekmiyor
+  german: gerekmiyor
+  english_or_german:
+  total_ects: 1
+  subject_ects: yok
+  tuition_non_eu: kaynakta yok
+  application_start: 01.04.2027
+  application_deadline: 15.07.2027
+  uni_assist: doğrudan
+  early_application: evet
