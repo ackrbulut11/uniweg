@@ -179,11 +179,22 @@ export function Source({ quote, url, date, page }: SourceProps) {
   );
 }
 
-/** On a phone the detail is below the list, so selecting a row scrolls to it. */
+/** On a phone the detail is below the list, so selecting a row scrolls and moves the focus to it. */
 export function showDetail() {
-  if (window.matchMedia?.("(max-width: 820px)").matches) {
-    requestAnimationFrame(() => document.querySelector(".right")?.scrollIntoView());
-  }
+  if (!window.matchMedia?.("(max-width: 820px)").matches) return;
+  // Wait until React has drawn the newly selected detail.
+  requestAnimationFrame(() => {
+    document.querySelector(".right")?.scrollIntoView();
+    const heading = document.querySelector<HTMLElement>(".right h2");
+    if (!heading) return;
+    heading.tabIndex = -1; // lets a script focus it, without adding a Tab stop
+    heading.focus({ preventScroll: true });
+  });
+}
+
+/** The way back from the detail to the selected row. The browser scrolls to the focused row. */
+export function showList() {
+  document.querySelector<HTMLElement>(".row[aria-current]")?.focus();
 }
 
 export function useCatalog() {

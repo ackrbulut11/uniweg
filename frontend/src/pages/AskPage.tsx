@@ -1,8 +1,15 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { api, type Answer } from "../api";
 import { ExampleTag, Page, Source, Warning } from "../ui";
 
+const EXAMPLE_QUESTIONS = [
+  "UTN AI & Robotics için IELTS en az kaç olmalı?",
+  "Würzburg Informatik için VPD gerekiyor mu?",
+  "FAU Artificial Intelligence için öğrenim ücreti var mı?",
+];
+
 export function AskPage() {
+  const questionBox = useRef<HTMLTextAreaElement>(null);
   const [question, setQuestion] = useState("");
   const [asked, setAsked] = useState("");
   const [answer, setAnswer] = useState<Answer | null>(null);
@@ -39,6 +46,7 @@ export function AskPage() {
             <label htmlFor="question">Sorun</label>
             <textarea
               id="question"
+              ref={questionBox}
               rows={4}
               required
               minLength={3}
@@ -57,6 +65,25 @@ export function AskPage() {
       }
     >
       <Warning />
+      {!asked && (
+        <div className="examples">
+          <h2>Ne sorabilirsin?</h2>
+          <p>Bir soru seç, kutuya yazılsın. “Sor” demeden gönderilmez.</p>
+          {EXAMPLE_QUESTIONS.map((example) => (
+            <button
+              key={example}
+              type="button"
+              className="button"
+              onClick={() => {
+                setQuestion(example);
+                questionBox.current?.focus();
+              }}
+            >
+              {example}
+            </button>
+          ))}
+        </div>
+      )}
       <div aria-live="polite" className="reply">
         {asked && <h2>{asked}</h2>}
         {loading && <p>Aranıyor. Uygulama yeni açıldıysa ilk cevap bir dakika sürebilir.</p>}

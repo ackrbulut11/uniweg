@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { App } from "./App";
-import type { ProgramResult, ReviewItem } from "./api";
+import type { ProgramResult, ReviewItem, Status } from "./api";
 import { catalog } from "./fixtures";
 import { Source } from "./ui";
 
@@ -254,4 +254,130 @@ test("the profile survives a reload", async () => {
   await userEvent.click(await screen.findByLabelText(/Doktora/));
   expect(JSON.parse(localStorage.getItem("uniweg.profile")!).degree).toBe("doctorate");
   expect(screen.getByText("Araştırma")).toBeTruthy();
+});
+
+test("the list names the university first and counts the requirements", async () => {
+  const check = (label: string, status: Status) => ({
+    ...program.checks[0],
+    field: label,
+    label,
+    status,
+  });
+  const reason = "Almanca: Çok uzun bir açıklama.";
+  const programs: ProgramResult[] = [
+    {
+      ...program,
+      reason,
+      checks: [check("İngilizce", "met"), check("Almanca", "unclear"), check("Ek sınav", "unclear")],
+    },
+    {
+      ...program,
+      program_id: "q",
+      university: "Uni B",
+      status: "missing",
+      checks: [check("Ücret", "met"), check("En düşük not", "unclear"), check("Almanca", "missing")],
+    },
+    {
+      ...program,
+      program_id: "r",
+      university: "Uni C",
+      status: "met",
+      checks: [check("Almanca", "met")],
+    },
+    { ...program, program_id: "s", university: "Uni D", reason: "Henüz şart yok.", checks: [] },
+  ];
+  open("/sonuclar", { "/api/rank": { german_grade: null, programs } });
+
+  const rows = (await screen.findAllByRole("button"))
+    .filter((button) => button.classList.contains("row"))
+    .map((row) => row.textContent);
+  const same = "Informatik. Son başvuru 15 Haziran 2026 (tahmini).";
+  // The order of the server stays, and no row repeats the long reason.
+  expect(rows).toEqual([
+    `ÖRNEK ÜniversitesiBelirsiz${same}1 tutuyor, 2 belirsiz: Almanca vb.`,
+    `Uni BEksik${same}1 tutuyor, 1 belirsiz, 1 eksik: Almanca.`,
+    `Uni CTutuyor${same}1 tutuyor.`,
+    `Uni DBelirsiz${same}Henüz şart yok.`,
+  ]);
+
+  const main = within(screen.getByRole("main"));
+  expect(main.getByRole("heading", { name: "ÖRNEK Üniversitesi Informatik" })).toBeTruthy();
+  expect(main.getByText(new RegExp(reason))).toBeTruthy();
+});
+
+test.each([
+  ["phone", true],
+  ["desktop", false],
+])("on a %s, selecting a program leads to the detail if it is below", async (_, isPhone) => {
+  vi.stubGlobal("matchMedia", () => ({ matches: isPhone }));
+  const scrolledTo: Element[] = [];
+  Element.prototype.scrollIntoView = function () {
+    scrolledTo.push(this);
+  };
+  const programs = [program, { ...program, program_id: "q", university: "Uni B" }];
+  open("/sonuclar", { "/api/rank": { german_grade: null, programs } });
+
+  const row = await screen.findByRole("button", { name: /Uni B/ });
+  await userEvent.click(row);
+  await new Promise(requestAnimationFrame);
+  const heading = screen.getByRole("heading", { name: "Uni B Informatik" });
+  expect(document.activeElement).toBe(isPhone ? heading : row);
+  expect(scrolledTo).toEqual(isPhone ? [screen.getByRole("main")] : []);
+
+  // The way back leads to the same row.
+  await userEvent.click(screen.getByRole("button", { name: "Listeye dön" }));
+  expect(document.activeElement).toBe(row);
+});
+
+test("approved values are hidden until asked for, a fresh decision stays visible", async () => {
+  const done: ReviewItem = {
+    ...item,
+    requirement_id: 8,
+    label: "Ek sınav",
+    review_status: "approved",
+  };
+  open("/onay", { "/api/review": [done, item] });
+  const hide = await screen.findByLabelText("Onaylananları gizle (1)");
+  expect(screen.queryByRole("button", { name: /Ek sınav/ })).toBeNull();
+
+  await userEvent.click(screen.getByRole("button", { name: "Onayla" }));
+  expect(await screen.findByRole("button", { name: /Almanca.*Onaylandı/ })).toBeTruthy();
+
+  await userEvent.click(hide);
+  await userEvent.click(screen.getByRole("button", { name: /Ek sınav/ }));
+  expect(screen.getByRole("heading", { name: "Ek sınav" })).toBeTruthy();
+});
+
+test("with nothing left to check, the review page is empty but can show all", async () => {
+  open("/onay", { "/api/review": [{ ...item, review_status: "approved" }] });
+  const hide = await screen.findByLabelText("Onaylananları gizle (1)");
+  expect(screen.getByText(/^0 değer kontrol bekliyor/)).toBeTruthy();
+  expect(screen.queryByRole("button", { name: /Almanca/ })).toBeNull();
+  await userEvent.click(hide);
+  expect(screen.getByRole("button", { name: /Almanca/ })).toBeTruthy();
+});
+
+test("a review list that did not load does not claim that nothing is waiting", async () => {
+  const failed = new Response("{}", { status: 500 });
+  vi.stubGlobal("fetch", async (url: string) =>
+    url === "/api/catalog" ? new Response(JSON.stringify(catalog)) : failed,
+  );
+  render(
+    <MemoryRouter initialEntries={["/onay"]}>
+      <App />
+    </MemoryRouter>,
+  );
+  expect(await screen.findByRole("alert")).toBeTruthy();
+  expect(screen.queryByText(/kontrol bekliyor/)).toBeNull();
+});
+
+test("an example question fills in the box but is not sent", async () => {
+  const sent = open("/soru", {});
+  const box = (await screen.findByLabelText("Sorun")) as HTMLTextAreaElement;
+  const examples = within(screen.getByRole("main")).getAllByRole("button");
+  expect(examples).toHaveLength(3);
+  await userEvent.click(examples[0]!);
+  expect(box.value).toBe(examples[0]!.textContent);
+  expect(document.activeElement).toBe(box);
+  expect(sent.map(([url]) => url)).toEqual(["/api/catalog"]);
 });

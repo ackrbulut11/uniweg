@@ -33,7 +33,7 @@ function Correction({ item, onSaved }: { item: ReviewItem; onSaved: () => Promis
           <small>Kaynaktan harfi harfine. “kaynakta yok” yazdıysan boş kalabilir.</small>
         </label>
         {error && <p role="alert">{error}</p>}
-        <button className="button primary">Kaydet ve onayla</button>
+        <button className="button">Kaydet ve onayla</button>
       </form>
     </details>
   );
@@ -42,6 +42,7 @@ function Correction({ item, onSaved }: { item: ReviewItem; onSaved: () => Promis
 export function ReviewPage() {
   const [items, setItems] = useState<ReviewItem[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [hideApproved, setHideApproved] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -49,8 +50,13 @@ export function ReviewPage() {
   }, []);
 
   const pending = items.filter((i) => i.review_status === "pending");
-  const selected = items.find((i) => i.requirement_id === selectedId) ?? pending[0] ?? items[0];
-  const programs = [...new Set(items.map((i) => i.program_id))];
+  const approvedCount = items.filter((i) => i.review_status === "approved").length;
+  // The selected value stays in the list, so it does not vanish when it is approved.
+  const visible = items.filter(
+    (i) => !hideApproved || i.review_status !== "approved" || i.requirement_id === selectedId,
+  );
+  const selected = visible.find((i) => i.requirement_id === selectedId) ?? pending[0] ?? visible[0];
+  const programs = [...new Set(visible.map((i) => i.program_id))];
 
   async function reload(corrected: ReviewItem) {
     const fresh = await api.review();
@@ -80,9 +86,23 @@ export function ReviewPage() {
       left={
         <>
           <h1>Onay</h1>
-          <p>{pending.length} değer kontrol bekliyor. Onaylamadığın değer bir programı tutturmaz.</p>
+          {items.length > 0 && (
+            <>
+              <p>
+                {pending.length} değer kontrol bekliyor. Onaylamadığın değer bir programı tutturmaz.
+              </p>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={hideApproved}
+                  onChange={(e) => setHideApproved(e.target.checked)}
+                />
+                Onaylananları gizle ({approvedCount})
+              </label>
+            </>
+          )}
           {programs.map((id) => {
-            const own = items.filter((i) => i.program_id === id);
+            const own = visible.filter((i) => i.program_id === id);
             return (
               <section key={id}>
                 <h2>

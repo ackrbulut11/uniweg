@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { api, type Catalog, type ProgramResult, type RankResponse, type StatusChange } from "../api";
+import {
+  api,
+  type Catalog,
+  type ProgramResult,
+  type RankResponse,
+  type Status,
+  type StatusChange,
+} from "../api";
 import { emptyScores, toApiProfile, toTestDaF, type ProfileForm, type Scores } from "../profile";
 import {
   ExampleTag,
@@ -9,6 +16,7 @@ import {
   REVIEW_LABELS,
   Row,
   showDetail,
+  showList,
   Source,
   STATUS_LABELS,
   Warning,
@@ -23,6 +31,29 @@ function deadlineText(program: ProgramResult): string {
   }
   const date = formatDate(program.deadline.date);
   return program.deadline.is_estimate ? `Son başvuru ${date} (tahmini)` : `Son başvuru ${date}`;
+}
+
+const COUNT_WORDS: [Status, string][] = [
+  ["met", "tutuyor"],
+  ["unclear", "belirsiz"],
+  ["missing", "eksik"],
+  ["eliminated", "eliyor"],
+];
+
+/** Short text for the list, e.g. "7 tutuyor, 3 belirsiz: En düşük not vb." It is a count, not a score. */
+function checksText({ checks, status, reason }: ProgramResult): string {
+  if (checks.length === 0) return reason;
+  const counts = COUNT_WORDS.map(([key, word]) => ({
+    word,
+    count: checks.filter((check) => check.status === key).length,
+  }))
+    .filter(({ count }) => count > 0)
+    .map(({ word, count }) => `${count} ${word}`)
+    .join(", ");
+  if (status === "met") return `${counts}.`;
+  // A program has the status of its worst check, so the last count is the one to explain.
+  const obstacles = checks.filter((check) => check.status === status);
+  return `${counts}: ${obstacles[0]?.label}${obstacles.length > 1 ? " vb." : "."}`;
 }
 
 export function ResultsPage({ catalog, profile }: { catalog: Catalog; profile: ProfileForm }) {
@@ -60,12 +91,13 @@ export function ResultsPage({ catalog, profile }: { catalog: Catalog; profile: P
             {programs.map((program) => (
               <Row
                 key={program.program_id}
-                name={program.program}
+                name={program.university}
                 value={STATUS_LABELS[program.status]}
                 detail={
                   <>
-                    {program.university}. {deadlineText(program)}.<br />
-                    {program.reason}
+                    <span className="program">{program.program}</span>. {deadlineText(program)}.
+                    <br />
+                    {checksText(program)}
                   </>
                 }
                 selected={program === selected}
@@ -95,9 +127,11 @@ export function ResultsPage({ catalog, profile }: { catalog: Catalog; profile: P
 function ProgramDetail({ program }: { program: ProgramResult }) {
   return (
     <>
-      <h2>{program.program}</h2>
+      <h2>
+        {program.university} <small>{program.program}</small>
+      </h2>
       <p>
-        {program.is_example && <ExampleTag />} {program.university}. {deadlineText(program)}.
+        {program.is_example && <ExampleTag />} {deadlineText(program)}.
       </p>
       {program.area_match === false && (
         <p className="notice">Bu program senin alanınla eşleşmiyor olabilir.</p>
@@ -129,6 +163,9 @@ function ProgramDetail({ program }: { program: ProgramResult }) {
           </li>
         ))}
       </ul>
+      <button type="button" className="button back" onClick={showList}>
+        Listeye dön
+      </button>
     </>
   );
 }
@@ -170,7 +207,7 @@ function TestDaFGoal({ catalog, profile }: { catalog: Catalog; profile: ProfileF
         {changes?.map((change) => (
           <div key={change.program_id} className="change">
             <p>
-              <strong>{change.program}</strong>, {change.university}:{" "}
+              <strong>{change.university}</strong>, {change.program}:{" "}
               {change.before === change.after
                 ? `yine ${STATUS_LABELS[change.after].toLowerCase()}`
                 : `${STATUS_LABELS[change.before]} → ${STATUS_LABELS[change.after]}`}
