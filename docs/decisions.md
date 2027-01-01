@@ -100,6 +100,8 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 - **LLM hakemin yanında 20 cevabı sen puanlarsın.** Puanların yeni bir ölçümde silinmez.
 - **Alıntının önünde cümle numarası olabilir** ("2Die Note"). Alıntı yine harfi harfine aynı olmalı; yalnızca önündeki rakam artık engel değil.
 
+- **Reranker denendi, eklenmedi.** Hit@5 21/32'den 25/32'ye çıktı ama soru başına ortalama 49 saniye ekledi. Ayrıntı: `docs/learning/09-evaluation.md`.
+
 ## B5 ve B9: Sıralama kontrolü ve yeni programlar (1 Ocak 2027)
 
 - **Cevap anahtarının taslağını senin isteğinle yapay zekâ yazdı** (`data/answer_key/*-taslak.md`). Ölçüm yalnızca asıl dosyayı (`master.yaml`) okur; taslak, sen her değeri kaynakla karşılaştırmadan oraya geçmez. Dezavantajı: hazır değere bakarken hatayı gözden kaçırmak kolay. O yüzden önce **DİKKAT** yazanlara ve linke bak.

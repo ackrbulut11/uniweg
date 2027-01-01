@@ -48,6 +48,23 @@ Belgede cevabı olmayan 6 soru Hit@5'e girmez. Cevapların kendisi ölçülmedi,
 
 Arama doğru parçayı buluyor, ama yeterince üste koyamıyor. Sıradaki deney bu yüzden **reranker**: ilk 30 parçayı soruyla birlikte okuyan ikinci bir model yeniden sıralar. Sözlüğe kelime eklemek bu sorunu çözmez.
 
+## Deney 1: reranker (`BAAI/bge-reranker-v2-m3`)
+
+Tek değişiklik: aramanın getirdiği ilk 30 parçayı (karşılaştırmada 55-88) reranker yeniden sıraladı. Aynı 32 soru.
+
+| Tür | Önce | Reranker ile |
+|---|---|---|
+| Doğrudan | 10/12 | 11/12 |
+| Tamamen Türkçe | 6/9 | 7/9 |
+| Karşılaştırma | 3/6 | 3/6 |
+| Çelişkili ya da eski | 2/5 | 4/5 |
+| **Toplam** | **21/32 (%66)** | **25/32 (%78)** |
+| Ek süre, soru başına | yok | ortalama 49 saniye |
+
+**Karar: uygulamaya eklenmedi.** Sıralama düzeliyor, ama bu bilgisayarın işlemcisinde (ekran kartı kullanılmadan, int8'e küçültülmüş modelle) bir cevap için bir dakikaya yakın beklemek gerekir. Süre, bilgisayar başka iş de yaparken ölçüldü; boşken de parça başına 1 saniyenin üzerindeydi. Ayrıca %90 hedefi yine tutmuyor.
+
+Bu, sorunun sıralamada olduğunu doğruluyor. Sıradaki deney aynı işi yapan çok daha küçük bir model.
+
 ## Ölçerken bulunan hata
 
 Yönetmeliklerde cümle numarası cümleye yapışık yazılıyor: "2Die Sprachkenntnisse sind nachzuweisen". Alıntı kontrolü baştaki rakam yüzünden doğru alıntıyı reddediyordu. Kaynaklarda böyle 332 yer var; düzeltilmeseydi Gemini'nin yönetmeliklerden aldığı birçok doğru değer boşuna atılacaktı.

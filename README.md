@@ -143,7 +143,7 @@ cd backend
 uv run python -m app.evaluation.retrieval data/eval/retrieval_check.yaml
 ```
 
-Daha zor olan yeni soru setinde (32 taslak soru, çelişkili sayfalar dahil) Hit@5 21/32. Doğru parça bu soruların 31'inde ilk 30'un içinde, yani sıradaki iş sıralamayı düzeltmek: [docs/learning/09-evaluation.md](docs/learning/09-evaluation.md).
+Daha zor olan yeni soru setinde (32 taslak soru, çelişkili sayfalar dahil) Hit@5 21/32. Doğru parça bu soruların 31'inde ilk 30'un içinde, yani sıradaki iş sıralamayı düzeltmek. Denenen reranker 25/32'ye çıkardı ama soru başına ortalama 49 saniye eklediği için kullanılmıyor: [docs/learning/09-evaluation.md](docs/learning/09-evaluation.md).
 
 Bütün ölçümler tek komutta. API anahtarı yoksa yalnızca arama ölçülür:
 
