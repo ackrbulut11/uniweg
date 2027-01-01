@@ -33,6 +33,7 @@ export interface Check {
   reason: string;
   value_text: string;
   review_status: ReviewStatus | "absent";
+  note: string | null;
   alternative_group: string | null;
   evidence: Evidence | null;
 }

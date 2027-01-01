@@ -64,6 +64,7 @@ degrees:
       - {key: application_deadline, label: Son başvuru tarihi, kind: deadline}
       - {key: uni_assist, label: uni-assist / VPD, kind: uni_assist}
       - {key: early_application, label: Diploma çıkmadan başvuru, kind: early_application}
+      - {key: extra_exam, label: Ek sınav, kind: text, optional: true}
       - {key: availability, label: Programın durumu, kind: availability, optional: true}
   doctorate:
     label: Doktora

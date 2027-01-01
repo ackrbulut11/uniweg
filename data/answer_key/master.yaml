@@ -1,7 +1,11 @@
-# Cevap anahtarı: Master programlarının şartları, resmi sayfadan elle okunmuş hali.
+# Cevap anahtarı: Master programlarının şartları.
 #
-# Her alan için linkleri aç, değeri iki noktanın sağına yaz. Yazım örneği her alanın
-# üstünde. Programın çıkardığı değerlere bakmadan doldur; ölçüm buna dayanıyor.
+# Değerleri resmi sayfalardan bir yapay zekâ (Claude) çıkardı, taslağı görmeyen ikinci
+# bir yapay zekâ baştan okudu, proje sahibi 1 Ocak 2027'de toplu olarak onayladı. Alan
+# alan elle okunmadı. Alıntılar: master-taslak.md ve master-evidence.yaml.
+#
+# Yeni program eklenince linkleri aç, değeri iki noktanın sağına yaz. Yazım örneği her
+# alanın üstünde.
 #
 # Her alana şunlar da yazılabilir:
 #   kaynakta yok   linklerde bu bilgi geçmiyor
@@ -18,59 +22,59 @@ wuerzburg-ki:
   # En düşük not. Örnek: 2,5 | sınır yok
   # https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/KI-MA-120-20240516-Netz.pdf
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-kuenstliche-intelligenz/bewerbung/
-  min_grade:
+  min_grade: yoruma açık
 
   # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-kuenstliche-intelligenz/bewerbung/
   # https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/KI-MA-120-20240516-Netz.pdf
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
-  english:
+  english: B2; IELTS 6,0; TOEFL 72
 
   # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-kuenstliche-intelligenz/bewerbung/
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
   # https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/KI-MA-120-20240516-Netz.pdf
-  german:
+  german: B2
 
   # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
-  english_or_german:
+  english_or_german: evet
 
   # Toplam AKTS. Örnek: 180
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-kuenstliche-intelligenz/bewerbung/
   # https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/KI-MA-120-20240516-Netz.pdf
-  total_ects:
+  total_ects: 180
 
   # Alan bazlı AKTS. Örnek: Matematik 30; Bilgisayar bilimi 60 | yok
   # https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/KI-MA-120-20240516-Netz.pdf
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-kuenstliche-intelligenz/bewerbung/
-  subject_ects:
+  subject_ects: yoruma açık
 
   # AB dışı öğrenci ücreti. Örnek: ücretsiz | 1500 (dönem başına €) | ücretli
   # https://www.uni-wuerzburg.de/en/international/studying-in-wuerzburg/degree-programmes/before-arrival/costs-and-financing/
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-kuenstliche-intelligenz/bewerbung/
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
-  tuition_non_eu:
+  tuition_non_eu: ücretsiz
 
   # Başvuru başlangıcı. Örnek: 01.04.2027 | AB 01.06.2027; AB dışı 01.04.2027 | sürekli
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-kuenstliche-intelligenz/bewerbung/
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
-  application_start:
+  application_start: yoruma açık
 
   # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-kuenstliche-intelligenz/bewerbung/
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
-  application_deadline:
+  application_deadline: 15.07.
 
   # uni-assist / VPD. Örnek: uni-assist | VPD | uni-assist; VPD | doğrudan
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-kuenstliche-intelligenz/bewerbung/
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
-  uni_assist:
+  uni_assist: VPD
 
   # Diploma çıkmadan başvuru. Örnek: evet | evet 140 (en az AKTS) | hayır
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-kuenstliche-intelligenz/bewerbung/
   # https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/KI-MA-120-20240516-Netz.pdf
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
-  early_application:
+  early_application: evet 150
 
 # ======================================================================
 # Informatik (M.Sc.), Universität Würzburg
@@ -79,59 +83,59 @@ wuerzburg-informatik:
   # En düşük not. Örnek: 2,5 | sınır yok
   # https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/Informatik-MA-120-9aes-20241114-kon-Netz.pdf
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-informatik/bewerbung/
-  min_grade:
+  min_grade: yoruma açık
 
   # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-informatik/bewerbung/
   # https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/Informatik-MA-120-9aes-20241114-kon-Netz.pdf
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
-  english:
+  english: C1; IELTS 7,0; TOEFL 95
 
   # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-informatik/bewerbung/
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
   # https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/Informatik-MA-120-9aes-20241114-kon-Netz.pdf
-  german:
+  german: B2
 
   # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
-  english_or_german:
+  english_or_german: evet
 
   # Toplam AKTS. Örnek: 180
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-informatik/bewerbung/
   # https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/Informatik-MA-120-9aes-20241114-kon-Netz.pdf
-  total_ects:
+  total_ects: 180
 
   # Alan bazlı AKTS. Örnek: Matematik 30; Bilgisayar bilimi 60 | yok
   # https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/Informatik-MA-120-9aes-20241114-kon-Netz.pdf
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-informatik/bewerbung/
-  subject_ects:
+  subject_ects: yoruma açık
 
   # AB dışı öğrenci ücreti. Örnek: ücretsiz | 1500 (dönem başına €) | ücretli
   # https://www.uni-wuerzburg.de/en/international/studying-in-wuerzburg/degree-programmes/before-arrival/costs-and-financing/
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-informatik/bewerbung/
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
-  tuition_non_eu:
+  tuition_non_eu: ücretsiz
 
   # Başvuru başlangıcı. Örnek: 01.04.2027 | AB 01.06.2027; AB dışı 01.04.2027 | sürekli
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-informatik/bewerbung/
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
-  application_start:
+  application_start: 23.01.
 
   # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-informatik/bewerbung/
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
-  application_deadline:
+  application_deadline: 15.03.
 
   # uni-assist / VPD. Örnek: uni-assist | VPD | uni-assist; VPD | doğrudan
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-informatik/bewerbung/
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
-  uni_assist:
+  uni_assist: VPD
 
   # Diploma çıkmadan başvuru. Örnek: evet | evet 140 (en az AKTS) | hayır
   # https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-informatik/bewerbung/
   # https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/Informatik-MA-120-9aes-20241114-kon-Netz.pdf
   # https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/
-  early_application:
+  early_application: evet 150
 
 # ======================================================================
 # Artificial Intelligence and Machine Learning (M.Sc.), TU Darmstadt
@@ -139,19 +143,19 @@ darmstadt-aiml:
 
   # En düşük not. Örnek: 2,5 | sınır yok
   # https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/ordnung_des_studiengangs_m_sc_artificial_intelligence_and_machine_learning_po_2023_14045082.en.pdf
-  min_grade:
+  min_grade: kaynakta yok
 
   # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.informatik.tu-darmstadt.de/studium_fb20/im_studium/studiengaenge_liste/aim_msc.en.jsp
   # https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/ordnung_des_studiengangs_m_sc_artificial_intelligence_and_machine_learning_po_2023_14045082.en.pdf
   # https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp
-  english:
+  english: C1; IELTS 7,0; TOEFL 95
 
   # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp
   # https://www.informatik.tu-darmstadt.de/studium_fb20/im_studium/studiengaenge_liste/aim_msc.en.jsp
   # https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/ordnung_des_studiengangs_m_sc_artificial_intelligence_and_machine_learning_po_2023_14045082.en.pdf
-  german:
+  german: kaynakta yok
 
   # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
   english_or_german:
@@ -159,37 +163,37 @@ darmstadt-aiml:
   # Toplam AKTS. Örnek: 180
   # https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/ordnung_des_studiengangs_m_sc_artificial_intelligence_and_machine_learning_po_2023_14045082.en.pdf
   # https://www.informatik.tu-darmstadt.de/studium_fb20/im_studium/studiengaenge_liste/aim_msc.en.jsp
-  total_ects:
+  total_ects: 180
 
   # Alan bazlı AKTS. Örnek: Matematik 30; Bilgisayar bilimi 60 | yok
   # https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/ordnung_des_studiengangs_m_sc_artificial_intelligence_and_machine_learning_po_2023_14045082.en.pdf
   # https://www.informatik.tu-darmstadt.de/studium_fb20/im_studium/studiengaenge_liste/aim_msc.en.jsp
-  subject_ects:
+  subject_ects: yoruma açık
 
   # AB dışı öğrenci ücreti. Örnek: ücretsiz | 1500 (dönem başına €) | ücretli
   # https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp
-  tuition_non_eu:
+  tuition_non_eu: kaynakta yok
 
   # Başvuru başlangıcı. Örnek: 01.04.2027 | AB 01.06.2027; AB dışı 01.04.2027 | sürekli
   # https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/bewerbungsfristen/bachelor_studiengaenge_2/index.en.jsp
   # https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp
   # https://www.informatik.tu-darmstadt.de/studium_fb20/im_studium/studiengaenge_liste/aim_msc.en.jsp
-  application_start:
+  application_start: 01.06.
 
   # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
   # https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/bewerbungsfristen/bachelor_studiengaenge_2/index.en.jsp
   # https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp
   # https://www.informatik.tu-darmstadt.de/studium_fb20/im_studium/studiengaenge_liste/aim_msc.en.jsp
-  application_deadline:
+  application_deadline: 15.07.
 
   # uni-assist / VPD. Örnek: uni-assist | VPD | uni-assist; VPD | doğrudan
   # https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp
-  uni_assist:
+  uni_assist: doğrudan
 
   # Diploma çıkmadan başvuru. Örnek: evet | evet 140 (en az AKTS) | hayır
   # https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/ordnung_des_studiengangs_m_sc_artificial_intelligence_and_machine_learning_po_2023_14045082.en.pdf
   # https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp
-  early_application:
+  early_application: evet
 
 # ======================================================================
 # AI & Robotics (M.Sc.), UTN Nürnberg
@@ -198,19 +202,19 @@ utn-ai-robotics:
   # En düşük not. Örnek: 2,5 | sınır yok
   # https://www.utn.de/files/2025/02/250220_Eignungssatzung_L2.pdf
   # https://www.utn.de/en/study/application-to-study/
-  min_grade:
+  min_grade: yoruma açık
 
   # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.utn.de/en/study/application-to-study/
   # https://www.utn.de/en/study/ai-robotics-en/
   # https://www.utn.de/files/2025/02/250220_Eignungssatzung_L2.pdf
-  english:
+  english: IELTS 6,5; TOEFL 90
 
   # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.utn.de/en/study/application-to-study/
   # https://www.utn.de/en/study/ai-robotics-en/
   # https://www.utn.de/en/study/faq/
-  german:
+  german: gerekmiyor
 
   # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
   english_or_german:
@@ -219,39 +223,39 @@ utn-ai-robotics:
   # https://www.utn.de/en/study/application-to-study/
   # https://www.utn.de/files/2025/02/250220_Eignungssatzung_L2.pdf
   # https://www.utn.de/en/study/ai-robotics-en/
-  total_ects:
+  total_ects: kaynakta yok
 
   # Alan bazlı AKTS. Örnek: Matematik 30; Bilgisayar bilimi 60 | yok
   # https://www.utn.de/files/2025/02/250220_Eignungssatzung_L2.pdf
   # https://www.utn.de/en/study/application-to-study/
   # https://www.utn.de/en/study/ai-robotics-en/
-  subject_ects:
+  subject_ects: Bilgisayar bilimi 24; Matematik 18
 
   # AB dışı öğrenci ücreti. Örnek: ücretsiz | 1500 (dönem başına €) | ücretli
   # https://www.utn.de/en/study/faq/
   # https://www.utn.de/en/study/application-to-study/
-  tuition_non_eu:
+  tuition_non_eu: ücretsiz
 
   # Başvuru başlangıcı. Örnek: 01.04.2027 | AB 01.06.2027; AB dışı 01.04.2027 | sürekli
   # https://www.utn.de/en/study/application-to-study/
   # https://www.utn.de/en/study/ai-robotics-en/
-  application_start:
+  application_start: 01.03.2027
 
   # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
   # https://www.utn.de/en/study/application-to-study/
   # https://www.utn.de/en/study/ai-robotics-en/
-  application_deadline:
+  application_deadline: 30.04.2027
 
   # uni-assist / VPD. Örnek: uni-assist | VPD | uni-assist; VPD | doğrudan
   # https://www.utn.de/en/study/application-to-study/
   # https://www.utn.de/en/study/faq/
-  uni_assist:
+  uni_assist: uni-assist
 
   # Diploma çıkmadan başvuru. Örnek: evet | evet 140 (en az AKTS) | hayır
   # https://www.utn.de/en/study/application-to-study/
   # https://www.utn.de/files/2025/02/250220_Eignungssatzung_L2.pdf
   # https://www.utn.de/en/study/faq/
-  early_application:
+  early_application: evet 140
 
 # ======================================================================
 # Informatik (M.Sc.), Goethe-Universität Frankfurt
@@ -260,52 +264,52 @@ frankfurt-informatik:
   # En düşük not. Örnek: 2,5 | sınır yok
   # https://www.uni-frankfurt.de/143118241/Informatik__MSc__nichtamtliche_Lesefassung.pdf
   # https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung
-  min_grade:
+  min_grade: kaynakta yok
 
   # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung
   # https://www.uni-frankfurt.de/143118241/Informatik__MSc__nichtamtliche_Lesefassung.pdf
-  english:
+  english: B1; IELTS 3,5; TOEFL 57
 
   # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung
   # https://www.uni-frankfurt.de/de/studium/bewerbung-einschreibung/internationale-studierende/sprachkenntnisse
   # https://www.uni-frankfurt.de/143118241/Informatik__MSc__nichtamtliche_Lesefassung.pdf
-  german:
+  german: DSH-2; TestDaF 4 4 4 4
 
   # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
-  english_or_german:
+  english_or_german: hayır
 
   # Toplam AKTS. Örnek: 180
   # https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung
   # https://www.uni-frankfurt.de/143118241/Informatik__MSc__nichtamtliche_Lesefassung.pdf
-  total_ects:
+  total_ects: 180
 
   # Alan bazlı AKTS. Örnek: Matematik 30; Bilgisayar bilimi 60 | yok
   # https://www.uni-frankfurt.de/143118241/Informatik__MSc__nichtamtliche_Lesefassung.pdf
   # https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung
-  subject_ects:
+  subject_ects: kaynakta yok
 
   # AB dışı öğrenci ücreti. Örnek: ücretsiz | 1500 (dönem başına €) | ücretli
   # https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung
-  tuition_non_eu:
+  tuition_non_eu: kaynakta yok
 
   # Başvuru başlangıcı. Örnek: 01.04.2027 | AB 01.06.2027; AB dışı 01.04.2027 | sürekli
   # https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung
-  application_start:
+  application_start: 01.04.
 
   # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
   # https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung
-  application_deadline:
+  application_deadline: 30.06.
 
   # uni-assist / VPD. Örnek: uni-assist | VPD | uni-assist; VPD | doğrudan
   # https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung
-  uni_assist:
+  uni_assist: uni-assist
 
   # Diploma çıkmadan başvuru. Örnek: evet | evet 140 (en az AKTS) | hayır
   # https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung
   # https://www.uni-frankfurt.de/143118241/Informatik__MSc__nichtamtliche_Lesefassung.pdf
-  early_application:
+  early_application: evet
 
 # ======================================================================
 # Artificial Intelligence (M.Sc.), FAU Erlangen-Nürnberg
@@ -314,17 +318,17 @@ fau-ai:
   # En düşük not. Örnek: 2,5 | sınır yok
   # https://www.fau.de/wp-json/rrze-faubox/v1/download?file=%2Fwebdav%2FL1%2FPO%2FTech%2FArtificial_Intelligence_Master%2Fkonsolidierte_Fassungen%2FFPOMScAI_20240328_idF_20260213.pdf&sig=db7d601e1cd6ce6eeffefa8c2b5b9489c0262b0ecaccd6a8de6b72e2f894536f
   # https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/
-  min_grade:
+  min_grade: 2,5
 
   # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/
   # https://www.fau.de/wp-json/rrze-faubox/v1/download?file=%2Fwebdav%2FL1%2FPO%2FTech%2FArtificial_Intelligence_Master%2Fkonsolidierte_Fassungen%2FFPOMScAI_20240328_idF_20260213.pdf&sig=db7d601e1cd6ce6eeffefa8c2b5b9489c0262b0ecaccd6a8de6b72e2f894536f
-  english:
+  english: B2; TOEFL 80
 
   # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/
   # https://www.fau.de/wp-json/rrze-faubox/v1/download?file=%2Fwebdav%2FL1%2FPO%2FTech%2FArtificial_Intelligence_Master%2Fkonsolidierte_Fassungen%2FFPOMScAI_20240328_idF_20260213.pdf&sig=db7d601e1cd6ce6eeffefa8c2b5b9489c0262b0ecaccd6a8de6b72e2f894536f
-  german:
+  german: kaynakta yok
 
   # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
   english_or_german:
@@ -332,34 +336,34 @@ fau-ai:
   # Toplam AKTS. Örnek: 180
   # https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/
   # https://www.fau.de/wp-json/rrze-faubox/v1/download?file=%2Fwebdav%2FL1%2FPO%2FTech%2FArtificial_Intelligence_Master%2Fkonsolidierte_Fassungen%2FFPOMScAI_20240328_idF_20260213.pdf&sig=db7d601e1cd6ce6eeffefa8c2b5b9489c0262b0ecaccd6a8de6b72e2f894536f
-  total_ects:
+  total_ects: kaynakta yok
 
   # Alan bazlı AKTS. Örnek: Matematik 30; Bilgisayar bilimi 60 | yok
   # https://www.fau.de/wp-json/rrze-faubox/v1/download?file=%2Fwebdav%2FL1%2FPO%2FTech%2FArtificial_Intelligence_Master%2Fkonsolidierte_Fassungen%2FFPOMScAI_20240328_idF_20260213.pdf&sig=db7d601e1cd6ce6eeffefa8c2b5b9489c0262b0ecaccd6a8de6b72e2f894536f
   # https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/
-  subject_ects:
+  subject_ects: yoruma açık
 
   # AB dışı öğrenci ücreti. Örnek: ücretsiz | 1500 (dönem başına €) | ücretli
   # https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/tuition-fees-for-students-from-non-eu-states/
   # https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/
-  tuition_non_eu:
+  tuition_non_eu: 4000
 
   # Başvuru başlangıcı. Örnek: 01.04.2027 | AB 01.06.2027; AB dışı 01.04.2027 | sürekli
   # https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/
-  application_start:
+  application_start: 15.02.
 
   # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
   # https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/
-  application_deadline:
+  application_deadline: 31.05.
 
   # uni-assist / VPD. Örnek: uni-assist | VPD | uni-assist; VPD | doğrudan
   # https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/
-  uni_assist:
+  uni_assist: doğrudan
 
   # Diploma çıkmadan başvuru. Örnek: evet | evet 140 (en az AKTS) | hayır
   # https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/
   # https://www.fau.de/wp-json/rrze-faubox/v1/download?file=%2Fwebdav%2FL1%2FPO%2FTech%2FArtificial_Intelligence_Master%2Fkonsolidierte_Fassungen%2FFPOMScAI_20240328_idF_20260213.pdf&sig=db7d601e1cd6ce6eeffefa8c2b5b9489c0262b0ecaccd6a8de6b72e2f894536f
-  early_application:
+  early_application: evet
 
 # ======================================================================
 # Informatik (M.Sc.), OTH Regensburg
@@ -368,19 +372,19 @@ regensburg-informatik:
   # En düşük not. Örnek: 2,5 | sınır yok
   # https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf
   # https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min
-  min_grade:
+  min_grade: yoruma açık
 
   # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.oth-regensburg.de/studiengang/informatik-studieren-master
   # https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min
   # https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf
-  english:
+  english: kaynakta yok
 
   # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/bewerbung
   # https://www.oth-regensburg.de/studiengang/informatik-studieren-master
   # https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf
-  german:
+  german: DSH-1; TestDaF 3 3 3 3; C1
 
   # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
   english_or_german:
@@ -389,38 +393,38 @@ regensburg-informatik:
   # https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf
   # https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min
   # https://www.oth-regensburg.de/studiengang/informatik-studieren-master
-  total_ects:
+  total_ects: 180
 
   # Alan bazlı AKTS. Örnek: Matematik 30; Bilgisayar bilimi 60 | yok
   # https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf
   # https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min
   # https://www.oth-regensburg.de/studiengang/informatik-studieren-master
-  subject_ects:
+  subject_ects: kaynakta yok
 
   # AB dışı öğrenci ücreti. Örnek: ücretsiz | 1500 (dönem başına €) | ücretli
   # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/finanzierung
   # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/bewerbung
-  tuition_non_eu:
+  tuition_non_eu: ücretsiz
 
   # Başvuru başlangıcı. Örnek: 01.04.2027 | AB 01.06.2027; AB dışı 01.04.2027 | sürekli
   # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/bewerbung
   # https://www.oth-regensburg.de/studiengang/informatik-studieren-master
-  application_start:
+  application_start: 01.05.
 
   # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
   # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/bewerbung
   # https://www.oth-regensburg.de/studiengang/informatik-studieren-master
-  application_deadline:
+  application_deadline: 15.06.
 
   # uni-assist / VPD. Örnek: uni-assist | VPD | uni-assist; VPD | doğrudan
   # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/bewerbung
-  uni_assist:
+  uni_assist: VPD
 
   # Diploma çıkmadan başvuru. Örnek: evet | evet 140 (en az AKTS) | hayır
   # https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf
   # https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min
   # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/bewerbung
-  early_application:
+  early_application: evet
 
 # ======================================================================
 # Informatik (M.Sc.), TH Rosenheim
@@ -428,53 +432,53 @@ rosenheim-informatik:
 
   # En düşük not. Örnek: 2,5 | sınır yok
   # https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf
-  min_grade:
+  min_grade: yoruma açık
 
   # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik
   # https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf
   # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
-  english:
+  english: B2; IELTS 6,0; TOEFL 72
 
   # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
   # https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik
   # https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf
-  german:
+  german: B2; DSH-1; TestDaF 3 3 3 3
 
   # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
-  english_or_german:
+  english_or_german: hayır
 
   # Toplam AKTS. Örnek: 180
   # https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf
   # https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik
-  total_ects:
+  total_ects: 180
 
   # Alan bazlı AKTS. Örnek: Matematik 30; Bilgisayar bilimi 60 | yok
   # https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf
   # https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik
-  subject_ects:
+  subject_ects: kaynakta yok
 
   # AB dışı öğrenci ücreti. Örnek: ücretsiz | 1500 (dönem başına €) | ücretli
   # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/was-kostet-das-studium-studierendenwerksbeitrag-und-studiengebuehren
   # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
-  tuition_non_eu:
+  tuition_non_eu: 500
 
   # Başvuru başlangıcı. Örnek: 01.04.2027 | AB 01.06.2027; AB dışı 01.04.2027 | sürekli
   # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
   # https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik
-  application_start:
+  application_start: 15.02.2027
 
   # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
   # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
   # https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik
-  application_deadline:
+  application_deadline: 15.07.2027
 
   # uni-assist / VPD. Örnek: uni-assist | VPD | uni-assist; VPD | doğrudan
   # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
-  uni_assist:
+  uni_assist: uni-assist
 
   # Diploma çıkmadan başvuru. Örnek: evet | evet 140 (en az AKTS) | hayır
   # https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf
   # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
-  early_application:
+  early_application: yoruma açık

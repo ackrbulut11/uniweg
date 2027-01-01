@@ -34,6 +34,7 @@ class Check(BaseModel):
     reason: str
     value_text: str
     review_status: str
+    note: str | None
     alternative_group: str | None
     evidence: Evidence | None
 
@@ -159,6 +160,7 @@ def _evaluate_program(program: Program, profile, today: date, intake: str) -> Pr
             reason=outcomes[req.field].reason,
             value_text=value_text(req),
             review_status=req.review_status,
+            note=req.note,
             alternative_group=req.alternative_group,
             evidence=req.evidence,
         )

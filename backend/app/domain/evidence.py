@@ -84,7 +84,9 @@ def _missing_dates(value: DateValue, quote: str) -> list[str]:
         if day not in numbers:
             missing.append(str(day))
         in_words = bool(words.intersection(MONTH_NAMES[month - 1]))
-        if not (in_words if names_a_month else month in numbers):
+        # A table row may write one date as "23.1." and the next as "31 Aug".
+        in_figures = re.search(rf"(?<!\d)0?{day}\.\s?0?{month}(?!\d)", quote)
+        if not (in_figures or (in_words if names_a_month else month in numbers)):
             missing.append(text.MONTHS[month - 1])
         if value.year_stated and not {year, year % 100} & numbers:
             missing.append(str(year))

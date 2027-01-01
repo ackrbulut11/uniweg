@@ -60,6 +60,12 @@ early_application:
     gerekiyor? Kaynak yalnızca yüzde veriyorsa min_ects boş kalsın, note'ta yaz.
   sources: [application_page, regulations, admission_rules, faq, international_application]
 
+extra_exam:
+  ask: >-
+    Başvuranın ayrıca girmesi gereken sınav (GRE, GATE, üniversitenin yeterlik sınavı) ve
+    kimlerin muaf olduğu. Dil sınavı sayılmaz. Böyle bir sınav yoksa found=false.
+  sources: [application_page, program_page, regulations, admission_rules]
+
 availability:
   ask: Program artık yeni öğrenci almıyorsa (kapatıldı, son alım yapıldı) open=false. Böyle bir ifade yoksa found=false.
   sources: [program_page, international_application, application_page]

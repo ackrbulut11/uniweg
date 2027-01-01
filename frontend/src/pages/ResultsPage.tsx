@@ -115,6 +115,7 @@ function ProgramDetail({ program }: { program: ProgramResult }) {
               {check.review_status === "pending" && ` (${REVIEW_LABELS.pending.toLowerCase()})`}
             </p>
             <p className="muted">{check.reason}</p>
+            {check.note && check.note !== check.reason && <p>Not: {check.note}</p>}
             {check.evidence && (
               <details>
                 <summary>Kaynağı göster</summary>

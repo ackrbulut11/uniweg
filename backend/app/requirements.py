@@ -138,7 +138,7 @@ def load_programs(conn: Connection, degree_level: str) -> list[Program]:
         by_program.setdefault(row["program_id"], {})[row["field"]] = row
 
     programs = []
-    for program in queries.list_programs(conn, degree_level):
+    for program in queries.list_shown_programs(conn, degree_level):
         rows = by_program.get(program["program_id"], {})
         requirements = []
         for spec in load_catalog().degrees[degree_level].fields:

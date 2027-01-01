@@ -1,5 +1,7 @@
 """Integration tests use a separate database on the docker compose server."""
 
+import os
+
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
@@ -16,7 +18,8 @@ from app.rag.llm import ChatModel
 from app.seed_examples import seed_examples
 from app.settings import get_settings
 
-TEST_DB = "uniweg_test"
+# Another name lets two test runs go on at the same time.
+TEST_DB = os.environ.get("TEST_DB", "uniweg_test")
 
 
 @pytest.fixture(scope="session")

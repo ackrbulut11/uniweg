@@ -22,6 +22,7 @@ const program: ProgramResult = {
       status: "unclear",
       reason: "Kontrol edilmedi.",
       value_text: "En az 180 AKTS",
+      note: "Ek dersle tamamlanabilir.",
       review_status: "pending",
       alternative_group: null,
       evidence: { quote: "180 ECTS", url: "https://example.org/x", checked_at: "2027-01-01" },
@@ -78,6 +79,7 @@ test("results show the status in words, the estimate and the evidence", async ()
     "https://example.org/x",
   );
   expect(main.getByText(/Kontrol tarihi: 1 Ocak 2027/)).toBeTruthy();
+  expect(main.getByText("Not: Ek dersle tamamlanabilir.")).toBeTruthy();
 });
 
 test.each([

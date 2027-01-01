@@ -52,6 +52,12 @@ def dated(day, **extra):
         ("deadline", dated("2027-04-30"), "March 1 through April 30, 2027"),
         ("deadline", dated("2027-07-15", year_stated=False), "bis zum 15.7. eingereicht"),
         ("deadline", dated("2027-03-15", year_stated=False), "bis 15. März"),
+        # Another date of the same row is written with the name of its month.
+        (
+            "start_date",
+            dated("2027-01-23", year_stated=False),
+            "23.1.-15.3. (WS)/ end of Aug.-31.10. (SS)",
+        ),
         ("deadline", {"type": "rolling"}, "jederzeit"),
         ("early_application", {"allowed": True, "min_ects": 150}, "mindestens 150 ECTS"),
     ],
@@ -95,6 +101,7 @@ def test_value_that_is_in_the_quote(kind, value, quote):
         ),
         ("deadline", dated("2027-07-15"), "bis zum 15. Mai 2027", ["Temmuz"]),
         ("deadline", dated("2027-07-15"), "bis zum 15. Juli", ["2027"]),
+        ("deadline", dated("2027-07-15", year_stated=False), "15. Mai, Abschnitt 7", ["Temmuz"]),
         ("deadline", dated("2027-07-15"), "bis Juli 2027", ["15"]),
     ],
 )

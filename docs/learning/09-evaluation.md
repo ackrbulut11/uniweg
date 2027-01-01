@@ -63,7 +63,23 @@ Tek değişiklik: aramanın getirdiği ilk 30 parçayı (karşılaştırmada 55-
 
 **Karar: uygulamaya eklenmedi.** Sıralama düzeliyor, ama bu bilgisayarın işlemcisinde (ekran kartı kullanılmadan, int8'e küçültülmüş modelle) bir cevap için bir dakikaya yakın beklemek gerekir. Süre, bilgisayar başka iş de yaparken ölçüldü; boşken de parça başına 1 saniyenin üzerindeydi. Ayrıca %90 hedefi yine tutmuyor.
 
-Bu, sorunun sıralamada olduğunu doğruluyor. Sıradaki deney aynı işi yapan çok daha küçük bir model.
+Bu, sorunun sıralamada olduğunu doğruluyor.
+
+## Deney 2: küçük reranker (`cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`)
+
+Aynı parçalar, aynı 32 soru.
+
+| Tür | Önce | Yalnızca reranker | İki sıralama birlikte |
+|---|---|---|---|
+| Doğrudan | 10/12 | 11/12 | 11/12 |
+| Tamamen Türkçe | 6/9 | 6/9 | 7/9 |
+| Karşılaştırma | 3/6 | 2/6 | 4/6 |
+| Çelişkili ya da eski | 2/5 | 3/5 | 2/5 |
+| **Toplam** | **21/32 (%66)** | **22/32 (%69)** | **24/32 (%75)** |
+
+Ek süre soru başına ortalama 6 saniye (bilgisayar başka iş de yaparken).
+
+**Karar: şimdilik eklenmedi.** En iyi sonuç 3 soruluk bir fark; 32 soruda bu tesadüf olabilir. "Birlikte" seçeneğini de sonuçlara bakarak seçmiş oluruz. Gemini çalışınca asıl soru ölçülecek: cevabın doğruluğu artıyor mu? Artıyorsa 6 saniyeye değer.
 
 ## Ölçerken bulunan hata
 

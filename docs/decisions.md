@@ -104,7 +104,13 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 
 ## B5 ve B9: Sıralama kontrolü ve yeni programlar (1 Ocak 2027)
 
-- **Cevap anahtarının taslağını senin isteğinle yapay zekâ yazdı** (`data/answer_key/*-taslak.md`). Ölçüm yalnızca asıl dosyayı (`master.yaml`) okur; taslak, sen her değeri kaynakla karşılaştırmadan oraya geçmez. Dezavantajı: hazır değere bakarken hatayı gözden kaçırmak kolay. O yüzden taslağı görmeyen ikinci bir yapay zekâ şartları baştan çıkardı; 88 cevabın 85'i aynı çıktı. Son onay yine senin.
+- **Cevap anahtarının taslağını senin isteğinle yapay zekâ yazdı** (`data/answer_key/*-taslak.md`). Ölçüm yalnızca asıl dosyayı (`master.yaml`) okur. Taslağı görmeyen ikinci bir yapay zekâ şartları baştan çıkardı; 88 cevabın 85'i aynı çıktı.
+- **Master anahtarı 1 Ocak 2027'de toplu onaylandı.** Alan alan elle okunmadı. Bu yüzden Gemini'nin doğruluğu, insan okumasına değil, iki kez kontrol edilmiş yapay zekâ okumasına göre ölçülmüş olacak; sonucu yazarken bunu söyle. Bachelor ve doktora hâlâ taslak.
+- **Onaylı değerler `app.approved` ile uygulamaya yazılır.** Aynı alıntı kontrolünden geçer, biri bile geçmezse hiçbiri yazılmaz. Onay sayfasında zaten onaylı olan değere dokunmaz, farkı söyler.
+- **Ek sınav ayrı bir alan** (`extra_exam`), örneğin FAU'da GRE. Kime gerektiğini Python bilemediği için hep "belirsiz" ve programı tek başına "tutuyor" yapmaz.
+- **Nüanslar "Not" olarak görünür**, örneğin "üçüncü döneme kadar A2 Almanca". Notları yapay zekâ yazdı, kararı etkilemezler.
+- **ÖRNEK programlar, o derecede gerçek program varsa listede çıkmaz.**
+- **Küçük reranker da denendi, eklenmedi**: 24/32, soru başına 6 saniye. Fark 3 soru.
 - **Frankfurt yönetmeliğini program indirmiyor**, çünkü sitenin robots.txt dosyası bunu istemiyor. Dosya senin isteğinle Chrome'da bir kez açılıp `data/manual/` altına kaydedildi.
 - **PDF'te üstü çizili metin alınmaz.** Yürürlükten kalkmış kural demek.
 - **30 günden eski kaynakta** "tekrar kontrol et" yazar. Değerin durumu değişmez, yalnızca uyarır.

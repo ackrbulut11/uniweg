@@ -1,0 +1,364 @@
+# Cevap anahtarındaki değerlerin alıntıları ve sonuç sayfasında görünen notlar.
+# Değerler master.yaml dosyasında. Uygulamaya yazan komut: uv run python -m app.approved
+# Anahtarda olmayan alan (extra_exam) değerini burada taşır.
+
+wuerzburg-ki:
+  min_grade:
+    quote:
+    - Werden die Voraussetzungen mit einer Abschlussnote oder Durchschnittsnote von 2,5 oder besser erfüllt
+      so kann der Zugang direkt gewährt werden. Werden die Voraussetzungen mit einer schlechteren Note
+      erfüllt dann erfolgt die Einladung zu einer Eignungsprüfung.
+    note: 2,5 ve daha iyi notla doğrudan kabul. Daha kötü notta elenmezsin, yeterlik sınavına çağrılırsın.
+  english:
+    quote:
+    - 'englische Sprachkenntnisse auf dem Niveau B2 des Gemeinsamen Europäischen
+
+      Referenzrahmens für Sprachen (GER); der Nachweis erfolgt in geeigneter Weise, zum
+
+      Beispiel durch:
+
+      (1) den Test of English as a Foreign Language (TOEFL) mit mindestens 72
+
+      Punkten (internet-based TOEFL-Test) oder
+
+      (2) das International Englisch Language Test System (IELTS) mit einem Ergebnis
+
+      von 6,0 oder besser'
+    note: İngilizceyle girersen üçüncü döneme kayda kadar A2 Almanca göstermen gerekiyor.
+  german:
+    quote:
+    - Künstliche Intelligenz sind Kenntnisse der deutschen Sprache mindestens auf dem Niveau B2
+    note: Sayfa bir yerde DSH-2, bir yerde B2 diyor. Yönetmelik B2 diyor.
+  total_ects:
+    quote:
+    - Einen Abschluss in einem Bachelor-Studiengang im Umfang von 180 ECTS-Punkten
+  subject_ects:
+    quote:
+    - mindestens 100 ECTS- Punkten im Bereich der mathematischen und informatischen Grundlagen, darunter
+      mindestens 30 ECTS-Punkte aus dem Bereich der Mathematik oder Künstlichen Intelligenz
+    note: Matematik ve bilgisayarın temellerinden toplam 100 AKTS, bunun en az 30'u matematik ya da yapay
+      zekâdan.
+  tuition_non_eu:
+    quote:
+    - There are no tuition fees at the University of Würzburg.
+  application_start:
+    quote:
+    - Bewerbungszeitraum ist von Juni bis 15. Juli.
+    note: 'Gün yazmıyor: bir sayfa “Haziran”, diğeri “Mayıs sonu” diyor.'
+  application_deadline:
+    quote:
+    - Bewerbungen müssen vollständig über WueStudy bis zum 15.7. eingereicht werden.
+  uni_assist:
+    quote:
+    - uni-Assist VPD (nur wenn der Bachelorabschluss nicht in Europa erworben wurde)
+  early_application:
+    quote:
+    - Für den vorläufigen Zugang müssen bereits mindestens 150 ECTS erbracht worden sein.
+wuerzburg-informatik:
+  min_grade:
+    quote:
+    - Werden die Voraussetzungen mit einer Abschlussnote oder Durchschnittsnote von 2,5 oder besser erfüllt
+      so kann der Zugang direkt gewährt werden. Werden die Voraussetzungen mit einer schlechteren Note
+      erfüllt dann erfolgt die Einladung zu einer Eignungsprüfung.
+    note: 2,5 ve daha iyi notla doğrudan kabul. Daha kötü notta elenmezsin, yeterlik sınavına çağrılırsın.
+  english:
+    quote:
+    - 'englische Sprachkenntnisse auf dem Niveau C1 des Gemeinsamen Europäischen
+
+      Referenzrahmens für Sprachen (GER); der Nachweis erfolgt in geeigneter Weise,
+
+      zum Beispiel durch:
+
+      (1) den Test of English as a Foreign Language (TOEFL) mit mindestens 95
+
+      Punkten (internet-based TOEFL-Test) oder
+
+      (2) das International English Language Test System (IELTS) mit einem Ergebnis
+
+      von 7,0 oder besser'
+    note: Sayfanın bir yerinde B2 yazıyor; yönetmelik ve belge listesi C1 istiyor. İngilizceyle girersen
+      üçüncü döneme kayda kadar A2 Almanca göstermen gerekiyor.
+  german:
+    quote:
+    - Deutscher Sprachnachweis mit Niveau B2
+  total_ects:
+    quote:
+    - Einen Abschluss in einem Bachelor-Studiengang im Umfang von 180 ECTS-Punkten
+  subject_ects:
+    quote:
+    - darunter mindestens 25 ECTS-Punkte aus dem Bereich der Mathematik und theoretischen Informatik
+    note: Matematik ve bilgisayarın temellerinden toplam 100 AKTS, bunun en az 25'i matematik ve teorik
+      bilgisayar biliminden.
+  tuition_non_eu:
+    quote:
+    - There are no tuition fees at the University of Würzburg.
+  application_start:
+    quote:
+    - '| Informatik (Computer Science) | WUESTUDY | WS/ SS | 23.1.-15.3. (WS)/ end of Aug.-31.10. (SS)**
+      |'
+  application_deadline:
+    quote:
+    - Bewerbungsfrist für das Wintersemester ist der 15.3.
+  uni_assist:
+    quote:
+    - uni-Assist VPD (nur wenn der Bachelorabschluss nicht in Deutschland erworben wurde)
+  early_application:
+    quote:
+    - Für den vorläufigen Zugang müssen bereits mindestens 150 ECTS erbracht worden sein.
+darmstadt-aiml:
+  english:
+    quote:
+    - UNIcert level III, TOEFL test (Paper 550, CBT 213, iBT 95), IELTS 7.0, CEFR C1 or equivalent.
+  total_ects:
+    quote:
+    - completion of a program that imparts competences amounting to at least 180 ECTS credit points (CP).
+  subject_ects:
+    quote:
+    - at least 60 CP must not be significantly different from the acquired entry-level skills
+    note: En az 60 AKTS, Darmstadt'ın Informatik lisansındaki içeriklere benzemeli. Alan alan sayı yok.
+  application_start:
+    quote:
+    - 'Summer term: 01.12.-15.01. | Winter term: 01.06.-15.07.'
+    note: Bazı programlar 1 Mart 2027'den itibaren erken başvuru alacak; liste Şubat'ta çıkıyor.
+  application_deadline:
+    quote:
+    - for applicants for a winter semester until July 15th of the year (cut-off deadline)
+  uni_assist:
+    quote:
+    - Log in to the TUCaN application portal using your email address and password.
+  early_application:
+    quote:
+    - It is possible to apply without having your Bachelor's degree certificate.
+utn-ai-robotics:
+  min_grade:
+    quote:
+    - Eine Abschlussnote schlechter als 3,0 senkt die Punktzahl um zwei Punkte.
+    note: Not sınırı yok, puan sistemi var. 2,0'dan kötü not puan düşürüyor.
+  english:
+    quote:
+    - TOEFL internet-based min. 90 points, TOEFL computer-based min. 233 points, IELTS min. overall score
+      6.5, Cambridge language assessment C1 advanced.
+  german:
+    quote:
+    - No, proof of German language proficiency is not required at the time of application.
+    note: Başvuruda gerekmiyor. Yüksek lisans tezine kaydolana kadar A2 isteniyor.
+  subject_ects:
+    quote:
+    - "Excellent knowledge of Computer Sciences:\n - Introduction to Computer Science, Programming, Algorithms\
+      \ and Data Structures, as well as one of the following subjects: Theoretical Computer Science, Computer\
+      \ Architecture, Computer Networks, or Software Engineering (minimum of 24 ECTS credits or equivalent).\n\
+      - Mathematical references in analysis and linear algebra (at least 18 ECTS or equivalent)"
+  tuition_non_eu:
+    quote:
+    - The program is free of tuition fees
+  application_start:
+    quote:
+    - 'Expected: March 1 through April 30, 2027'
+    note: Kaynak bu tarihe “beklenen” (expected) diyor, değişebilir.
+  application_deadline:
+    quote:
+    - 'Expected: March 1 through April 30, 2027'
+    note: Kaynak bu tarihe “beklenen” (expected) diyor, değişebilir.
+  uni_assist:
+    quote:
+    - All prospective students with a degree obtained outside of Germany or the EU/EEA have to additionally
+      register with uni-assist e. V.
+    note: Ayrıca üniversitenin kendi sistemine de başvuruluyor. VPD kabul edilmiyor.
+  early_application:
+    quote:
+    - erfolgreich absolvierten Module im Umfang von mindestens 140 ECTS im
+frankfurt-informatik:
+  english:
+    quote:
+    - 'Nachweis von Englischkenntnissen auf dem Sprachniveau B1 des
+
+      „Gemeinsamen europäischen Referenzrahmens für Sprache des Europarates“ vom September 2000 (TOEFL
+      57 Punkte oder
+
+      IELTS Grade 3,5 – 4,5'
+    note: IELTS için kaynakta “3,5 – 4,5” aralığı yazıyor.
+  german:
+    quote:
+    - 'Anerkannte Deutschnachweise für das Niveau DSH-2
+
+
+      ### Sprachzertifikate
+
+
+      - DSH-2: an einem bei der HRK registrierten Standort
+
+      - TestDaF: alle Prüfungsergebnisse mit mindestens TDN 4'
+  total_ects:
+    quote:
+    - mit einer Regelstudienzeit von mind. 6 Semestern/180 CP.
+  application_start:
+    quote:
+    - Bewerben Sie sich im Zeitraum zwischen dem 01.04. - 30.06. (Wintersemester)
+  application_deadline:
+    quote:
+    - Bewerben Sie sich im Zeitraum zwischen dem 01.04. - 30.06. (Wintersemester)
+  uni_assist:
+    quote:
+    - Die Bewerbung erfolgt online über das Bewerbungsportal von uni-assist.
+  early_application:
+    quote:
+    - wenn mindestens 80% der für den Bachelorabschluss erforderlichen CP erreicht wurden und die Bachelorarbeit
+      bereits angemeldet/abgeschlossen wurde
+    note: AKTS'nin en az %80'i tamamlanmış ve bitirme tezi kaydedilmiş olmalı.
+fau-ai:
+  min_grade:
+    quote:
+    - 'zwischen 1,51 und
+
+      2,5 beträgt, wird nach Abs. 4 bewertet. 3Satz 1 gilt entsprechend im Falle des Abs. 1
+
+      Satz 3, wenn der Durchschnitt der separat nachgewiesenen Kompetenzen 1,5 oder
+
+      besser beträgt. 4Bewerberinnen und Bewerber, deren Gesamtnote des einschlägigen
+
+      Abschlusses bzw. deren Durchschnitt der bisherigen Leistungen 2,51 oder schlechter'
+    note: 1,5 ve daha iyi notla doğrudan kabul, 1,51 ile 2,5 arasında çevrim içi sınav var.
+  english:
+    quote:
+    - TOEFL score of at least 80/120 or equivalent qualification
+    - Sprachkenntnisse auf dem Niveau von mindestens B2
+    note: B2 düzeyi yönetmelikte (§ 42) yazıyor.
+  subject_ects:
+    quote:
+    - "Courses on Programming and Algorithmics amounting to ≥ 20 ECTS\n - Theoretical CS and Logic amounting\
+      \ to ≥ 15 ECTS\n - Databases and Conceptual Modelling amounting to ≥ 5 ECTS\n - Mathematics of CS\
+      \ (Analysis, Linear Algebra, Stochastics) amounting to ≥ 20 ECTS and\n - Software Engineering amounting\
+      \ to ≥ 10 ECTS"
+    note: Programlama 20, teorik bilgisayar bilimi 15, veritabanı 5, matematik 20, yazılım mühendisliği
+      10 AKTS. Alan başına 5 AKTS'ye kadar eksik sonradan tamamlanabiliyor. 12 AKTS'lik bitirme tezi de
+      isteniyor.
+  tuition_non_eu:
+    quote:
+    - The tuition fees in the MSc AI program will amount to 4000€ per semester.
+  application_start:
+    quote:
+    - February 15 to May 31 for applicants for the winter term
+  application_deadline:
+    quote:
+    - February 15 to May 31 for applicants for the winter term
+  uni_assist:
+    quote:
+    - The application for the master program must be submitted online, via the campo portal
+  early_application:
+    quote:
+    - In case you do not have your Bachelor’s certificate at the time of applying to FAU we need a confirmation
+      of your university that you will receive it soon.
+    note: AB dışı diplomada tam diploma kayıt günü elinde olmalı.
+  extra_exam:
+    value: AB dışından başvurana GRE (General ve Mathematics) ya da GATE sınavı isteniyor.
+    quote:
+    - However, Non-EU applicants are required to submit the result of a „Graduate Record Examination”
+      (GRE) or a comparable international standardized graduate admissions test, such as a „Graduate Aptitude
+      Test in Engineering“ (GATE). More specifically,this regulation refers to international applicants
+      whose nationality is not that of a signatory state to the Lisbon Convention.
+    note: Kaynak bunu Lizbon Sözleşmesi'ni imzalamamış ülkelerin vatandaşlarıyla sınırlıyor. Türkiye için
+      geçerli mi, FAU'ya sor.
+regensburg-informatik:
+  min_grade:
+    quote:
+    - Nachweis der besonderen Qualifikation durch eine Gesamtprüfungsleistung „gut“ oder besser
+    note: 2,5 ve daha iyi not ya da kendi üniversitende en iyi %60 içinde olmak.
+  german:
+    quote:
+    - 'Diese Zertifikate werden alternativ zum DSH-1-Zeugnis anerkannt:
+
+
+      - TestDaF: TDN 3 in allen Prüfungsteilen
+
+      - Studienkolleg: Feststellungsprüfung „Deutsch“
+
+      - DSD-Zeugnis: Stufe II mit B2 in allen Prüfungsteilen
+
+      - Goethe-Zertifikat: C1'
+    note: Belge başvuruda ya da kayıtta yüklenebiliyor.
+  total_ects:
+    quote:
+    - Umfang in der Regel 210 ECTS-Credits2, mindestens jedoch 180 Credits umfasst
+    note: 210 AKTS'den azsa eksik kısım yüksek lisans sırasında tamamlanıyor.
+  tuition_non_eu:
+    quote:
+    - StudiengebührenKeine (nur Semesterbeitrag)
+    note: AB dışı öğrenciden dönem başına 500 € yalnızca İngilizce programlarda alınıyor.
+  application_start:
+    quote:
+    - Für ein Wintersemester 01.05.-15.06.
+  application_deadline:
+    quote:
+    - Für ein Wintersemester 01.05.-15.06.
+  uni_assist:
+    quote:
+    - 'Falls das Vorstudium nicht in Deutschland abgeschlossen wurde: Vorprüfungsdokumentation (VPD) von
+      Uni-Assist'
+  early_application:
+    quote:
+    - Leistungsnachweise, falls das Abschlusszeugnis noch nicht vorhanden ist
+    note: Kayıt sırasında en çok 15 AKTS eksik olabilir.
+rosenheim-informatik:
+  min_grade:
+    quote:
+    - oder an einer anderen deutschen Hochschule die Gesamtnote 2,5 oder
+    note: 2,5 ve daha iyi not yalnızca Alman üniversitesinden mezunsa sınavdan muaf tutuyor.
+  english:
+    quote:
+    - 'Englischkenntnisse auf Sprachniveau B2
+
+
+      Als Nachweis der für das Studium erforderlichen Englischkenntnisse gelten:
+
+
+      - deutschsprachige Hochschulzugangsberechtigung
+
+      - Internet-based TOEFL oder TOEFL iBT Home Edition, jeweils mit 72 Punkten oder mehr
+
+      - TOEIC mit 785 Punkten oder mehr
+
+      - IELTS oder IELTS Academic oder IELTS ONLINE, jeweils mit Band 6.0 oder höher'
+  german:
+    quote:
+    - "Deutschkenntnisse auf Sprachniveau B2, wenn du keine deutschsprachige Hochschulzugangsberechtigung\
+      \ hast\n\nAllgemeingültige Nachweise für Deutschkenntnisse:\n\n- deutschsprachige Hochschulzugangsberechtigung\n\
+      - Zeugnis über die Prüfung zur Feststellung der Eignung ausländischer Studienbewerber für die Aufnahme\
+      \ eines Studiums an den Hochschulen in der Bundesrepublik Deutschland (Feststellungsprüfung)\n-\
+      \ abgeschlossenes deutschsprachiges Bachelor- oder Masterstudium\n- abgeschlossenes Germanistikstudium\n\
+      - Deutsch auf Niveau A im Abschlusszeugnis des International Baccalaureate Diploma Programme\n-\
+      \ internationale Hochschulzugangsberechtigung plus mindestens zwei Jahre in der Sekundarstufe einer\
+      \ deutschsprachigen Schule. (Nachweis erfolgt über den Upload von zwei Jahreszeugnissen)\n- Für\
+      \ Studierende der TH Rosenheim: Das Bestehen folgender vier Module an der TH Rosenheim:\n a) Deutsch\
+      \ B2.1\n b) Deutsch B2.2\n c) Technisches Deutsch 1 – B2/C1\n d) Technisches Deutsch 2 – B2/C1\n\
+      \nZusätzlich gelten folgende Nachweise:\n\n- Deutsches Sprachdiplom DSD Stufe 2 (Stufe GER B2/C1)\n\
+      - Goethe-Zertifikat B2 oder höher\n- TELC Zertifikat B2 oder höher\n- ÖSD Zertifikat B2 oder höher\n\
+      - Deutsche Sprachprüfung für den Hochschulzugang DSH 1 oder höher\n- Test Deutsch als Fremdsprache\
+      \ TestDaF TDN 3 oder höher"
+  total_ects:
+    quote:
+    - Bewerberinnen und Bewerber mit weniger als 180 ECTS aus dem Erststudium können nicht für das Masterstudium
+      zugelassen werden.
+    note: 210 AKTS'den azsa eksik kısım yüksek lisans sırasında tamamlanıyor.
+  tuition_non_eu:
+    quote:
+    - Für internationale Studierende aus Drittstaaten fallen seit dem Sommersemester 2026 Studiengebühren
+      in Höhe von 500 € pro immatrikuliertes Semester an.
+  application_start:
+    quote:
+    - 15. February 2027 - 15. July 2027
+  application_deadline:
+    quote:
+    - 15. February 2027 - 15. July 2027
+  uni_assist:
+    quote:
+    - über uni-assist mit Schul- oder Studienabschluss aus dem Ausland
+  early_application:
+    quote:
+    - Wenn du bis Semesterbeginn dein Erststudium an einer deutschen (Fach-)Hochschule noch nicht abgeschlossen
+      hast
+    note: Kaynak yalnızca Alman üniversitesinden mezun olacaklar için yazıyor.
+  extra_exam:
+    value: 60 dakikalık yazılı yeterlik sınavı; Alman üniversitesinden iyi notla mezun olan muaf.
+    quote:
+    - Das Eignungsverfahren erfolgt durch eine schriftliche Prüfung von 60 Minuten Dauer.
+    note: 2025/26 kış döneminde sınav yapılmamış, belgelere bakılmış. 2027/28 için bir şey yazmıyor.

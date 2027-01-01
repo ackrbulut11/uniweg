@@ -2,7 +2,7 @@
 
 Almanya'daki bachelor, master ve doktora programlarının başvuru şartlarını resmi kaynaktan alıntısıyla gösteren, profilini bu şartlarla karşılaştırıp programları sıralayan ve soruları kaynak göstererek cevaplayan web uygulaması.
 
-**Durum:** B8 (ölçüm) başladı. Arama gerçek sayfalarda çalışıyor ve ölçülüyor. Şart çıkarma (B4) ve cevapların (B7) kodu hazır, ama ikisi de Gemini ile henüz çalıştırılmadı ve cevap anahtarı boş. Gerçek programların şartları bu yüzden henüz girilmedi. Şartları dolu görünen iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
+**Durum:** B8 (ölçüm) başladı. Arama gerçek sayfalarda çalışıyor ve ölçülüyor. 8 master programının şartları alıntılarıyla girildi ve onaylandı. Bu değerleri bir yapay zekâ okudu, ikincisi bağımsız kontrol etti, proje sahibi toplu onayladı; alan alan elle okunmadı, yani başvurmadan önce resmi sayfaya bak. Bachelor ve doktora şartları henüz girilmedi. Şart çıkarma (B4) ve cevapların (B7) kodu hazır, ama ikisi de Gemini ile henüz çalıştırılmadı. Gerçek sayfalar yüklenene kadar görünen iki program **ÖRNEK**'tir.
 
 ## Kurulum (Windows, PowerShell)
 
@@ -69,19 +69,25 @@ uv run python -m app.extraction.run
 
 Her değer kaynaktaki alıntısıyla gelir ve Onay sayfasında kontrolünü bekler. Giden prompt'u görmek için: `uv run python -m app.extraction.run --show-prompt wuerzburg-ki`.
 
-Doğruluk, elle doldurulan `data/answer_key/master.yaml` ile ölçülür. İlk komut anahtarın ne kadarının dolu olduğunu, ikincisi sonucu gösterir:
+Doğruluk, onaylı `data/answer_key/master.yaml` ile ölçülür. İlk komut anahtarın ne kadarının dolu olduğunu, ikincisi sonucu gösterir:
 
 ```powershell
 uv run python -m app.evaluation.answer_key
 uv run python -m app.evaluation.extraction
 ```
 
-Anahtarın alıntılı bir taslağı `data/answer_key/master-taslak.md` içinde. Taslak ölçüme girmez; kontrol ettiğin değerler `master.yaml` dosyasına geçer.
+Anahtardaki onaylı değerler LLM olmadan da uygulamaya yazılabilir. Alıntıları `master-evidence.yaml` içinde; alıntı kaynakta yoksa hiçbir değer yazılmaz:
+
+```powershell
+uv run python -m app.approved
+```
+
+Bachelor ve doktora için henüz onaylanmamış taslaklar `data/answer_key/*-taslak.md` içinde. Taslak ölçüme girmez.
 
 Sıralama kurallarını uydurma profillerle denemek için:
 
 ```powershell
-uv run python -m app.evaluation.ranking data/answer_key/master-taslak.yaml
+uv run python -m app.evaluation.ranking
 ```
 
 ## Testler
@@ -115,7 +121,7 @@ npm.cmd test
 | `backend/migrations/` | Numaralı `.sql` dosyaları |
 | `config/` | Derecelerin alan listesi, arama sözlüğü, not sistemleri, TAÜ bilgileri |
 | `data/sources.csv` | Resmi sayfaların listesi |
-| `data/answer_key/` | Elle doldurulan cevap anahtarı |
+| `data/answer_key/` | Cevap anahtarı, alıntıları ve taslaklar |
 | `data/eval/` | Ölçüm soruları ve uydurma profiller |
 | `data/examples/` | ÖRNEK programlar |
 | `backend/app/sources/` | Sayfaları indirme ve metne çevirme |
@@ -143,7 +149,7 @@ cd backend
 uv run python -m app.evaluation.retrieval data/eval/retrieval_check.yaml
 ```
 
-Daha zor olan yeni soru setinde (32 taslak soru, çelişkili sayfalar dahil) Hit@5 21/32. Doğru parça bu soruların 31'inde ilk 30'un içinde, yani sıradaki iş sıralamayı düzeltmek. Denenen reranker 25/32'ye çıkardı ama soru başına ortalama 49 saniye eklediği için kullanılmıyor: [docs/learning/09-evaluation.md](docs/learning/09-evaluation.md).
+Daha zor olan yeni soru setinde (32 taslak soru, çelişkili sayfalar dahil) Hit@5 21/32. Doğru parça bu soruların 31'inde ilk 30'un içinde, yani sıradaki iş sıralamayı düzeltmek. Denenen iki reranker 25/32 ve 24/32'ye çıkardı, ama soru başına ortalama 49 ve 6 saniye eklediler ve hedefe ulaşmadılar, o yüzden kullanılmıyorlar: [docs/learning/09-evaluation.md](docs/learning/09-evaluation.md).
 
 Bütün ölçümler tek komutta. API anahtarı yoksa yalnızca arama ölçülür:
 
@@ -151,7 +157,7 @@ Bütün ölçümler tek komutta. API anahtarı yoksa yalnızca arama ölçülür
 uv run python -m app.evaluation.answers
 ```
 
-Sıralama: 40 uydurma profilde, şartı tutmayan 66 eşleşmenin hiçbiri "tutuyor" çıkmadı. Şartlar onaysız taslaktan geldiği için bu, kuralların kontrolü; çıkarılan değerlerin değil: [docs/learning/10-ranking-check.md](docs/learning/10-ranking-check.md).
+Sıralama: 40 uydurma profilde, şartı tutmayan 66 eşleşmenin hiçbiri "tutuyor" çıkmadı. Bu, kuralların kontrolü; çıkarılan değerlerin değil: [docs/learning/10-ranking-check.md](docs/learning/10-ranking-check.md).
 
 Cevap kalitesi ve şart çıkarma doğruluğu henüz ölçülmedi.
 

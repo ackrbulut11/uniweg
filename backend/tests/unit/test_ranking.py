@@ -147,3 +147,8 @@ def test_what_if_leaves_out_programs_without_any_change():
 def test_deadline_without_a_year_in_the_source_is_an_estimate():
     [result] = run(master(), program(deadline("2027-07-15", year_stated=False)))
     assert result.deadline.is_estimate
+
+
+def test_note_of_a_requirement_is_passed_on():
+    [result] = run(master(total_ects=240), program(ects(180, note="Ek dersle tamamlanabilir.")))
+    assert result.checks[0].note == "Ek dersle tamamlanabilir."

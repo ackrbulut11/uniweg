@@ -30,9 +30,16 @@ def upsert_program(conn: Connection, program: dict) -> None:
     )
 
 
+# Invented programs must not stand between real ones a person may apply to.
+_SHOWN_PROGRAMS = """(NOT p.is_example OR NOT EXISTS (
+          SELECT 1 FROM programs r
+          WHERE NOT r.is_example AND r.degree_level = p.degree_level))"""
+
+
 def count_programs_by_degree(conn: Connection) -> dict[str, int]:
     rows = conn.execute(
-        "SELECT degree_level, count(*) AS n FROM programs GROUP BY degree_level"
+        f"""SELECT degree_level, count(*) AS n FROM programs p
+            WHERE {_SHOWN_PROGRAMS} GROUP BY degree_level"""
     ).fetchall()
     return {row["degree_level"]: row["n"] for row in rows}
 
@@ -283,6 +290,16 @@ def list_programs(conn: Connection, degree_level: str | None = None) -> list[dic
            WHERE %(degree)s::text IS NULL OR degree_level = %(degree)s
            ORDER BY university, program""",
         {"degree": degree_level},
+    ).fetchall()
+
+
+def list_shown_programs(conn: Connection, degree_level: str) -> list[dict]:
+    return conn.execute(
+        f"""SELECT program_id, university, program, degree_level, departments, is_example
+            FROM programs p
+            WHERE degree_level = %s AND {_SHOWN_PROGRAMS}
+            ORDER BY university, program""",
+        (degree_level,),
     ).fetchall()
 
 
