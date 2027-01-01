@@ -1,0 +1,913 @@
+# B5: 30 uydurma profil. Hiçbiri gerçek bir kişi değil.
+#
+# expect  ÖRNEK programlarda (ranking_programs.yaml) olması gereken durum. Koda bakmadan,
+#         şartlar okunarak elle yazıldı. Testteki bugün: 15 Ocak 2027.
+# fails   Gerçek programlardan kesin olarak şartı tutmayanlar. Kaynak sayfalardan okundu,
+#         TASLAK: cevap anahtarı onaylanınca yeniden kontrol edilmeli.
+
+- id: p01
+  university: TAÜ
+  about: Tipik dördüncü sınıf, TestDaF 4-3-4-3, yalnızca ücretsiz
+  profile:
+    degree_level: master
+    grade:
+      value: '3.05'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: false
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 3
+      writing: 4
+      speaking: 3
+    is_eu_citizen: false
+    only_free: true
+    current_ects: 200
+  expect:
+    ornek-ingilizce: met
+    ornek-iki-yol: eliminated
+    ornek-iki-dil: missing
+  fails:
+  - fau-ai
+  - frankfurt-informatik
+
+- id: p02
+  university: TAÜ
+  about: Aynısı, TestDaF hepsi 4
+  profile:
+    degree_level: master
+    grade:
+      value: '3.05'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: false
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: true
+    current_ects: 200
+  expect:
+    ornek-ingilizce: met
+    ornek-iki-yol: eliminated
+    ornek-iki-dil: met
+  fails:
+  - fau-ai
+
+- id: p03
+  university: TAÜ
+  about: Mezun, ücretli de olur
+  profile:
+    degree_level: master
+    grade:
+      value: '3.05'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: met
+    ornek-iki-yol: met
+    ornek-iki-dil: met
+  fails: []
+
+- id: p04
+  university: TAÜ
+  about: Henüz mezun değil, ücretli de olur
+  profile:
+    degree_level: master
+    grade:
+      value: '3.05'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: false
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+    current_ects: 200
+  expect:
+    ornek-ingilizce: met
+    ornek-iki-yol: missing
+    ornek-iki-dil: met
+  fails: []
+
+- id: p05
+  university: TAÜ
+  about: 'Not tam sınırda: 3,00 = 2,5'
+  profile:
+    degree_level: master
+    grade:
+      value: '3.00'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: met
+    ornek-iki-yol: met
+    ornek-iki-dil: met
+  fails: []
+
+- id: p06
+  university: TAÜ
+  about: 'Not yuvarlamaya bağlı: 2,99 = 2,515'
+  profile:
+    degree_level: master
+    grade:
+      value: '2.99'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: unclear
+    ornek-iki-yol: met
+    ornek-iki-dil: met
+  fails: []
+
+- id: p07
+  university: TAÜ
+  about: Not 2,90 = 2,65
+  profile:
+    degree_level: master
+    grade:
+      value: '2.90'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: missing
+    ornek-iki-yol: met
+    ornek-iki-dil: met
+  fails:
+  - fau-ai
+
+- id: p08
+  university: TAÜ
+  about: Not 2,66 = 3,01
+  profile:
+    degree_level: master
+    grade:
+      value: '2.66'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: missing
+    ornek-iki-yol: unclear
+    ornek-iki-dil: met
+  fails:
+  - fau-ai
+
+- id: p09
+  university: TAÜ
+  about: Not 2,60 = 3,1
+  profile:
+    degree_level: master
+    grade:
+      value: '2.60'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: missing
+    ornek-iki-yol: missing
+    ornek-iki-dil: met
+  fails:
+  - fau-ai
+
+- id: p10
+  university: TAÜ
+  about: Hiç dil belgesi yok
+  profile:
+    degree_level: master
+    grade:
+      value: '3.05'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: missing
+    ornek-iki-yol: missing
+    ornek-iki-dil: missing
+  fails:
+  - wuerzburg-ki
+  - wuerzburg-informatik
+  - darmstadt-aiml
+  - utn-ai-robotics
+  - frankfurt-informatik
+  - fau-ai
+
+- id: p11
+  university: TAÜ
+  about: IELTS 5,5 ile TestDaF hepsi 4
+  profile:
+    degree_level: master
+    grade:
+      value: '3.05'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: ielts
+      overall: '5.5'
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: missing
+    ornek-iki-yol: met
+    ornek-iki-dil: unclear
+  fails:
+  - darmstadt-aiml
+  - utn-ai-robotics
+
+- id: p12
+  university: TAÜ
+  about: IELTS 6,0 ve DSH-2
+  profile:
+    degree_level: master
+    grade:
+      value: '3.05'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: ielts
+      overall: '6.0'
+    german:
+      test: dsh
+      level: 2
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: met
+    ornek-iki-yol: met
+    ornek-iki-dil: unclear
+  fails:
+  - darmstadt-aiml
+  - utn-ai-robotics
+
+- id: p13
+  university: TAÜ
+  about: İngilizce C1, DSH-1
+  profile:
+    degree_level: master
+    grade:
+      value: '3.05'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: cefr
+      level: C1
+    german:
+      test: dsh
+      level: 1
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: met
+    ornek-iki-yol: met
+    ornek-iki-dil: unclear
+  fails:
+  - frankfurt-informatik
+
+- id: p14
+  university: TAÜ
+  about: Matematik 29, bir eksik
+  profile:
+    degree_level: master
+    grade:
+      value: '3.05'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 29
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: missing
+    ornek-iki-yol: met
+    ornek-iki-dil: met
+  fails: []
+
+- id: p15
+  university: TAÜ
+  about: Bilgisayar AKTS'sini yazmamış
+  profile:
+    degree_level: master
+    grade:
+      value: '3.05'
+      best: '4'
+      passing: '2'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+    degree_completed: true
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: unclear
+    ornek-iki-yol: met
+    ornek-iki-dil: met
+  fails: []
+
+- id: p16
+  university: başka
+  about: 100'lük 75 = 2,5; alan AKTS'leri tam sınırda; Almanca yok
+  profile:
+    degree_level: master
+    grade:
+      value: '75'
+      best: '100'
+      passing: '50'
+    total_ects: 240
+    subject_ects:
+      mathematics: 30
+      computer_science: 60
+    degree_completed: true
+    english:
+      test: cefr
+      level: B2
+    is_eu_citizen: false
+    only_free: true
+  expect:
+    ornek-ingilizce: met
+    ornek-iki-yol: eliminated
+    ornek-iki-dil: missing
+  fails:
+  - wuerzburg-informatik
+  - darmstadt-aiml
+  - utn-ai-robotics
+  - frankfurt-informatik
+  - fau-ai
+
+- id: p17
+  university: başka
+  about: 100'lük 74 = 2,56; İngilizce C1, Almanca yok
+  profile:
+    degree_level: master
+    grade:
+      value: '74'
+      best: '100'
+      passing: '50'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: cefr
+      level: C1
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: unclear
+    ornek-iki-yol: met
+    ornek-iki-dil: missing
+  fails:
+  - frankfurt-informatik
+
+- id: p18
+  university: başka
+  about: 100'lük 66 = 3,04; İngilizce C1, Almanca yok
+  profile:
+    degree_level: master
+    grade:
+      value: '66'
+      best: '100'
+      passing: '50'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: cefr
+      level: C1
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: missing
+    ornek-iki-yol: unclear
+    ornek-iki-dil: missing
+  fails:
+  - frankfurt-informatik
+  - fau-ai
+
+- id: p19
+  university: başka
+  about: AB vatandaşı, Alman notu 2,3, üç yıllık 180 AKTS
+  profile:
+    degree_level: master
+    grade:
+      value: '2.3'
+      best: '1'
+      passing: '4'
+    total_ects: 180
+    subject_ects:
+      mathematics: 30
+      computer_science: 60
+    degree_completed: true
+    english:
+      test: cefr
+      level: C1
+    german:
+      test: cefr
+      level: B2
+    is_eu_citizen: true
+    only_free: true
+  expect:
+    ornek-ingilizce: met
+    ornek-iki-yol: met
+    ornek-iki-dil: missing
+  fails: []
+
+- id: p20
+  university: başka
+  about: AB vatandaşı, 179 AKTS
+  profile:
+    degree_level: master
+    grade:
+      value: '1.0'
+      best: '1'
+      passing: '4'
+    total_ects: 179
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: cefr
+      level: C1
+    german:
+      test: cefr
+      level: B2
+    is_eu_citizen: true
+    only_free: true
+  expect:
+    ornek-ingilizce: missing
+    ornek-iki-yol: missing
+    ornek-iki-dil: missing
+  fails:
+  - wuerzburg-ki
+  - wuerzburg-informatik
+  - darmstadt-aiml
+  - frankfurt-informatik
+
+- id: p21
+  university: başka
+  about: Vatandaşlık yazmamış, yalnızca ücretsiz
+  profile:
+    degree_level: master
+    grade:
+      value: '80'
+      best: '100'
+      passing: '50'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    only_free: true
+  expect:
+    ornek-ingilizce: met
+    ornek-iki-yol: unclear
+    ornek-iki-dil: met
+  fails: []
+
+- id: p22
+  university: başka
+  about: Vatandaşlık yazmamış, ücretli de olur
+  profile:
+    degree_level: master
+    grade:
+      value: '80'
+      best: '100'
+      passing: '50'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    only_free: false
+  expect:
+    ornek-ingilizce: met
+    ornek-iki-yol: unclear
+    ornek-iki-dil: met
+  fails: []
+
+- id: p23
+  university: başka
+  about: Diploma yok, 139 AKTS
+  profile:
+    degree_level: master
+    grade:
+      value: '80'
+      best: '100'
+      passing: '50'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: false
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+    current_ects: 139
+  expect:
+    ornek-ingilizce: missing
+    ornek-iki-yol: missing
+    ornek-iki-dil: met
+  fails:
+  - wuerzburg-ki
+  - wuerzburg-informatik
+  - utn-ai-robotics
+
+- id: p24
+  university: başka
+  about: Diploma yok, 140 AKTS
+  profile:
+    degree_level: master
+    grade:
+      value: '80'
+      best: '100'
+      passing: '50'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: false
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+    current_ects: 140
+  expect:
+    ornek-ingilizce: met
+    ornek-iki-yol: missing
+    ornek-iki-dil: met
+  fails:
+  - wuerzburg-ki
+  - wuerzburg-informatik
+
+- id: p25
+  university: başka
+  about: Mezuniyet durumunu yazmamış
+  profile:
+    degree_level: master
+    grade:
+      value: '80'
+      best: '100'
+      passing: '50'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: unclear
+    ornek-iki-yol: unclear
+    ornek-iki-dil: met
+  fails: []
+
+- id: p26
+  university: başka
+  about: Notunu yazmamış
+  profile:
+    degree_level: master
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: unclear
+    ornek-iki-yol: unclear
+    ornek-iki-dil: met
+  fails: []
+
+- id: p27
+  university: başka
+  about: Boş profil
+  profile:
+    degree_level: master
+  expect:
+    ornek-ingilizce: missing
+    ornek-iki-yol: missing
+    ornek-iki-dil: missing
+  fails:
+  - wuerzburg-ki
+  - wuerzburg-informatik
+  - darmstadt-aiml
+  - utn-ai-robotics
+  - frankfurt-informatik
+  - fau-ai
+
+- id: p28
+  university: başka
+  about: Toplam AKTS yazmamış
+  profile:
+    degree_level: master
+    grade:
+      value: '80'
+      best: '100'
+      passing: '50'
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: toefl_ibt_120
+      total: 80
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: unclear
+    ornek-iki-yol: unclear
+    ornek-iki-dil: unclear
+  fails: []
+
+- id: p29
+  university: başka
+  about: TOEFL yeni ölçekte 5
+  profile:
+    degree_level: master
+    grade:
+      value: '80'
+      best: '100'
+      passing: '50'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: toefl_ibt_6
+      total: '5'
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: unclear
+    ornek-iki-yol: met
+    ornek-iki-dil: unclear
+  fails: []
+
+- id: p30
+  university: başka
+  about: İngilizce B1, Almanca B2
+  profile:
+    degree_level: master
+    grade:
+      value: '80'
+      best: '100'
+      passing: '50'
+    total_ects: 240
+    subject_ects:
+      mathematics: 36
+      computer_science: 98
+    degree_completed: true
+    english:
+      test: cefr
+      level: B1
+    german:
+      test: cefr
+      level: B2
+    is_eu_citizen: false
+    only_free: false
+  expect:
+    ornek-ingilizce: missing
+    ornek-iki-yol: unclear
+    ornek-iki-dil: missing
+  fails:
+  - darmstadt-aiml
+  - utn-ai-robotics
+  - fau-ai
