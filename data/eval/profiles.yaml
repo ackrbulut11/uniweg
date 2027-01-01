@@ -1,6 +1,6 @@
 # B5 ve B9: uydurma profiller (30 master, 5 bachelor, 5 doktora). Hiçbiri gerçek bir kişi değil.
 #
-# expect  ÖRNEK programlarda (ranking_programs.yaml) olması gereken durum. Koda bakmadan,
+# expect  ÖRNEK programlarda (ranking_programs.yaml) olması gereken durum. Kod çalıştırılmadan,
 #         şartlar okunarak elle yazıldı. Testteki bugün: 15 Ocak 2027.
 # fails   Gerçek programlardan kesin olarak şartı tutmayanlar. Kaynak sayfalardan okundu,
 #         TASLAK: cevap anahtarı onaylanınca yeniden kontrol edilmeli.

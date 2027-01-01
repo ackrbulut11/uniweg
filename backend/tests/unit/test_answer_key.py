@@ -98,10 +98,11 @@ def test_every_field_of_the_real_programs_has_a_link(path):
     add_missing_programs(path, "master", load_sources())
     blocks = path.read_text(encoding="utf-8").split("\n\n")
     fields = [b for b in blocks if b.startswith("  # ") and "english_or_german" not in b]
-    assert len(fields) == 60
+    masters = {s.program_id for s in load_sources() if s.degree_level == "master"}
+    assert len(fields) == 10 * len(masters)
     assert all("https://" in block for block in fields)
 
 
 def test_question_texts_match_the_fields():
     keys = {spec.key for degree in load_catalog().degrees.values() for spec in degree.fields}
-    assert set(load_catalog().questions) <= keys
+    assert set(load_catalog().questions) == keys

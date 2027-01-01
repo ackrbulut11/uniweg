@@ -76,6 +76,14 @@ uv run python -m app.evaluation.answer_key
 uv run python -m app.evaluation.extraction
 ```
 
+Anahtarın alıntılı bir taslağı `data/answer_key/master-taslak.md` içinde. Taslak ölçüme girmez; kontrol ettiğin değerler `master.yaml` dosyasına geçer.
+
+Sıralama kurallarını uydurma profillerle denemek için:
+
+```powershell
+uv run python -m app.evaluation.ranking data/answer_key/master-taslak.yaml
+```
+
 ## Testler
 
 Veritabanı açık olmalı. Testler ayrı bir `uniweg_test` veritabanı kullanır ve internete çıkmaz; embedding modeli kurulumdaki `app.rag.index` adımında inmiş olmalı.
@@ -108,7 +116,7 @@ npm.cmd test
 | `config/` | Derecelerin alan listesi, arama sözlüğü, not sistemleri, TAÜ bilgileri |
 | `data/sources.csv` | Resmi sayfaların listesi |
 | `data/answer_key/` | Elle doldurulan cevap anahtarı |
-| `data/eval/` | Arama ölçümünün soruları |
+| `data/eval/` | Ölçüm soruları ve uydurma profiller |
 | `data/examples/` | ÖRNEK programlar |
 | `backend/app/sources/` | Sayfaları indirme ve metne çevirme |
 | `frontend/src/` | React arayüzü |
@@ -142,6 +150,8 @@ Bütün ölçümler tek komutta. API anahtarı yoksa yalnızca arama ölçülür
 ```powershell
 uv run python -m app.evaluation.answers
 ```
+
+Sıralama: 40 uydurma profilde, şartı tutmayan 66 eşleşmenin hiçbiri "tutuyor" çıkmadı. Şartlar onaysız taslaktan geldiği için bu, kuralların kontrolü; çıkarılan değerlerin değil: [docs/learning/10-ranking-check.md](docs/learning/10-ranking-check.md).
 
 Cevap kalitesi ve şart çıkarma doğruluğu henüz ölçülmedi.
 

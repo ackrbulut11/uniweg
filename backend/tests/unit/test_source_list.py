@@ -54,9 +54,9 @@ def test_conflicting_rows_are_refused(tmp_path, second):
         load(tmp_path, ROW, second)
 
 
-def test_the_real_list_is_valid_and_covers_six_programs():
+def test_the_real_list_is_valid_and_covers_every_degree():
     sources = load_sources(SOURCES_CSV)
     programs = {s.program_id for s in sources if not s.is_university_wide}
-    assert len(programs) == 6
+    assert {s.degree_level for s in sources} == {"bachelor", "master", "doctorate", "all"}
     for program in programs:
-        assert 2 <= sum(s.program_id == program for s in sources) <= 3
+        assert 2 <= sum(s.program_id == program for s in sources) <= 6

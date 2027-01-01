@@ -4,7 +4,8 @@
 
 min_grade:
   ask: >-
-    Önceki derecenin (bachelor) en düşük kabul edilen final notu, Alman sisteminde. Eşiğin
+    Önceki derecenin (master için bachelor, doktora için master) en düşük kabul edilen final
+    notu, Alman sisteminde. Eşiğin
     altında kalan doğrudan elenmiyor, sınav ya da mülakata giriyorsa ambiguous=true yaz ve
     bunu note'ta açıkla.
   sources: [regulations, admission_rules, application_page]
@@ -49,8 +50,8 @@ application_deadline:
 
 uni_assist:
   ask: >-
-    AB dışında (örneğin Türkiye'de) alınmış bir bachelor diplomasıyla başvuran için: başvuru
-    uni-assist üzerinden mi, uni-assist ön belgesi (VPD) gerekli mi?
+    AB dışında (örneğin Türkiye'de) alınmış bir diplomayla başvuran için (bachelor programında
+    lise, master programında bachelor diploması): başvuru uni-assist üzerinden mi, uni-assist ön belgesi (VPD) gerekli mi?
   sources: [application_page, international_application, faq]
 
 early_application:
@@ -62,3 +63,41 @@ early_application:
 availability:
   ask: Program artık yeni öğrenci almıyorsa (kapatıldı, son alım yapıldı) open=false. Böyle bir ifade yoksa found=false.
   sources: [program_page, international_application, application_page]
+
+# --- Bachelor
+
+school_diploma:
+  ask: >-
+    Almanya dışında alınmış lise diplomasının kabul edilmesi için kaynağın yazdığı şart.
+    Diploma yetmiyorsa ne yapılacağını (örneğin Studienkolleg) kaynak yazıyorsa ekle.
+  sources: [international_application, application_page, program_page]
+
+entrance_exam:
+  ask: >-
+    Başvuranın kendi ülkesindeki üniversite sınavı ya da yerleştirme belgesi (Türkiye için
+    YKS) isteniyor mu? Kaynak bundan söz etmiyorsa found=false.
+  sources: [international_application, application_page, program_page]
+
+admission_limit:
+  ask: Programda NC ya da başka bir kontenjan sınırı (Zulassungsbeschränkung) var mı?
+  sources: [program_page, application_page]
+
+# --- Doktora
+
+supervisor:
+  ask: Başvurudan önce bir danışmanın kabulü gerekiyor mu? Danışman sonradan bulunuyorsa ne zaman, yaz.
+  sources: [admission_rules, program_page, faq, regulations]
+
+research_proposal:
+  ask: >-
+    Başvuruda araştırma önerisi isteniyor mu? Yalnızca motivasyon yazısı isteniyorsa bunun
+    araştırma önerisi olmadığını belirt.
+  sources: [application_page, admission_rules, faq]
+
+application_route:
+  ask: Başvurunun nereye ve nasıl yapıldığı, kaç referans mektubu istendiği.
+  sources: [application_page, admission_rules]
+
+funding:
+  ask: Kadro ya da burs var mı; kaynakta yazan tutar ve süreyle. Kaynak farklı tutarlar yazıyorsa ambiguous=true.
+  sources: [tuition_page, program_page, faq]

@@ -99,3 +99,12 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 - **50 soru taslak, onay bekliyor.** 12'si en sona kadar çalıştırılmaz.
 - **LLM hakemin yanında 20 cevabı sen puanlarsın.** Puanların yeni bir ölçümde silinmez.
 - **Alıntının önünde cümle numarası olabilir** ("2Die Note"). Alıntı yine harfi harfine aynı olmalı; yalnızca önündeki rakam artık engel değil.
+
+## B5 ve B9: Sıralama kontrolü ve yeni programlar (1 Ocak 2027)
+
+- **Cevap anahtarının taslağını senin isteğinle yapay zekâ yazdı** (`data/answer_key/*-taslak.md`). Ölçüm yalnızca asıl dosyayı (`master.yaml`) okur; taslak, sen her değeri kaynakla karşılaştırmadan oraya geçmez. Dezavantajı: hazır değere bakarken hatayı gözden kaçırmak kolay. O yüzden önce **DİKKAT** yazanlara ve linke bak.
+- **Frankfurt yönetmeliğini program indirmiyor**, çünkü sitenin robots.txt dosyası bunu istemiyor. Tarayıcıdan elle kaydedilecek.
+- **PDF'te üstü çizili metin alınmaz.** Yürürlükten kalkmış kural demek.
+- **30 günden eski kaynakta** "tekrar kontrol et" yazar. Değerin durumu değişmez, yalnızca uyarır.
+- **Kassel (bachelor) ve Saarbrücken (doktora) öneri.** Beğenmezsen `data/sources.csv` satırları ve `config/search.yaml` girişi silinir.
+- **Kassel için "C2" yazılmadı.** Sayfada C2 yalnızca Goethe için geçerli; yazılsaydı telc C1 Hochschule belgesi olan birine yanlışlıkla "eksik" denirdi.
