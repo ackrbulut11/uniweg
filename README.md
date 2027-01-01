@@ -1,2 +1,80 @@
 # uniweg
-RAG assistant for German university admissions, with cited answers and program matching.
+
+Almanya'daki bachelor, master ve doktora programlarının başvuru şartlarını resmi kaynaktan alıntısıyla gösteren, profilini bu şartlarla karşılaştırıp programları sıralayan ve soruları kaynak göstererek cevaplayan web uygulaması.
+
+**Durum:** Aşama A (çalışan iskelet). Kayıtlı iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
+
+## Kurulum (Windows, PowerShell)
+
+Gerekenler: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (açık olmalı), [uv](https://docs.astral.sh/uv/getting-started/installation/), [Node.js](https://nodejs.org/) 22 veya üstü. API anahtarı gerekmez.
+
+Repo klasöründe:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --wait
+cd backend
+uv sync
+uv run python -m app.migrate
+uv run python -m app.seed_examples
+uv run python -m app.rag.index
+uv run uvicorn app.main:app
+```
+
+`uv sync` ve ilk `app.rag.index` internetten yaklaşık 1 GB indirir (PyTorch ve embedding modeli).
+
+Backend açık kalsın. İkinci bir PowerShell penceresinde, yine repo klasöründen:
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Uygulama: <http://localhost:5173>
+
+`npm.cmd`, PowerShell'in script çalıştırma kısıtına takılmamak için. Kapatmak için iki pencerede `Ctrl+C`, sonra repo klasöründe `docker compose down`. Veriler silinmez.
+
+## Testler
+
+Veritabanı açık olmalı. Testler ayrı bir `uniweg_test` veritabanı kullanır.
+
+```powershell
+cd backend
+uv run pytest
+```
+
+```powershell
+cd frontend
+npm.cmd test
+```
+
+## Gemini kullanmak (isteğe bağlı)
+
+[Google AI Studio](https://aistudio.google.com/apikey)'dan anahtar al, `.env` içinde `LLM_API_KEY=` satırına yaz ve backend'i yeniden başlat. Anahtar yoksa sahte model devreye girer ve arayüz bunu yazar. Ücretsiz katmanda Google, gönderilen soruları ürünlerini geliştirmek için kullanabilir; kişisel bilgi yazma.
+
+## Klasörler
+
+| Klasör | İçinde ne var |
+|---|---|
+| `backend/app/domain/` | Sıralama kuralları, not formülü, alıntı kontrolü. Düz Python |
+| `backend/app/queries.py` | Uygulamanın bütün SQL sorguları |
+| `backend/app/rag/` | LangChain ile soru-cevap |
+| `backend/app/api/` | HTTP endpoint'leri |
+| `backend/migrations/` | Numaralı `.sql` dosyaları |
+| `config/` | Derecelerin alan listesi, not sistemleri, TAÜ bilgileri |
+| `data/examples/` | ÖRNEK programlar |
+| `frontend/src/` | React arayüzü |
+| `docs/` | Kararlar ve öğrenme notları |
+
+## Gizlilik
+
+Profil tarayıcının `localStorage` alanında durur. Sunucuya yalnızca sıralama isteğinde, kuralların kullandığı alanlarla gider; üniversite adı, bölüm ve araştırma konusu gitmez. Sunucu profili saklamaz ve loglamaz. Dil modeline profil hiç gitmez, yalnızca yazdığın soru ve kaynak parçaları gider.
+
+## Ölçümler
+
+Henüz ölçüm yok. Retrieval ve cevap kalitesi B8'de ölçülüp buraya yazılacak.
+
+## Bu sürümde olmayanlar
+
+İnternete yayın, kullanıcı hesabı, agent (geldiğinde LangGraph ile), MCP, transkript eşleştirme, kabul ihtimali tahmini, vize ve konaklama.

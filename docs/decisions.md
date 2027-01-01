@@ -1,0 +1,42 @@
+# Kararlar
+
+Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiririz.
+
+## Sıralama
+
+- **Onaysız değer hiçbir şeye karar veremez.** Yalnızca "tutuyor" değil, "eksik" ve "elendi" de diyemez. Yanlış çıkarılmış bir tarih programı listeden düşürürse sen de bakmazsın.
+- **Not sınırında yuvarlama.** 3,05 → 2,425. Sınır 2,4 ise ham değer tutmuyor, tek ondalığa kesilince tutuyor. Üniversitelerin hangisini yaptığını kaynaktan bilmediğimiz için sonuç "belirsiz".
+- **Not yetmezse "eksik".** Not sonradan zor değişir ama senin listende "elendi" yalnızca tarih, kapanma ve ücret için.
+- **Dil belgeleri birbirine çevrilmiyor.** Kaynak "B2" diyor, sende TestDaF varsa sonuç "belirsiz". Tasarımdaki "Bu sonuç en az B2 sayılıyor" cümlesini bu yüzden koymadım. Resmi kaynaklı denklik tablosu B5'te eklenebilir.
+- **Kaynak senin testini ayrıca yazıyorsa o sınır geçerli.** "TestDaF 4x4 veya DSH-2" isteniyor ve TestDaF'ın 4/3/4/3 ise sonuç "eksik".
+- **VEYA grubunda yalnızca onaylı şartlar birbirinin yerine geçer.** Gruplamanın kendisi de yanlış çıkarılmış olabilir.
+- **Tarih başka döneme aitse** "tahmini" ve "belirsiz". Geçmiş yılın tarihi kimseyi elemez. Bu yüzden 2027/28 tarihleri yayımlanana kadar gerçek programların çoğu "belirsiz" çıkacak; bu beklenen davranış.
+- **AB içi ve dışı için ayrı son tarih** saklanabiliyor.
+- **Ücretli program**, "yalnızca ücretsiz" seçilmediyse "tutuyor" kalır, ücret yazıyla gösterilir.
+- **Alan eşleşmesi durumu değiştirmez.** Programın alanı seninkiyle eşleşmiyorsa yalnızca not düşülür.
+- **"Bugün"** Almanya saatine göredir. Son gün dahildir.
+- **TestDaF denemesi**, programın genel durumu aynı kalsa da değişen şartı ve kalan engeli gösterir.
+
+## Veri
+
+- **Derece alanları `config/degrees.yaml` içinde.** Bachelor ve doktora listeleri `draft: true`; kesin liste B9'da. Kuralı henüz olmayan alanlar hep "belirsiz".
+- **"Girilmedi" ile "kaynakta yok" ayrı** gösteriliyor.
+- **Değer güncellenince eski satır silinmez**, `superseded_at` ile işaretlenir. Yeni değer yeniden onay ister.
+- **Programın kapanması** ayrı bir alan (`availability`), yani o da alıntı ve onay ister.
+- **ÖRNEK programlarda bazı değerler onaylı yüklenir**, yoksa "tutuyor" durumu hiç görünmezdi. Gerçek veride hiçbir değer onaylı başlamaz.
+- **TAÜ bölümleri** fakülte sayfalarından alındı (1 Ocak 2027). 4'lük sistem, 2,0 geçme notu ve 240 AKTS senin verdiğin bilgi; resmi sayfadan doğrulanmadı. 100'lük sistemin geçme notu (50) yalnızca başlangıç değeridir, formda değiştir.
+
+## Alıntı kontrolü
+
+- Boşluk, satır sonu ve harfler arasındaki tire farkı yok sayılır. Rakamların yanındaki tire ve noktalama aynen aranır.
+- Alıntı sayıyı ortadan bölemez: "umfasst 12", "umfasst 120" içinde sayılmaz.
+
+## Teknik
+
+- **LLM:** `gemini-3.8-flash`. Resmi sayfada stable ve ücretsiz katmanda. Sayfa, metin modellerinin kota sayılarını yazmıyor; hesabına özel sınırlar AI Studio'da. (Kontrol: 1 Ocak 2027)
+- **LangChain 1.x.** Hazır zincirler yerine `prompt | model | parser` kullanıldı; adımlar görünür kalıyor. LangSmith izleme kodda kapalı, çünkü soruları dışarı gönderir.
+- **Kaynaksız cevap gösterilmez.** Cevapta geçerli `[n]` yoksa ya da olmayan bir kaynak yazıyorsa kullanıcı "bulamadım" görür.
+- **Port 5433**, bilgisayarda kurulu bir PostgreSQL ile çakışmasın diye.
+- **Onay API'si** bağlantı adresine, `Host` ve `Origin` başlıklarına bakar. Yalnızca adrese bakmak yetmez: Vite proxy'sinden gelen herkes yerel görünür, kötü niyetli bir site de kendi tarayıcın üzerinden istek atabilir.
+- **Embedding modelinin revision'ı sabit**, aynı metin hep aynı vektörü versin.
+- **Vektör index'i yok.** Veri çok az; B6'da ölçüp karar vereceğiz.
