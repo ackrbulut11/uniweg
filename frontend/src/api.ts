@@ -1,0 +1,164 @@
+// Types of the backend responses, and the only place that calls the backend.
+
+export type DegreeKey = "bachelor" | "master" | "doctorate";
+export type Status = "met" | "unclear" | "missing" | "eliminated";
+export type ReviewStatus = "pending" | "approved" | "rejected";
+
+export interface Catalog {
+  intake_label: string;
+  degrees: { key: DegreeKey; label: string; program_count: number }[];
+  subject_areas: Record<string, string>;
+  study_fields: Record<string, string>;
+  grade_systems: { id: string; label: string; best: number; passing: number }[];
+  home_universities: {
+    id: string;
+    name: string;
+    short_name: string;
+    grade_system: string;
+    total_ects: number;
+    departments: { name: string; study_fields: string[] }[];
+  }[];
+}
+
+export interface Evidence {
+  quote: string;
+  url: string;
+  checked_at: string;
+}
+
+export interface Check {
+  field: string;
+  label: string;
+  status: Status;
+  reason: string;
+  value_text: string;
+  review_status: ReviewStatus | "absent";
+  alternative_group: string | null;
+  evidence: Evidence | null;
+}
+
+export interface ProgramResult {
+  program_id: string;
+  university: string;
+  program: string;
+  is_example: boolean;
+  status: Status;
+  reason: string;
+  deadline: { date: string; is_estimate: boolean } | null;
+  area_match: boolean | null;
+  checks: Check[];
+}
+
+export interface RankResponse {
+  german_grade: string | null;
+  programs: ProgramResult[];
+}
+
+export interface StatusChange {
+  program_id: string;
+  university: string;
+  program: string;
+  is_example: boolean;
+  before: Status;
+  after: Status;
+  reason: string;
+  checks: { label: string; before: Status; after: Status }[];
+}
+
+export interface Answer {
+  found: boolean;
+  answer: string | null;
+  fake_model: boolean;
+  passages: {
+    number: number;
+    content: string;
+    url: string;
+    university: string;
+    program: string | null;
+    is_example: boolean;
+    fetched_at: string;
+    cited: boolean;
+  }[];
+}
+
+export interface ReviewItem {
+  requirement_id: number;
+  program_id: string;
+  university: string;
+  program: string;
+  is_example: boolean;
+  label: string;
+  value_text: string;
+  quote: string | null;
+  url: string | null;
+  checked_at: string;
+  note: string | null;
+  alternatives: string[];
+  review_status: ReviewStatus;
+}
+
+export interface TestDaF {
+  test: "testdaf";
+  reading: number;
+  listening: number;
+  writing: number;
+  speaking: number;
+}
+
+export type Certificate =
+  | TestDaF
+  | { test: "dsh"; level: number }
+  | { test: "cefr"; level: string }
+  | { test: "ielts"; overall: number }
+  | { test: "toefl_ibt_120" | "toefl_ibt_6"; total: number };
+
+export interface ApiProfile {
+  degree_level: DegreeKey;
+  german: Certificate | null;
+  english: Certificate | null;
+  is_eu_citizen: boolean | null;
+  only_free: boolean;
+  study_areas: string[];
+  grade: { value: number; best: number; passing: number } | null;
+  total_ects?: number | null;
+  subject_ects?: Record<string, number>;
+  degree_completed?: boolean | null;
+  current_ects?: number | null;
+  has_supervisor?: boolean | null;
+}
+
+async function request<T>(path: string, body?: unknown): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`/api${path}`, {
+      method: body === undefined ? "GET" : "POST",
+      headers: body === undefined ? {} : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    throw new Error("Sunucuya ulaşılamıyor. Backend çalışıyor mu?");
+  }
+  if (!response.ok) {
+    const detail = await response.json().then(
+      (data) => data.detail,
+      () => null,
+    );
+    throw new Error(
+      typeof detail === "string"
+        ? detail
+        : `İstek tamamlanamadı (hata ${response.status}). Backend çalışıyor mu?`,
+    );
+  }
+  return response.status === 204 ? (undefined as T) : response.json();
+}
+
+export const api = {
+  catalog: () => request<Catalog>("/catalog"),
+  rank: (profile: ApiProfile) => request<RankResponse>("/rank", { profile }),
+  testdafGoal: (profile: ApiProfile, testdaf: TestDaF) =>
+    request<{ changes: StatusChange[] }>("/rank/testdaf", { profile, testdaf }),
+  ask: (question: string) => request<Answer>("/ask", { question }),
+  review: () => request<ReviewItem[]>("/review"),
+  decide: (id: number, review_status: ReviewStatus) =>
+    request<void>(`/review/${id}`, { review_status }),
+};
