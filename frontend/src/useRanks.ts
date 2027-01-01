@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, type ApiProfile, type RankResponse } from "./api";
+import { currentLanguage } from "./i18n";
 
 const WAIT_MS = 150; // a moving slider should not send a request for every step
 
@@ -8,6 +9,7 @@ export function useRanks(profiles: ApiProfile[]) {
   const [results, setResults] = useState<RankResponse[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const body = JSON.stringify(profiles);
+  const language = currentLanguage(); // the answer contains texts, so a new language asks again
 
   useEffect(() => {
     let outdated = false;
@@ -25,7 +27,7 @@ export function useRanks(profiles: ApiProfile[]) {
       outdated = true;
       clearTimeout(timer);
     };
-  }, [body]);
+  }, [body, language]);
 
   return { results, error };
 }

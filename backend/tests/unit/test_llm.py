@@ -12,7 +12,14 @@ from pydantic import BaseModel
 
 from app.rag import llm
 from app.rag.ask import ask
-from app.rag.llm import UnusableReply, complete_reply, structured_output, wait_for_quota
+from app.rag.llm import (
+    Quota,
+    UnusableReply,
+    complete_reply,
+    read_quota,
+    structured_output,
+    wait_for_quota,
+)
 from app.settings import Settings
 
 
@@ -156,6 +163,25 @@ def test_daily_quota_is_not_waited_for(google, chat, waits, answer):
     with pytest.raises(ModelRateLimitError):
         wait_for_quota(chat.model.invoke, "?")
     assert waits == []
+
+
+@pytest.mark.parametrize(
+    ("answer", "quota"),
+    [
+        ({}, Quota(seconds=None, is_daily=False)),
+        ({"delay": "37.2s"}, Quota(seconds=38, is_daily=False)),
+        ({"delay": "7200s"}, Quota(seconds=7200, is_daily=True)),
+        (
+            {"quota": "GenerateRequestsPerDayPerProjectPerModel-FreeTier", "delay": "33249s"},
+            Quota(seconds=33249, is_daily=True),
+        ),
+    ],
+)
+def test_the_error_says_which_quota_is_used_up(google, chat, answer, quota):
+    google.refuses(**answer)
+    with pytest.raises(ModelRateLimitError) as error:
+        chat.model.invoke("?")
+    assert read_quota(error.value) == quota
 
 
 def test_web_request_does_not_wait_for_the_quota(google, chat, waits, fake_retriever):

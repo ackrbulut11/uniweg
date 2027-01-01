@@ -1,10 +1,11 @@
 // The sliders of the sieve. A slider only builds another profile to ask about;
 // whether a program fits is always decided by the backend.
 
-import type { ApiProfile, Catalog, Certificate, Grade } from "./api";
+import type { ApiProfile, Certificate, Grade } from "./api";
+import { t } from "./i18n";
 import { estimateGermanGrade, formatNumber, SECTIONS, type ProfileForm } from "./profile";
 
-export type SliderKey = "grade" | "german" | "english" | "mathematics" | "only_free";
+export type SliderKey = "grade" | "german" | "english" | "max_tuition";
 
 export type Test = Certificate["test"];
 
@@ -50,40 +51,39 @@ const allSections = (score: number): Certificate => ({
 // offers steps of one test only.
 const CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"];
 type Step = [label: string, value: number, certificate: Certificate];
-const STEPS: Record<Test, Step[]> = {
-  testdaf: [3, 4, 5].map((n) => [`TestDaF ${n}`, n, allSections(n)]),
-  dsh: [1, 2, 3].map((n) => [`DSH-${n}`, n, { test: "dsh", level: n }]),
-  cefr: CEFR.map((level, n) => [`${level} belgesi`, n, { test: "cefr", level }]),
-  ielts: range(3.5, 9, 0.5).map((n) => [
-    `IELTS ${formatNumber(n)}`,
-    n,
-    { test: "ielts", overall: n },
-  ]),
-  toefl_ibt_120: range(50, 120, 1).map((n) => [
-    `TOEFL ${n}`,
-    n,
-    { test: "toefl_ibt_120", total: n },
-  ]),
-  toefl_ibt_6: range(1, 6, 0.5).map((n) => [
-    `TOEFL ${formatNumber(n)} / 6`,
-    n,
-    { test: "toefl_ibt_6", total: n },
-  ]),
-};
+function stepsOf(test: Test): Step[] {
+  switch (test) {
+    case "testdaf":
+      return [3, 4, 5].map((n) => [`TestDaF ${n}`, n, allSections(n)]);
+    case "dsh":
+      return [1, 2, 3].map((n) => [`DSH-${n}`, n, { test, level: n }]);
+    case "cefr":
+      return CEFR.map((level, n) => [t("{level} belgesi", { level }), n, { test, level }]);
+    case "ielts":
+      return range(3.5, 9, 0.5).map((n) => [`IELTS ${formatNumber(n)}`, n, { test, overall: n }]);
+    case "toefl_ibt_120":
+      return range(50, 120, 1).map((n) => [`TOEFL ${n}`, n, { test, total: n }]);
+    case "toefl_ibt_6":
+      return range(1, 6, 0.5).map((n) => [`TOEFL ${formatNumber(n)} / 6`, n, { test, total: n }]);
+  }
+}
 
-export const TESTS: Record<"german" | "english", [Test, string][]> = {
-  german: [
-    ["testdaf", "TestDaF"],
-    ["dsh", "DSH"],
-    ["cefr", "telc, Goethe, ÖSD"],
-  ],
-  english: [
+/** The exams to choose from, with their names. */
+export function testsOf(key: "german" | "english"): [Test, string][] {
+  if (key === "german") {
+    return [
+      ["testdaf", "TestDaF"],
+      ["dsh", "DSH"],
+      ["cefr", "telc, Goethe, ÖSD"],
+    ];
+  }
+  return [
     ["ielts", "IELTS"],
     ["toefl_ibt_120", "TOEFL (0-120)"],
     ["toefl_ibt_6", "TOEFL (1-6)"],
-    ["cefr", "Seviye belgesi"],
-  ],
-};
+    ["cefr", t("Seviye belgesi")],
+  ];
+}
 
 function read(certificate: Certificate): [label: string, value: number] {
   switch (certificate.test) {
@@ -95,7 +95,7 @@ function read(certificate: Certificate): [label: string, value: number] {
     case "dsh":
       return [`DSH-${certificate.level}`, certificate.level];
     case "cefr":
-      return [`${certificate.level} belgesi`, CEFR.indexOf(certificate.level)];
+      return [t("{level} belgesi", { level: certificate.level }), CEFR.indexOf(certificate.level)];
     case "ielts":
       return [`IELTS ${formatNumber(certificate.overall)}`, certificate.overall];
     case "toefl_ibt_120":
@@ -111,15 +111,15 @@ function languageSlider(
   own: Certificate | null,
   chosen: Test | undefined,
 ): Slider {
-  const test = chosen ?? own?.test ?? TESTS[key][0]![0];
-  const steps = STEPS[test];
-  const [ownLabel, value] = own ? read(own) : ["Belge yok", -1];
+  const test = chosen ?? own?.test ?? testsOf(key)[0]![0];
+  const steps = stepsOf(test);
+  const [ownLabel, value] = own ? read(own) : [t("Belge yok"), -1];
   return {
     key,
     name,
     field: key,
     options: [
-      { label: "Belge yok", apply: (profile) => ({ ...profile, [key]: null }) },
+      { label: t("Belge yok"), apply: (profile) => ({ ...profile, [key]: null }) },
       ...steps.map(([label, , certificate]) => ({
         label,
         apply: (profile: ApiProfile) => ({ ...profile, [key]: certificate }),
@@ -136,13 +136,20 @@ function languageSlider(
   };
 }
 
+/** The fee limits in the order of the slider, null for no limit. */
+export const FEE_LIMITS = [0, 300, 500, 1000, null];
+
+function feeLabel(amount: number | null): string {
+  if (amount === null) return t("1000 € üstü de olur");
+  return amount === 0 ? t("Yalnızca ücretsiz") : t("En çok {amount} €", { amount });
+}
+
 const GRADES = range(-4, -1, 0.1).map((n) => Math.round(-n * 10) / 10);
 const gradePosition = (german: number) => below(GRADES.map((n) => -n), -german);
 
 export function slidersFor(
   profile: ApiProfile,
   form: ProfileForm,
-  catalog: Catalog,
   trial: Trial = {},
 ): Slider[] {
   const sliders: Slider[] = [];
@@ -152,51 +159,32 @@ export function slidersFor(
     const estimate = profile.grade && estimateGermanGrade(form.grades[form.degree]);
     sliders.push({
       key: "grade",
-      name: "Alman notu",
+      name: t("Alman notu"),
       field: "min_grade",
       options: GRADES.map((value) => ({
-        label: value.toFixed(1).replace(".", ","),
+        label: formatNumber(value, 1),
         apply: (p) => ({ ...p, grade: { value, best: 1, passing: 4 } }),
       })),
       own: estimate === null ? null : gradePosition(estimate),
-      ownLabel: estimate === null ? "Girilmedi" : formatNumber(estimate),
+      ownLabel: estimate === null ? t("Girilmedi") : formatNumber(estimate),
       step: 3,
     });
   }
 
-  sliders.push(languageSlider("german", "Almanca", profile.german, trial.germanTest));
-  sliders.push(languageSlider("english", "İngilizce", profile.english, trial.englishTest));
-
-  if (degree === "master") {
-    const credits = range(0, 60, 6);
-    const own = profile.subject_ects?.mathematics;
-    sliders.push({
-      key: "mathematics",
-      name: catalog.subject_areas.mathematics ?? "Matematik",
-      field: "subject_ects",
-      options: credits.map((value) => ({
-        label: `${value} AKTS`,
-        apply: (p) => ({ ...p, subject_ects: { ...p.subject_ects, mathematics: value } }),
-      })),
-      own: own === undefined ? null : below(credits, own),
-      ownLabel: own === undefined ? "Girilmedi" : `${own} AKTS`,
-      step: 1,
-    });
-  }
+  sliders.push(languageSlider("german", t("Almanca"), profile.german, trial.germanTest));
+  sliders.push(languageSlider("english", t("İngilizce"), profile.english, trial.englishTest));
 
   if (degree !== "doctorate") {
-    const options = [true, false].map((only_free) => ({
-      label: only_free ? "Yalnızca ücretsiz" : "Fark etmez",
-      apply: (p: ApiProfile) => ({ ...p, only_free }),
-    }));
-    const own = profile.only_free ? 0 : 1;
     sliders.push({
-      key: "only_free",
-      name: "Ücret",
+      key: "max_tuition",
+      name: t("Dönem ücreti"),
       field: "tuition_non_eu",
-      options,
-      own,
-      ownLabel: options[own]!.label,
+      options: FEE_LIMITS.map((max_tuition) => ({
+        label: feeLabel(max_tuition),
+        apply: (p) => ({ ...p, max_tuition }),
+      })),
+      own: FEE_LIMITS.indexOf(profile.max_tuition),
+      ownLabel: feeLabel(profile.max_tuition),
       step: 1,
     });
   }

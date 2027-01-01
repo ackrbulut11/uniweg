@@ -9,6 +9,7 @@ from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
 from app.api import ask, catalog, rank, review
+from app.language import LanguageMiddleware
 from app.rag.llm import ChatModel, load_chat_model
 from app.rag.retriever import HybridRetriever
 from app.settings import Settings, get_settings
@@ -54,6 +55,7 @@ def create_app(
             yield
 
     app = FastAPI(title="uniweg", lifespan=lifespan)
+    app.add_middleware(LanguageMiddleware)
     for module in (catalog, rank, ask, review):
         app.include_router(module.router, prefix="/api")
     return app

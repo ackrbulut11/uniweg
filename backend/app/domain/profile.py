@@ -31,7 +31,8 @@ class _Common(Strict):
     german: GermanCertificate | None = None
     english: EnglishCertificate | None = None
     is_eu_citizen: bool | None = None
-    only_free: bool = False
+    # Euros per semester. None: the fee does not matter, 0: only free programs.
+    max_tuition: Annotated[int, Field(ge=0, le=100000)] | None = None
     study_areas: list[str] = []
     grade: Grade | None = None
 

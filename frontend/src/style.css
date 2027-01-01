@@ -32,10 +32,17 @@ h3 { font-size: 21px; }
 .page { max-width: 1360px; margin: 0 auto; padding: 0 32px 56px; }
 .head { display: flex; align-items: center; gap: 24px 56px; min-height: 84px; }
 .brand { font-size: 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .nav { display: flex; gap: 6px; }
-.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 6px; font-size: 18px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 6px; font-size: 18px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .nav a:hover { background: var(--paper); }
 .nav a.active { background: var(--ink); color: var(--sign); }
+/* In the corner, so the link does not get wider. */
+.dot { position: absolute; top: 5px; right: 5px; width: 10px; height: 10px; border: 2px solid currentColor; border-radius: 50%; animation: blink 1s ease-in-out infinite alternate; }
+.dot.arrived { border-color: var(--red); background: var(--red); animation: none; }
+@keyframes blink { to { opacity: 0.25; } }
+.languages { margin-left: auto; }
+.languages button { min-height: 44px; padding: 0 11px; font-size: 16px; }
 .lead { font-size: 19px; margin-top: 8px; }
 .muted { color: var(--soft); }
 .small { font-size: 16px; }
@@ -167,6 +174,14 @@ textarea { display: block; padding: 10px 14px; resize: vertical; line-height: 1.
 .examples { align-items: start; gap: 10px; }
 .asked { text-wrap: pretty; }
 .card .asked { font-size: 24px; }
+.card > .back { align-self: start; margin: 0; }
+.history b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 18px; overflow-wrap: anywhere; }
+.reply { display: grid; gap: 20px; }
+.reply:empty { margin-top: -20px; }
+.repeated, .waiting { display: grid; gap: 10px; justify-items: start; }
+.progress { width: 100%; height: 14px; overflow: hidden; border: 2px solid var(--ink); border-radius: 7px; background: var(--paper); }
+.progress::before { content: ""; display: block; width: 35%; height: 100%; background: var(--sign); box-shadow: 0 0 0 2px var(--ink); animation: slide 1.4s ease-in-out infinite alternate; }
+@keyframes slide { to { transform: translateX(186%); } }
 .answer { font-size: 26px; line-height: 1.3; font-weight: 600; white-space: pre-line; text-wrap: pretty; overflow-wrap: anywhere; }
 .conflicts { display: grid; gap: 10px; }
 .conflicts h3 { font-size: 18px; }
@@ -198,6 +213,7 @@ input[type="range"] { display: block; width: 100%; height: 36px; margin: 0; acce
 .grade .set { flex-wrap: nowrap; }
 .grade .set span { min-height: 40px; padding: 0 6px; font-size: 15px; }
 .grade > input { width: 100%; min-height: 40px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); font-weight: 600; text-align: center; }
+.grade small { grid-column: 1 / -1; margin-top: -4px; font-size: 16px; color: var(--soft); text-align: right; }
 .grade p { grid-column: 1 / -1; font-size: 16px; color: var(--red); }
 .sliders .grade { max-width: 320px; }
 .sliders select { max-width: 320px; }
@@ -231,6 +247,12 @@ input[type="range"] { display: block; width: 100%; height: 36px; margin: 0; acce
 .map .plate[aria-pressed="true"] { z-index: 1; box-shadow: 0 0 0 3px var(--ink); }
 .map .plate[aria-pressed="true"]:not(.shut) { background: var(--ink); color: var(--sign); }
 
+/* Without movement, a part of the bar would look like a percentage: stripes over all of it. */
+@media (prefers-reduced-motion: reduce) {
+  .dot, .progress::before { animation: none; }
+  .progress::before { width: 100%; background: repeating-linear-gradient(-45deg, var(--sign) 0 10px, var(--ink) 10px 14px); }
+}
+
 /* The list stays in view while the detail scrolls. */
 @media (min-width: 821px) {
   .left { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 4px 4px 24px; margin: -4px; }
@@ -239,6 +261,8 @@ input[type="range"] { display: block; width: 100%; height: 36px; margin: 0; acce
 @media (max-width: 1120px) {
   .explore, .explore.large { grid-template-columns: minmax(0, 1fr); }
   .explore .map { max-width: 560px; }
+  .head { flex-wrap: wrap; gap: 4px 16px; }
+  .nav a { padding: 0 10px; }
   .program { grid-template-columns: minmax(0, 1fr) auto; }
   .program .plate { justify-self: start; height: 30px; font-size: 17px; }
   .program .what { grid-column: 1 / -1; grid-row: 2; }

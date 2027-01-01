@@ -1,6 +1,6 @@
 # uniweg
 
-Almanya'daki bachelor, master ve doktora programlarının başvuru şartlarını resmi kaynaktan alıntısıyla gösteren, profilini bu şartlarla karşılaştırıp programları sıralayan ve soruları kaynak göstererek cevaplayan web uygulaması.
+Almanya'daki bachelor, master ve doktora programlarının başvuru şartlarını resmi kaynaktan alıntısıyla gösteren, profilini bu şartlarla karşılaştırıp programları sıralayan ve soruları kaynak göstererek cevaplayan web uygulaması. Arayüz Almanca, İngilizce ve Türkçe.
 
 **Durum:** B8 (ölçüm) başladı. Arama gerçek sayfalarda çalışıyor ve ölçülüyor. 8 master, 1 bachelor ve 1 doktora programının şartları alıntılarıyla girildi ve onaylandı. Bu değerleri bir yapay zekâ okudu, master programlarını ikinci bir yapay zekâ bağımsız kontrol etti, proje sahibi toplu onayladı; alan alan elle okunmadı, yani başvurmadan önce resmi sayfaya bak. Şart çıkarma (B4) Gemini ile bir kez ölçüldü (aşağıda); uygulamadaki değerler ondan gelmiyor. Cevapların (B7) kodu hazır, kalitesi Gemini ile henüz ölçülmedi. Gerçek sayfalar yüklenene kadar görünen iki program **ÖRNEK**'tir.
 
@@ -151,7 +151,7 @@ cd backend
 uv run python -m app.evaluation.retrieval data/eval/retrieval_check.yaml
 ```
 
-Daha zor olan yeni soru setinde (32 soru, çelişkili sayfalar dahil) Hit@5 21/32. Doğru parça bu soruların 31'inde ilk 30'un içinde, yani sıradaki iş sıralamayı düzeltmek. Denenen iki reranker 25/32 ve 24/32'ye çıkardı, ama soru başına ortalama 49 ve 6 saniye eklediler ve hedefe ulaşmadılar, o yüzden kullanılmıyorlar: [docs/learning/09-evaluation.md](docs/learning/09-evaluation.md).
+Daha zor olan yeni soru setinde (32 soru, çelişkili sayfalar dahil) Hit@5 26/32. Üniversite seçildikten sonra üniversite ve program adı aranmadan önce 21/32 idi. O sırada denenen iki reranker 25/32 ve 24/32'ye çıkarmıştı, ama soru başına ortalama 49 ve 6 saniye eklediler ve hedefe ulaşmadılar, o yüzden kullanılmıyorlar: [docs/learning/09-evaluation.md](docs/learning/09-evaluation.md).
 
 Bütün ölçümler tek komutta. API anahtarı yoksa yalnızca arama ölçülür:
 

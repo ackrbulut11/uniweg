@@ -138,3 +138,13 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 - **Denenen değerler kaydedilmez** ve profili değiştirmez.
 - **Haritada uydurma program yok.** Programı eklenmemiş şehir küçük kare olarak durur.
 - Ayrıntı: `docs/learning/14-explore-page.md`.
+
+## Soru geçmişi ve diller (2 Ocak 2027)
+
+- **Sorular ve cevaplar yalnızca tarayıcıda saklanır**, en çok 30 tane. Hesap ve kayıt yok; sunucu soruyu yazmaz.
+- **Aynı soru modele ikinci kez gitmez**, kayıtlı cevap açılır. Ücretsiz katman günde 20 istek veriyor.
+- **Site Almanca, İngilizce, Türkçe**; ilk açan Almanca görür, seçim tarayıcıda kalır.
+- **Koddaki Türkçe metin çevirinin anahtarıdır.** Eksik çeviriyi frontend'de TypeScript, backend'de bir test yakalar.
+- **Resmi alıntılar çevrilmez.** Çevrilseydi sayfadaki cümleyle karşılaştırılamazdı.
+- **"Türk notu" yerine GPA**, her zaman ölçeğiyle birlikte.
+- Ayrıntı: `docs/learning/15-question-history.md`, `docs/learning/16-languages.md`.

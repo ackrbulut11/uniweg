@@ -9,6 +9,7 @@ from app.api.dependencies import Db, require_local
 from app.domain.notation import HINTS
 from app.domain.ranking import value_text
 from app.domain.rules import Quote
+from app.language import t
 from app.requirements import RejectedValue, correct_requirement, to_requirement
 
 router = APIRouter(prefix="/review", dependencies=[Depends(require_local)])
@@ -24,6 +25,7 @@ class ReviewItem(BaseModel):
     label: str
     hint: str  # how to type a value of this kind
     value_text: str
+    is_absent: bool  # the source does not state the requirement
     quote: str | None
     url: str | None
     more_evidence: list[Quote]
@@ -51,7 +53,7 @@ def list_items(conn: Db) -> list[ReviewItem]:
     items = []
     for row, req in zip(rows, parsed, strict=True):
         alternatives = [
-            other.label
+            t(other.label)
             for other_row, other in zip(rows, parsed, strict=True)
             if req.alternative_group
             and other_row["program_id"] == row["program_id"]
@@ -61,11 +63,13 @@ def list_items(conn: Db) -> list[ReviewItem]:
         program = programs[row["program_id"]]
         items.append(
             ReviewItem(
-                **{k: row[k] for k in ReviewItem.model_fields.keys() & row.keys()},
+                **{k: row[k] for k in ReviewItem.model_fields.keys() & row.keys() - {"note"}},
                 **{k: program[k] for k in ("university", "program", "is_example")},
-                label=req.label,
+                label=t(req.label),
+                note=req.note and t(req.note),
                 hint=f"{HINTS[req.kind]} | kaynakta yok | yoruma açık",
                 value_text=value_text(req),
+                is_absent=req.value is None and not req.ambiguous,
                 alternatives=alternatives,
             )
         )
@@ -75,7 +79,7 @@ def list_items(conn: Db) -> list[ReviewItem]:
 @router.post("/{requirement_id}", status_code=204)
 def decide(requirement_id: int, decision: Decision, conn: Db) -> None:
     if not queries.set_review_status(conn, requirement_id, decision.review_status):
-        raise HTTPException(404, "Bu kayıt yok ya da yerine yenisi geldi. Sayfayı yenile.")
+        raise HTTPException(404, t("Bu kayıt yok ya da yerine yenisi geldi. Sayfayı yenile."))
 
 
 @router.post("/{program_id}/{field}/correction", status_code=204)

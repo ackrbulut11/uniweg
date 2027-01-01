@@ -1,5 +1,7 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { api, type ReviewItem, type ReviewStatus } from "../api";
+import { currentLanguage, t } from "../i18n";
+import { Sentence } from "../Sentence";
 import { ExampleTag, Page, REVIEW_LABELS, Row, showDetail, Source } from "../ui";
 
 function Correction({ item, onSaved }: { item: ReviewItem; onSaved: () => Promise<void> }) {
@@ -23,17 +25,21 @@ function Correction({ item, onSaved }: { item: ReviewItem; onSaved: () => Promis
 
   return (
     <details className="correction">
-      <summary>Değeri düzelt</summary>
+      <summary>{t("Değeri düzelt")}</summary>
       <form onSubmit={save}>
         <label className="field">
-          <span>Doğru değer</span>
+          <span>{t("Doğru değer")}</span>
           <input value={value} onChange={(e) => setValue(e.target.value)} required />
-          <small>Yazım: {item.hint}</small>
+          <small>{t("Yazım: {hint}", { hint: item.hint })}</small>
         </label>
         <label className="field">
-          <span>Alıntı</span>
+          <span>{t("Alıntı")}</span>
           <textarea rows={4} value={quote} onChange={(e) => setQuote(e.target.value)} />
-          <small>Kaynaktan harfi harfine. İki alıntı gerekiyorsa araya boş satır koy. “kaynakta yok” yazdıysan boş kalabilir.</small>
+          <small>
+            {t(
+              "Kaynaktan harfi harfine. İki alıntı gerekiyorsa araya boş satır koy. “kaynakta yok” yazdıysan boş kalabilir.",
+            )}
+          </small>
         </label>
         {item.alternatives.length > 0 && (
           <label className="check">
@@ -42,11 +48,11 @@ function Correction({ item, onSaved }: { item: ReviewItem; onSaved: () => Promis
               checked={separate}
               onChange={(e) => setSeparate(e.target.checked)}
             />
-            Bu şart tek başına zorunlu, yerine başkası geçmez
+            {t("Bu şart tek başına zorunlu, yerine başkası geçmez")}
           </label>
         )}
         {error && <p role="alert">{error}</p>}
-        <button className="button">Kaydet ve onayla</button>
+        <button className="button">{t("Kaydet ve onayla")}</button>
       </form>
     </details>
   );
@@ -58,9 +64,21 @@ export function ReviewPage() {
   const [hideApproved, setHideApproved] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const language = currentLanguage(); // the values contain texts, so a new language loads them again
   useEffect(() => {
-    api.review().then(setItems, (e: Error) => setError(e.message));
-  }, []);
+    let outdated = false;
+    api.review().then(
+      (loaded) => {
+        if (!outdated) setItems(loaded);
+      },
+      (e: Error) => {
+        if (!outdated) setError(e.message);
+      },
+    );
+    return () => {
+      outdated = true;
+    };
+  }, [language]);
 
   const pending = items.filter((i) => i.review_status === "pending");
   const approvedCount = items.filter((i) => i.review_status === "approved").length;
@@ -98,11 +116,13 @@ export function ReviewPage() {
     <Page
       left={
         <>
-          <h1>Onay</h1>
+          <h1>{t("Onay")}</h1>
           {items.length > 0 && (
             <>
               <p className="lead">
-                {pending.length} değer kontrol bekliyor. Onaylamadığın değer bir programı tutturmaz.
+                {t("{count} değer kontrol bekliyor. Onaylamadığın değer bir programı tutturmaz.", {
+                  count: pending.length,
+                })}
               </p>
               <label className="check">
                 <input
@@ -110,7 +130,7 @@ export function ReviewPage() {
                   checked={hideApproved}
                   onChange={(e) => setHideApproved(e.target.checked)}
                 />
-                Onaylananları gizle ({approvedCount})
+                {t("Onaylananları gizle ({count})", { count: approvedCount })}
               </label>
             </>
           )}
@@ -127,7 +147,7 @@ export function ReviewPage() {
                     <Row
                       key={item.requirement_id}
                       name={item.label}
-                      value={REVIEW_LABELS[item.review_status]}
+                      value={t(REVIEW_LABELS[item.review_status])}
                       detail={item.value_text}
                       selected={item === selected}
                       onSelect={() => {
@@ -153,8 +173,10 @@ export function ReviewPage() {
           <p className="answer">{selected.value_text}</p>
           {selected.alternatives.length > 0 && (
             <p className="notice">
-              VEYA şartı: bunun yerine {selected.alternatives.join(" veya ")} de yeterli sayılacak.
-              Kaynakta gerçekten “veya” dendiğini kontrol et.
+              {t(
+                "VEYA şartı: bunun yerine {alternatives} de yeterli sayılacak. Kaynakta gerçekten “veya” dendiğini kontrol et.",
+                { alternatives: selected.alternatives.join(` ${t("veya")} `) },
+              )}
             </p>
           )}
           {selected.note && <p>{selected.note}</p>}
@@ -163,10 +185,19 @@ export function ReviewPage() {
               <Source key={proof.quote} {...proof} date={selected.checked_at} />
             ))
           ) : (
-            selected.value_text === "Kaynakta yok" && <p>Bu şart için kaynakta bir ifade bulunmadı. Onaylarsan “kaynakta yok” kesinleşir.</p>
+            selected.is_absent && (
+              <p>
+                {t(
+                  "Bu şart için kaynakta bir ifade bulunmadı. Onaylarsan “kaynakta yok” kesinleşir.",
+                )}
+              </p>
+            )
           )}
           <p role="status">
-            Durumu: <strong>{REVIEW_LABELS[selected.review_status]}</strong>
+            <Sentence
+              text={t("Durumu: *{status}*", { status: t(REVIEW_LABELS[selected.review_status]) })}
+              part={(status) => <strong>{status}</strong>}
+            />
           </p>
           <div className="buttons">
             <button
@@ -175,7 +206,7 @@ export function ReviewPage() {
               disabled={selected.review_status === "approved"}
               onClick={() => decide(selected, "approved")}
             >
-              Onayla
+              {t("Onayla")}
             </button>
             <button
               type="button"
@@ -183,7 +214,7 @@ export function ReviewPage() {
               disabled={selected.review_status === "rejected"}
               onClick={() => decide(selected, "rejected")}
             >
-              Reddet
+              {t("Reddet")}
             </button>
             <button
               type="button"
@@ -191,7 +222,7 @@ export function ReviewPage() {
               disabled={selected.review_status === "pending"}
               onClick={() => decide(selected, "pending")}
             >
-              Kararı geri al
+              {t("Kararı geri al")}
             </button>
           </div>
           <Correction

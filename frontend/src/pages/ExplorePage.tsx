@@ -4,17 +4,19 @@ import type { Catalog, ProgramResult } from "../api";
 import {
   applyTrial,
   chooseTest,
+  FEE_LIMITS,
   labelOf,
   move,
   nextPosition,
   slidersFor,
-  TESTS,
+  testsOf,
   typeGrade,
   type Slider,
   type Test,
   type Trial,
 } from "../explore";
 import { GermanyMap, type TownSign } from "../GermanyMap";
+import { t, type Text } from "../i18n";
 import {
   estimateGermanGrade,
   formatNumber,
@@ -24,18 +26,20 @@ import {
   type ProfileForm,
 } from "../profile";
 import { blockers, cityOf, daysLeft, daysText, isOpen, statusText } from "../programs";
+import { Sentence } from "../Sentence";
 import { Choice, formatDate, Page, Tabs, TrialNote, Warning } from "../ui";
 import { useRanks } from "../useRanks";
 
-const VIEWS = [
-  ["elek", "Elek"],
-  ["harita", "Harita"],
-] as const;
+const bold = (text: string) => <b>{text}</b>;
 
-const COUNTS = [
-  ["program", "Program say"],
-  ["university", "Üniversite say"],
-] as const;
+/** "1 üniversite, 2 program", the two parts of a sentence about a town. */
+function countsOf(open: ProgramResult[]) {
+  const universities = new Set(open.map((p) => p.university)).size;
+  return {
+    universities: t("{count} üniversite", { count: universities }),
+    programs: t("{count} program", { count: open.length }),
+  };
+}
 
 const programLink = ({ program_id }: ProgramResult) =>
   `/programlar?sekme=all&program=${encodeURIComponent(program_id)}`;
@@ -55,7 +59,7 @@ export function ExplorePage({ catalog, profile, trial, setTrial }: Props) {
   const view = params.get("gorunum") === "harita" ? "harita" : "elek";
 
   const own = toApiProfile(profile, catalog).profile;
-  const sliders = slidersFor(own, profile, catalog, trial);
+  const sliders = slidersFor(own, profile, trial);
   const now = applyTrial(own, sliders, trial);
   const scale = scaleOf(profile);
   // One more question per slider: what would one step better open?
@@ -125,8 +129,11 @@ export function ExplorePage({ catalog, profile, trial, setTrial }: Props) {
         ...town,
         count: count === "university" ? universities : here.length,
         label: here.length
-          ? `${town.name}: ${universities} üniversite, ${here.length} program sana açık olabilir`
-          : `${town.name}: sana uyan program yok`,
+          ? t("{town}: {universities}, {programs} sana açık olabilir", {
+              town: town.name,
+              ...countsOf(here),
+            })
+          : t("{town}: sana uyan program yok", { town: town.name }),
       };
     });
 
@@ -140,8 +147,9 @@ export function ExplorePage({ catalog, profile, trial, setTrial }: Props) {
   );
   const mapKey = (
     <p className="muted small">
-      Küçük kareler: henüz program eklenmemiş şehirler.
-      {withoutCity > 0 && ` ${withoutCity} programın şehri kayıtlı değil, haritada yok.`}
+      {t("Küçük kareler: henüz program eklenmemiş şehirler.")}{" "}
+      {withoutCity > 0 &&
+        t("{count} programın şehri kayıtlı değil, haritada yok.", { count: withoutCity })}
     </p>
   );
   const sign = city && <CitySign city={city} programs={byCity.get(city)!} />;
@@ -149,27 +157,44 @@ export function ExplorePage({ catalog, profile, trial, setTrial }: Props) {
 
   return (
     <Page>
-      <h1>{results ? `${open.length} program sana açık olabilir.` : "Keşfet"}</h1>
+      <h1>
+        {results ? t("{count} program sana açık olabilir.", { count: open.length }) : t("Keşfet")}
+      </h1>
       <p className="lead">
-        {results && `Kayıtlı ${programs.length} ${degree.label} programı şartlarına göre eleniyor. `}
-        Sürgüleri oynat, ne değiştiğini gör.
+        {results &&
+          t("Kayıtlı {count} {degree} programı şartlarına göre eleniyor.", {
+            count: programs.length,
+            degree: degree.label,
+          })}{" "}
+        {t("Sürgüleri oynat, ne değiştiğini gör.")}
       </p>
       <div className="bar">
         <Tabs
-          label="Görünüm"
+          label={t("Görünüm")}
           value={view}
-          options={VIEWS}
+          options={[
+            ["elek", t("Elek")],
+            ["harita", t("Harita")],
+          ]}
           onChange={(value) => show("gorunum", value)}
         />
         {view === "harita" && (
-          <Tabs label="Ne sayılsın" value={count} options={COUNTS} onChange={setCount} />
+          <Tabs
+            label={t("Ne sayılsın")}
+            value={count}
+            options={[
+              ["program", t("Program say")],
+              ["university", t("Üniversite say")],
+            ]}
+            onChange={setCount}
+          />
         )}
       </div>
       <TrialNote sliders={sliders} trial={trial} setTrial={setTrial} />
       {error && <p role="alert">{error}</p>}
 
       {!results ? (
-        !error && <p className="lead">Karşılaştırılıyor.</p>
+        !error && <p className="lead">{t("Karşılaştırılıyor.")}</p>
       ) : view === "elek" ? (
         <div className="explore">
           <div className="sieves">
@@ -191,46 +216,51 @@ export function ExplorePage({ catalog, profile, trial, setTrial }: Props) {
               );
             })}
             {stoppedAt.has("others") && (
-              <section className="sieve" aria-label="Diğer şartlar">
+              <section className="sieve" aria-label={t("Diğer şartlar")}>
                 <div className="control">
-                  <h2>Diğer şartlar</h2>
-                  <p className="muted small">Tarih ve toplam AKTS gibi, sürgüsü olmayan şartlar.</p>
+                  <h2>{t("Diğer şartlar")}</h2>
+                  <p className="muted small">
+                    {t("Tarih ve AKTS gibi, sürgüsü olmayan şartlar.")}
+                  </p>
                 </div>
                 <Stopped programs={stoppedAt.get("others")!} near={[]} catalog={catalog} />
               </section>
             )}
-            <section className="sieve result" aria-label="Kalanlar">
+            <section className="sieve result" aria-label={t("Kalanlar")}>
               <p className="total">
-                <b>{open.length}</b> program kaldı
+                <Sentence
+                  text={t("*{count}* program kaldı", { count: open.length })}
+                  part={bold}
+                />
               </p>
               <div className="ends">
                 <End
                   status="met"
-                  text="tutuyor. Bütün şartlar net."
+                  text="*{count}* tutuyor. Bütün şartlar net."
                   programs={open}
                   catalog={catalog}
                 />
                 <End
                   status="unclear"
-                  text="belirsiz. En az bir şartı net değil."
+                  text="*{count}* belirsiz. En az bir şartı net değil."
                   programs={open}
                   catalog={catalog}
                 />
               </div>
             </section>
             <p className="muted small">
-              Sarı tabela bir adım uzağında: o şartta bir basamak ilerlersen açılır.
+              {t("Sarı tabela bir adım uzağında: o şartta bir basamak ilerlersen açılır.")}
             </p>
             <Link className="button primary" to="/programlar">
-              Listele
+              {t("Listele")}
             </Link>
           </div>
-          <aside className="beside" aria-label="Harita">
+          <aside className="beside" aria-label={t("Harita")}>
             {map}
             <div className="bar">
               {mapKey}
               <button type="button" className="button" onClick={() => show("gorunum", "harita")}>
-                Haritayı büyüt
+                {t("Haritayı büyüt")}
               </button>
             </div>
             {sign}
@@ -245,7 +275,7 @@ export function ExplorePage({ catalog, profile, trial, setTrial }: Props) {
           <div className="beside">
             {sign}
             <section>
-              <h2>Değerlerini oynat, tabelalar değişsin</h2>
+              <h2>{t("Değerlerini oynat, tabelalar değişsin")}</h2>
               <div className="sliders">
                 {sliders.map((slider) => (
                   <div key={slider.key}>
@@ -275,15 +305,15 @@ interface Scale {
   value: number | null; // the grade of the profile, if it is in this scale
 }
 
-/** The scale of the grade in the profile. Somebody with a German grade still gets the Turkish one. */
+/** The scale of the grade in the profile. Somebody with a German grade gets the GPA up to 4. */
 function scaleOf(profile: ProfileForm): Scale {
   const { value, system, best, passing } = profile.grades[profile.degree];
   const own = { best: parseNumber(best), passing: parseNumber(passing) };
   if (system === "de" || own.best === null || own.passing === null || own.best === own.passing) {
-    return { name: "Türk notu", best: 4, passing: 2, value: null };
+    return { name: t("GPA"), best: 4, passing: 2, value: null };
   }
   return {
-    name: system === "other" ? "Kendi notun" : "Türk notu",
+    name: system === "other" ? t("Kendi notun") : t("GPA"),
     best: own.best,
     passing: own.passing,
     value: parseNumber(value),
@@ -322,12 +352,12 @@ function GradeInput({ slider, trial, setTrial, scale }: SliderProps) {
     }
   }
 
-  const names = { own: scale.name, german: "Alman notu" };
-  const [low, high] = [best, passing].sort((a, b) => a - b).map(formatNumber);
+  const names = { own: scale.name, german: t("Alman notu") };
+  const [low, high] = [best, passing].sort((a, b) => a - b).map((n) => formatNumber(n));
   return (
     <div className="grade">
       <Choice
-        label="Hangi notla yazacaksın?"
+        label={t("Hangi notla yazacaksın?")}
         value={unit}
         options={[
           ["own", names.own],
@@ -341,14 +371,17 @@ function GradeInput({ slider, trial, setTrial, scale }: SliderProps) {
       <input
         aria-label={names[unit]}
         inputMode="decimal"
-        placeholder="yaz"
+        placeholder={t("yaz")}
         value={text}
         onChange={(e) => type(e.target.value)}
         onBlur={() => setDraft(null)}
       />
+      {unit === "own" && best > passing && (
+        <small>{t("{best} üzerinden", { best: formatNumber(best) })}</small>
+      )}
       {text !== "" && !isValid(text) && (
         <p role="alert">
-          {low} ile {high} arasında bir not yaz.
+          {t("{low} ile {high} arasında bir not yaz.", { low: low!, high: high! })}
         </p>
       )}
     </div>
@@ -376,11 +409,11 @@ function SliderInput(props: SliderProps) {
       {slider.key === "grade" && <GradeInput {...props} />}
       {(slider.key === "german" || slider.key === "english") && (
         <select
-          aria-label={`${slider.name} sınavı`}
+          aria-label={t("{language} sınavı", { language: slider.name })}
           value={slider.test}
           onChange={(e) => setTrial(chooseTest(slider, trial, e.target.value as Test))}
         >
-          {TESTS[slider.key].map(([test, name]) => (
+          {testsOf(slider.key).map(([test, name]) => (
             <option key={test} value={test}>
               {name}
             </option>
@@ -418,13 +451,16 @@ function Sieve(
           <p className="muted small">
             {next !== null
               ? props.onlyUnclear > 0
-                ? `${slider.options[next]!.label} ile ${props.onlyUnclear} program yalnızca belirsiz olur.`
-                : "Bir adım fazlası yeni program açmıyor."
+                ? t("{label} ile {count} program yalnızca belirsiz olur.", {
+                    label: slider.options[next]!.label,
+                    count: props.onlyUnclear,
+                  })
+                : t("Bir adım fazlası yeni program açmıyor.")
               : trial[slider.key] === undefined && slider.own === null
                 ? slider.test
-                  ? "Profilinde bu sınav yok. Denemek için sürgüyü oynat."
-                  : "Profilinde bu değer yok."
-                : "Daha yükseği yok."}
+                  ? t("Profilinde bu sınav yok. Denemek için sürgüyü oynat.")
+                  : t("Profilinde bu değer yok.")
+                : t("Daha yükseği yok.")}
           </p>
         )}
       </div>
@@ -437,17 +473,26 @@ function stepText({ key, options }: Slider, position: number, scale: Scale): str
   const { label } = options[position]!;
   if (key === "grade") {
     const own = formatNumber(fromGermanGrade(parseNumber(label)!, scale));
-    return `Notun ${own} olsaydı (Alman notu ${label})`;
+    return t("{name} {grade} olsaydı (Alman notu {german})", {
+      name: scale.name,
+      grade: scale.best > scale.passing ? `${own} / ${formatNumber(scale.best)}` : own,
+      german: label,
+    });
   }
-  if (key === "mathematics") return `${label} olursa`;
-  return key === "only_free" ? "Ücret ödeyebilirsen" : `${label} alırsan`;
+  if (key === "max_tuition") {
+    const amount = FEE_LIMITS[position]!;
+    return amount === null
+      ? t("1000 € üstünü de ödersen")
+      : t("En çok {amount} € ödersen", { amount });
+  }
+  return t("{label} alırsan", { label });
 }
 
 function Stopped(props: { programs: ProgramResult[]; near: string[]; catalog: Catalog }) {
   return (
     <div className="stopped">
       <p>
-        <b>{props.programs.length}</b> takıldı
+        <Sentence text={t("*{count}* takıldı", { count: props.programs.length })} part={bold} />
       </p>
       <Plates {...props} />
     </div>
@@ -474,14 +519,16 @@ function Plates(props: { programs: ProgramResult[]; near: string[]; catalog: Cat
           </Link>
         </li>
       ))}
-      {sorted.length > MAX_PLATES && <li>ve {sorted.length - MAX_PLATES} program daha</li>}
+      {sorted.length > MAX_PLATES && (
+        <li>{t("ve {count} program daha", { count: sorted.length - MAX_PLATES })}</li>
+      )}
     </ul>
   );
 }
 
 function End(props: {
   status: "met" | "unclear";
-  text: string;
+  text: Text;
   programs: ProgramResult[];
   catalog: Catalog;
 }) {
@@ -489,7 +536,7 @@ function End(props: {
   return (
     <div className={`end ${props.status}`}>
       <p>
-        <b>{own.length}</b> {props.text}
+        <Sentence text={t(props.text, { count: own.length })} part={bold} />
       </p>
       <Plates
         programs={own}
@@ -506,8 +553,8 @@ function CitySign({ city, programs }: { city: string; programs: ProgramResult[] 
     <section className={open.length ? "sign" : "sign shut"} aria-live="polite">
       <p>
         {open.length
-          ? `${new Set(open.map((p) => p.university)).size} üniversite, ${open.length} program sana açık olabilir`
-          : "Sana uyan program yok"}
+          ? t("{universities}, {programs} sana açık olabilir", countsOf(open))
+          : t("Sana uyan program yok")}
       </p>
       <h2 className="city">{city}</h2>
       <ul>
@@ -515,14 +562,14 @@ function CitySign({ city, programs }: { city: string; programs: ProgramResult[] 
           <li key={program.program_id}>
             <Link to={programLink(program)}>
               <b>{program.program}</b>{" "}
-              <span>{program.deadline ? formatDate(program.deadline.date) : "Tarih yok"}</span>{" "}
+              <span>{program.deadline ? formatDate(program.deadline.date) : t("Tarih yok")}</span>{" "}
               <span className="state">{statusText(program)}</span>
             </Link>
           </li>
         ))}
       </ul>
       <Link className="button primary" to={`/programlar?sehir=${encodeURIComponent(city)}`}>
-        {city} listesini aç
+        {t("{city} listesini aç", { city })}
       </Link>
     </section>
   );
@@ -536,7 +583,7 @@ function Deadlines({ programs, catalog }: { programs: ProgramResult[]; catalog: 
   if (next.length === 0) return null;
   return (
     <section>
-      <h2>Son başvuruya ne kadar var?</h2>
+      <h2>{t("Son başvuruya ne kadar var?")}</h2>
       <ul className="ways">
         {next.map((program) => (
           <li key={program.program_id}>
@@ -545,8 +592,9 @@ function Deadlines({ programs, catalog }: { programs: ProgramResult[]; catalog: 
                 <b>{cityOf(program, catalog) ?? program.university}</b> {shortName(program)}
               </span>{" "}
               <span>
-                {daysText(program)}
-                {program.deadline!.is_estimate && " (tahmini)"}
+                {program.deadline!.is_estimate
+                  ? t("{date} (tahmini)", { date: daysText(program)! })
+                  : daysText(program)}
               </span>
             </Link>
           </li>

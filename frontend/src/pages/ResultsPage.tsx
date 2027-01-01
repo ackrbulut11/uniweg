@@ -9,13 +9,13 @@ import {
   type StatusChange,
 } from "../api";
 import { applyTrial, slidersFor, type Trial } from "../explore";
+import { currentLanguage, lowerCase, t, type Text } from "../i18n";
 import { emptyScores, toApiProfile, toTestDaF, type ProfileForm, type Scores } from "../profile";
 import { cityOf, daysText, isOpen, statusText, tabOf, type Tab } from "../programs";
 import {
   ExampleTag,
   formatDate,
   Page,
-  REVIEW_LABELS,
   showDetail,
   showList,
   Source,
@@ -32,13 +32,13 @@ function dateText(program: ProgramResult): string {
   if (!program.deadline) {
     // Not entered yet, not in the source, or rolling admission: say which.
     const check = program.checks.find((c) => c.field === "application_deadline");
-    return (check?.value_text ?? "Henüz girilmedi").toLocaleLowerCase("tr");
+    return lowerCase(check?.value_text ?? t("Henüz girilmedi"));
   }
   const date = formatDate(program.deadline.date);
-  return program.deadline.is_estimate ? `${date} (tahmini)` : date;
+  return program.deadline.is_estimate ? t("{date} (tahmini)", { date }) : date;
 }
 
-const TABS: [Tab, string][] = [
+const TABS: [Tab, Text][] = [
   ["open", "Sana açık"],
   ["met", "Tutuyor"],
   ["unclear", "Belirsiz"],
@@ -57,7 +57,7 @@ export function ResultsPage({ catalog, profile, trial, setTrial }: Props) {
   // Which part of the list is shown is in the address, so other pages can link to it.
   const [params, setParams] = useSearchParams();
   const { profile: own, problems } = toApiProfile(profile, catalog);
-  const sliders = slidersFor(own, profile, catalog, trial);
+  const sliders = slidersFor(own, profile, trial);
   const { results, error } = useRanks([applyTrial(own, sliders, trial)]);
   const degree = catalog.degrees.find((d) => d.key === profile.degree)!;
 
@@ -94,20 +94,20 @@ export function ResultsPage({ catalog, profile, trial, setTrial }: Props) {
     <Page
       top={
         <>
-          <h1>Programlar</h1>
+          <h1>{t("Programlar")}</h1>
           <p className="lead">
             {degree.label}, {catalog.intake_label}
           </p>
           <div className="bar">
             <Tabs
-              label="Hangi programlar"
+              label={t("Hangi programlar")}
               value={tab}
-              options={TABS.map(([key, text]) => [key, `${text} ${here.filter(tabOf[key]).length}`])}
+              options={TABS.map(([key, text]) => [key, `${t(text)} ${here.filter(tabOf[key]).length}`])}
               onChange={(sekme) => change({ sekme, program: null })}
             />
             {city && (
               <button type="button" className="button" onClick={() => change({ sehir: null })}>
-                Yalnızca {city} (kaldır)
+                {t("Yalnızca {city} (kaldır)", { city })}
               </button>
             )}
           </div>
@@ -115,8 +115,10 @@ export function ResultsPage({ catalog, profile, trial, setTrial }: Props) {
           {error && <p role="alert">{error}</p>}
           {problems.length > 0 && (
             <p className="notice">
-              Profilinde okunamayan alan var, hesaba katılmadı: {problems.join("; ")}.{" "}
-              <Link to="/">Düzelt</Link>
+              {t("Profilinde okunamayan alan var, hesaba katılmadı: {problems}.", {
+                problems: problems.join("; "),
+              })}{" "}
+              <Link to="/">{t("Düzelt")}</Link>
             </p>
           )}
         </>
@@ -125,24 +127,25 @@ export function ResultsPage({ catalog, profile, trial, setTrial }: Props) {
         <>
           <p className="key" aria-hidden="true">
             <span>
-              <i className="met" /> tutuyor
+              <i className="met" /> {t("tutuyor")}
             </span>
             <span>
-              <i className="unclear" /> belirsiz
+              <i className="unclear" /> {t("belirsiz")}
             </span>
             <span>
-              <i className="missing" /> eksik
+              <i className="missing" /> {t("eksik")}
             </span>
           </p>
           <div className="sheet">
-            {!programs && !error && <p>Karşılaştırılıyor.</p>}
+            {!programs && !error && <p>{t("Karşılaştırılıyor.")}</p>}
             {programs?.length === 0 && (
               <p role="status">
-                {degree.label} için henüz program yok. <Link to="/">Hedefini değiştir</Link>
+                {t("{degree} için henüz program yok.", { degree: degree.label })}{" "}
+                <Link to="/">{t("Hedefini değiştir")}</Link>
               </p>
             )}
             {programs && programs.length > 0 && shown.length === 0 && (
-              <p role="status">Bu sekmede program yok.</p>
+              <p role="status">{t("Bu sekmede program yok.")}</p>
             )}
             <ul>
               {shown.map((program) => (
@@ -175,18 +178,18 @@ export function ResultsPage({ catalog, profile, trial, setTrial }: Props) {
   );
 }
 
-const DOT_ORDER: [Status, string][] = [
-  ["met", "tutuyor"],
-  ["unclear", "belirsiz"],
-  ["missing", "eksik"],
-  ["eliminated", "eliyor"],
+const DOT_ORDER: [Status, Text][] = [
+  ["met", "{count} tutuyor"],
+  ["unclear", "{count} belirsiz"],
+  ["missing", "{count} eksik"],
+  ["eliminated", "{count} eliyor"],
 ];
 
 /** One dot per requirement. It is a count, not a score. */
 function Dots({ checks }: { checks: Check[] }) {
-  const counts = DOT_ORDER.map(([status, word]) => ({
+  const counts = DOT_ORDER.map(([status, text]) => ({
     status,
-    word,
+    text,
     count: checks.filter((check) => check.status === status).length,
   })).filter(({ count }) => count > 0);
   if (counts.length === 0) return null;
@@ -194,7 +197,7 @@ function Dots({ checks }: { checks: Check[] }) {
     <span
       className="dots"
       role="img"
-      aria-label={counts.map(({ count, word }) => `${count} ${word}`).join(", ")}
+      aria-label={counts.map(({ count, text }) => t(text, { count })).join(", ")}
     >
       {counts.flatMap(({ status, count }) =>
         Array.from({ length: count }, (_, i) => <i key={`${status}${i}`} className={status} />),
@@ -220,7 +223,7 @@ function ProgramRow(props: {
         onClick={props.onSelect}
       >
         <span className={isOpen(program) ? "plate" : "plate shut"}>
-          {plate ?? (program.is_example ? "ÖRNEK" : "Şehir yok")}
+          {plate ?? t(program.is_example ? "ÖRNEK" : "Şehir yok")}
         </span>{" "}
         <span className="what">
           <b>{program.program}</b> <span>{program.university}</span>{" "}
@@ -236,10 +239,10 @@ function ProgramRow(props: {
   );
 }
 
-const GROUPS: { title: string; status: Status; contains: Status[] }[] = [
-  { title: "şart eksik", status: "missing", contains: ["eliminated", "missing"] },
-  { title: "şart belirsiz", status: "unclear", contains: ["unclear"] },
-  { title: "şart tutuyor", status: "met", contains: ["met"] },
+const GROUPS: { title: Text; status: Status; contains: Status[] }[] = [
+  { title: "{count} şart eksik", status: "missing", contains: ["eliminated", "missing"] },
+  { title: "{count} şart belirsiz", status: "unclear", contains: ["unclear"] },
+  { title: "{count} şart tutuyor", status: "met", contains: ["met"] },
 ];
 
 function ProgramDetail({ program, city }: { program: ProgramResult; city: string | null }) {
@@ -247,7 +250,7 @@ function ProgramDetail({ program, city }: { program: ProgramResult; city: string
   return (
     <article className="detail">
       <button type="button" className="button back" onClick={showList}>
-        Listeye dön
+        {t("Listeye dön")}
       </button>
       <div className="sign">
         <p>
@@ -257,22 +260,22 @@ function ProgramDetail({ program, city }: { program: ProgramResult; city: string
           {city && <span className="city">{city}</span>} <span>{program.program}</span>
         </h2>
         <p className="due">
-          <span>Son başvuru: {dateText(program)}</span> {days && <b>{days}</b>}
+          <span>{t("Son başvuru: {date}", { date: dateText(program) })}</span> {days && <b>{days}</b>}
         </p>
       </div>
       <div className="body">
         {program.area_match === false && (
-          <p className="notice">Bu program senin alanınla eşleşmiyor olabilir.</p>
+          <p className="notice">{t("Bu program senin alanınla eşleşmiyor olabilir.")}</p>
         )}
         {program.checks.length === 0 && <p>{program.reason}</p>}
         {GROUPS.map(({ title, status, contains }) => {
           const checks = program.checks.filter((check) => contains.includes(check.status));
           if (checks.length === 0) return null;
           return (
-            <section key={title}>
+            <section key={status}>
               <h3>
                 <i className={status} aria-hidden="true" />
-                {checks.length} {title}
+                {t(title, { count: checks.length })}
               </h3>
               <ul className="checks">
                 {checks.map((check) => (
@@ -288,11 +291,11 @@ function ProgramDetail({ program, city }: { program: ProgramResult; city: string
               className="button primary"
               to={`/kesfet?gorunum=harita&sehir=${encodeURIComponent(city)}`}
             >
-              Haritada göster
+              {t("Haritada göster")}
             </Link>
           )}
           <Link className="button" to="/soru">
-            Soru sor
+            {t("Soru sor")}
           </Link>
         </div>
       </div>
@@ -306,14 +309,15 @@ function CheckItem({ check }: { check: Check }) {
       <h4>{check.label}</h4>
       <div>
         <p>
-          {check.value_text}
-          {check.review_status === "pending" && ` (${REVIEW_LABELS.pending.toLowerCase()})`}
+          {check.review_status === "pending"
+            ? t("{value} (kontrol edilmedi)", { value: check.value_text })
+            : check.value_text}
         </p>
         <p className="muted">{check.reason}</p>
-        {check.note && check.note !== check.reason && <p>Not: {check.note}</p>}
+        {check.note && check.note !== check.reason && <p>{t("Not: {note}", { note: check.note })}</p>}
         {check.evidence && (
           <details>
-            <summary>Kaynakta ne yazıyor?</summary>
+            <summary>{t("Kaynakta ne yazıyor?")}</summary>
             {[check.evidence, ...check.evidence.more].map(({ quote, url }) => (
               <Source key={quote} quote={quote} url={url} date={check.evidence!.checked_at} />
             ))}
@@ -323,6 +327,16 @@ function CheckItem({ check }: { check: Check }) {
     </li>
   );
 }
+
+const STATUS_WORDS: Record<Status, Text> = {
+  met: "tutuyor",
+  unclear: "belirsiz",
+  missing: "eksik",
+  eliminated: "elendi",
+};
+
+const statusChange = ({ before, after }: { before: Status; after: Status }) =>
+  `${t(STATUS_LABELS[before])} → ${t(STATUS_LABELS[after])}`;
 
 function TestDaFGoal({ catalog, profile }: { catalog: Catalog; profile: ProfileForm }) {
   const [scores, setScores] = useState<Scores>(
@@ -341,10 +355,16 @@ function TestDaFGoal({ catalog, profile }: { catalog: Catalog; profile: ProfileF
     }
   }
 
+  // The result contains texts of the backend, so a new language asks again.
+  const language = currentLanguage();
+  useEffect(() => {
+    if (changes) run();
+  }, [language]);
+
   return (
     <section className="card goal">
-      <h2>TestDaF hedefini bölüm bölüm dene</h2>
-      <p>Bu sonucu alsaydın hangi programlarda ne değişirdi? Profilin değişmez.</p>
+      <h2>{t("TestDaF hedefini bölüm bölüm dene")}</h2>
+      <p>{t("Bu sonucu alsaydın hangi programlarda ne değişirdi? Profilin değişmez.")}</p>
       <ScoreInputs
         scores={scores}
         onChange={(next) => {
@@ -353,27 +373,29 @@ function TestDaFGoal({ catalog, profile }: { catalog: Catalog; profile: ProfileF
         }}
       />
       <button type="button" className="button primary" disabled={!goal} onClick={run}>
-        Hesapla
+        {t("Hesapla")}
       </button>
       <div role="status">
         {error && <p>{error}</p>}
-        {changes?.length === 0 && <p>Hiçbir programda bir şey değişmez.</p>}
+        {changes?.length === 0 && <p>{t("Hiçbir programda bir şey değişmez.")}</p>}
         {changes?.map((change) => (
           <div key={change.program_id} className="change">
             <p>
               <strong>{change.university}</strong>, {change.program}:{" "}
               {change.before === change.after
-                ? `yine ${STATUS_LABELS[change.after].toLowerCase()}`
-                : `${STATUS_LABELS[change.before]} → ${STATUS_LABELS[change.after]}`}
+                ? t("yine {status}", { status: t(STATUS_WORDS[change.after]) })
+                : statusChange(change)}
               .
             </p>
             <p>
               {change.checks
-                .map((c) => `${c.label}: ${STATUS_LABELS[c.before]} → ${STATUS_LABELS[c.after]}`)
+                .map((check) => `${check.label}: ${statusChange(check)}`)
                 .join(", ")}
               .
             </p>
-            {change.after !== "met" && <p className="muted">Kalan engel: {change.reason}</p>}
+            {change.after !== "met" && (
+              <p className="muted">{t("Kalan engel: {reason}", { reason: change.reason })}</p>
+            )}
           </div>
         ))}
       </div>

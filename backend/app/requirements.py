@@ -14,6 +14,7 @@ from app.domain.quotes import quote_in_source
 from app.domain.ranking import Program
 from app.domain.rules import Evidence, Requirement
 from app.domain.values import parse_value
+from app.language import t
 
 
 class RejectedValue(ValueError):
@@ -84,10 +85,10 @@ def prove(value, quotes: list[str], texts: list[dict]) -> dict:
         next((t for t in texts if quote_in_source(quote, t["content"])), None) for quote in quotes
     ]
     if not quotes or None in sources:
-        raise RejectedValue("Alıntı bu programın kaynaklarında harfi harfine geçmiyor.")
+        raise RejectedValue(t("Alıntı bu programın kaynaklarında harfi harfine geçmiyor."))
     missing = value and missing_from_quote(value, "\n".join(quotes))
     if missing:
-        raise RejectedValue(f"Alıntıda geçmiyor: {', '.join(missing)}.")
+        raise RejectedValue(t("Alıntıda geçmiyor: {parts}.", parts=", ".join(missing)))
     return {
         "quote": quotes[0],
         "source_version_id": sources[0]["source_version_id"],
@@ -145,7 +146,7 @@ def correct_requirement(
     try:
         spec = load_catalog().field(degree, field)
     except KeyError as error:
-        raise RejectedValue("Böyle bir program ya da alan yok.") from error
+        raise RejectedValue(t("Böyle bir program ya da alan yok.")) from error
     try:
         reading = read(spec.kind, text, load_catalog().target_intake)
     except NotationError as error:

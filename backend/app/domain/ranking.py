@@ -15,6 +15,7 @@ from app.domain.rules import (
     applicable_dates,
     evaluate,
 )
+from app.language import t
 
 
 class Program(BaseModel):
@@ -97,31 +98,33 @@ def _apply_alternatives(
             if own.status is best_status:
                 continue
             if best_status is Status.MET:
-                reason = f"Gerekmiyor, alternatif şart tutuyor: {best.label}."
+                reason = t("Gerekmiyor, alternatif şart tutuyor: {label}.", label=t(best.label))
             else:
-                reason = f"{own.reason} Alternatif şart belirsiz: {best.label}."
+                other = t("Alternatif şart belirsiz: {label}.", label=t(best.label))
+                reason = f"{own.reason} {other}"
             result[req.field] = Outcome(best_status, reason)
     return result
 
 
 def value_text(req: Requirement) -> str:
     if req.review_status == "absent":
-        return "Henüz girilmedi"
+        return t("Henüz girilmedi")
     if req.value is None:
-        return "Yoruma açık" if req.ambiguous else "Kaynakta yok"
+        return t("Yoruma açık") if req.ambiguous else t("Kaynakta yok")
     return text.describe(req.kind, req.value)
 
 
 def _program_reason(status: Status, checks: list[Check]) -> str:
     if not checks:
-        return "Bu program için henüz şart girilmedi."
+        return t("Bu program için henüz şart girilmedi.")
     if status is Status.MET:
-        return "Onaylı şartların hepsi tutuyor."
+        return t("Onaylı şartların hepsi tutuyor.")
     deciding = [check for check in checks if check.status is status]
     reason = f"{deciding[0].label}: {deciding[0].reason}"
     others = len(deciding) - 1
     if others:
-        reason = f"{reason.rstrip('.')} (ve aynı durumda {others} şart daha)."
+        more = t("(ve aynı durumda {count} şart daha)", count=others)
+        reason = f"{reason.rstrip('.')} {more}."
     return reason
 
 
@@ -157,12 +160,12 @@ def _evaluate_program(program: Program, profile, today: date, intake: str) -> Pr
     checks = [
         Check(
             field=req.field,
-            label=req.label,
+            label=t(req.label),
             status=outcomes[req.field].status,
             reason=outcomes[req.field].reason,
             value_text=value_text(req),
             review_status=req.review_status,
-            note=req.note,
+            note=req.note and t(req.note),
             alternative_group=req.alternative_group,
             evidence=req.evidence,
         )

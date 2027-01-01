@@ -144,20 +144,47 @@ def test_no_certificate_is_missing_only_if_language_is_required():
 
 # --- Tuition
 
+FREE = {"charged": False}
+PAID = {"charged": True}  # the source names no amount
+PAID_500 = {"charged": True, "eur_per_semester": "500"}
+
 
 @pytest.mark.parametrize(
-    ("charged", "profile", "expected"),
+    ("value", "is_eu", "max_tuition", "expected"),
     [
-        (True, {"is_eu_citizen": False, "only_free": True}, Status.ELIMINATED),
-        (True, {"is_eu_citizen": False, "only_free": False}, Status.MET),
-        (True, {"is_eu_citizen": True, "only_free": True}, Status.MET),
-        (True, {"is_eu_citizen": None, "only_free": True}, Status.UNCLEAR),
-        (False, {"is_eu_citizen": None, "only_free": True}, Status.MET),
+        (FREE, None, 0, Status.MET),
+        (PAID_500, True, 0, Status.MET),
+        (PAID_500, False, None, Status.MET),
+        (PAID_500, False, 500, Status.MET),  # the limit itself is still fine
+        (PAID_500, False, 499, Status.ELIMINATED),
+        (PAID_500, False, 0, Status.ELIMINATED),
+        (PAID, False, None, Status.MET),
+        (PAID, False, 0, Status.ELIMINATED),
+        (PAID, False, 1000, Status.UNCLEAR),
+        (PAID_500, None, 500, Status.MET),  # fits whatever the citizenship is
+        (PAID_500, None, 300, Status.UNCLEAR),
+        (PAID, None, 0, Status.UNCLEAR),
+        (PAID, None, 1000, Status.UNCLEAR),
     ],
 )
-def test_tuition(charged, profile, expected):
-    req = requirement("tuition_non_eu", "tuition", {"charged": charged})
-    assert status(req, master(**profile)) is expected
+def test_tuition(value, is_eu, max_tuition, expected):
+    req = requirement("tuition_non_eu", "tuition", value)
+    assert status(req, master(is_eu_citizen=is_eu, max_tuition=max_tuition)) is expected
+
+
+@pytest.mark.parametrize(
+    ("value", "max_tuition", "parts"),
+    [
+        (PAID_500, 300, ["500 €", "300 €"]),
+        (PAID_500, 0, ["500 €", "yalnızca ücretsiz"]),
+        (PAID, 300, ["Kaynakta tutar yazmıyor", "300 €"]),
+    ],
+)
+def test_tuition_reason_names_amount_and_limit(value, max_tuition, parts):
+    req = requirement("tuition_non_eu", "tuition", value)
+    profile = master(is_eu_citizen=False, max_tuition=max_tuition)
+    reason = evaluate(req, profile, TODAY, INTAKE).reason
+    assert all(part in reason for part in parts), reason
 
 
 # --- Dates
