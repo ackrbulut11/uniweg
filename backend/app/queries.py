@@ -1,0 +1,215 @@
+"""Every SQL statement of the application. Values are always passed as parameters."""
+
+from collections.abc import Sequence
+from datetime import date
+
+from psycopg import Connection
+from psycopg.types.json import Jsonb
+
+# --- Programs and sources
+
+
+def upsert_program(conn: Connection, program: dict) -> None:
+    conn.execute(
+        """INSERT INTO programs
+               (program_id, university, program, degree_level, departments, is_example)
+           VALUES (%(program_id)s, %(university)s, %(program)s, %(degree_level)s,
+                   %(departments)s, %(is_example)s)
+           ON CONFLICT (program_id) DO UPDATE SET
+               university = EXCLUDED.university,
+               program = EXCLUDED.program,
+               degree_level = EXCLUDED.degree_level,
+               departments = EXCLUDED.departments,
+               is_example = EXCLUDED.is_example""",
+        program,
+    )
+
+
+def count_programs_by_degree(conn: Connection) -> dict[str, int]:
+    rows = conn.execute(
+        "SELECT degree_level, count(*) AS n FROM programs GROUP BY degree_level"
+    ).fetchall()
+    return {row["degree_level"]: row["n"] for row in rows}
+
+
+def upsert_source(conn: Connection, source: dict) -> int:
+    row = conn.execute(
+        """INSERT INTO sources
+               (program_id, university, degree_level, departments, url, type, is_example)
+           VALUES (%(program_id)s, %(university)s, %(degree_level)s, %(departments)s,
+                   %(url)s, %(type)s, %(is_example)s)
+           ON CONFLICT (program_id, url) DO UPDATE SET
+               university = EXCLUDED.university,
+               degree_level = EXCLUDED.degree_level,
+               departments = EXCLUDED.departments,
+               type = EXCLUDED.type,
+               is_example = EXCLUDED.is_example
+           RETURNING source_id""",
+        source,
+    ).fetchone()
+    return row["source_id"]
+
+
+def add_source_version(conn: Connection, source_id: int, sha256: str, content: str) -> int:
+    """Stores a new version, or returns the existing one with the same hash."""
+    row = conn.execute(
+        """INSERT INTO source_versions (source_id, sha256, content)
+           VALUES (%s, %s, %s)
+           ON CONFLICT (source_id, sha256) DO UPDATE SET sha256 = EXCLUDED.sha256
+           RETURNING source_version_id""",
+        (source_id, sha256, content),
+    ).fetchone()
+    return row["source_version_id"]
+
+
+def get_source_content(conn: Connection, source_version_id: int) -> str | None:
+    row = conn.execute(
+        "SELECT content FROM source_versions WHERE source_version_id = %s", (source_version_id,)
+    ).fetchone()
+    return row and row["content"]
+
+
+# --- Requirements
+
+
+def get_program_degree(conn: Connection, program_id: str) -> str | None:
+    row = conn.execute(
+        "SELECT degree_level FROM programs WHERE program_id = %s", (program_id,)
+    ).fetchone()
+    return row and row["degree_level"]
+
+
+def supersede_requirement(conn: Connection, program_id: str, field: str) -> None:
+    conn.execute(
+        """UPDATE requirements SET superseded_at = now()
+           WHERE program_id = %s AND field = %s AND superseded_at IS NULL""",
+        (program_id, field),
+    )
+
+
+def insert_requirement(
+    conn: Connection,
+    *,
+    program_id: str,
+    field: str,
+    value: dict | None,
+    quote: str | None,
+    source_version_id: int | None,
+    checked_at: date,
+    ambiguous: bool,
+    note: str | None,
+    alternative_group: str | None,
+) -> int:
+    row = conn.execute(
+        """INSERT INTO requirements
+               (program_id, field, value, quote, source_version_id, checked_at,
+                ambiguous, note, alternative_group)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+           RETURNING requirement_id""",
+        (
+            program_id,
+            field,
+            None if value is None else Jsonb(value),
+            quote,
+            source_version_id,
+            checked_at,
+            ambiguous,
+            note,
+            alternative_group,
+        ),
+    ).fetchone()
+    return row["requirement_id"]
+
+
+def set_review_status(conn: Connection, requirement_id: int, status: str) -> bool:
+    """False if the row does not exist or was replaced by a newer extraction."""
+    cursor = conn.execute(
+        """UPDATE requirements
+           SET review_status = %s,
+               reviewed_at = CASE WHEN %s = 'pending' THEN NULL ELSE now() END
+           WHERE requirement_id = %s AND superseded_at IS NULL""",
+        (status, status, requirement_id),
+    )
+    return cursor.rowcount == 1
+
+
+def list_programs(conn: Connection, degree_level: str | None = None) -> list[dict]:
+    return conn.execute(
+        """SELECT program_id, university, program, degree_level, departments, is_example
+           FROM programs
+           WHERE %(degree)s::text IS NULL OR degree_level = %(degree)s
+           ORDER BY university, program""",
+        {"degree": degree_level},
+    ).fetchall()
+
+
+def list_current_requirements(conn: Connection, degree_level: str | None = None) -> list[dict]:
+    return conn.execute(
+        """SELECT r.requirement_id, r.program_id, r.field, r.value, r.quote, r.checked_at,
+                  r.ambiguous, r.note, r.alternative_group, r.review_status,
+                  s.url
+           FROM requirements r
+           JOIN programs p USING (program_id)
+           LEFT JOIN source_versions v USING (source_version_id)
+           LEFT JOIN sources s USING (source_id)
+           WHERE r.superseded_at IS NULL
+             AND (%(degree)s::text IS NULL OR p.degree_level = %(degree)s)
+           ORDER BY r.program_id, r.requirement_id""",
+        {"degree": degree_level},
+    ).fetchall()
+
+
+# --- Chunks
+
+
+def _vector(values: Sequence[float]) -> str:
+    return "[" + ",".join(map(repr, map(float, values))) + "]"
+
+
+def list_unindexed_versions(conn: Connection) -> list[dict]:
+    """Newest version of each source, if it has no chunks yet."""
+    return conn.execute(
+        """SELECT v.source_version_id, v.content
+           FROM (SELECT DISTINCT ON (source_id) source_version_id, content
+                 FROM source_versions
+                 ORDER BY source_id, fetched_at DESC, source_version_id DESC) v
+           WHERE NOT EXISTS (
+               SELECT 1 FROM chunks c WHERE c.source_version_id = v.source_version_id)
+           ORDER BY v.source_version_id"""
+    ).fetchall()
+
+
+def insert_chunks(
+    conn: Connection,
+    source_version_id: int,
+    texts: Sequence[str],
+    embeddings: Sequence[Sequence[float]],
+) -> None:
+    rows = [
+        (source_version_id, ordinal, text, _vector(embedding))
+        for ordinal, (text, embedding) in enumerate(zip(texts, embeddings, strict=True))
+    ]
+    with conn.cursor() as cursor:
+        cursor.executemany(
+            """INSERT INTO chunks (source_version_id, ordinal, content, embedding)
+               VALUES (%s, %s, %s, %s::vector)""",
+            rows,
+        )
+
+
+def search_chunks_by_vector(conn: Connection, embedding: Sequence[float], limit: int) -> list[dict]:
+    """Nearest chunks by cosine distance, newest version of each source only."""
+    return conn.execute(
+        """SELECT c.chunk_id, c.content, s.url, s.university, p.program, s.is_example,
+                  v.fetched_at, 1 - (c.embedding <=> %(query)s::vector) AS similarity
+           FROM chunks c
+           JOIN (SELECT DISTINCT ON (source_id) source_version_id, source_id, fetched_at
+                 FROM source_versions
+                 ORDER BY source_id, fetched_at DESC, source_version_id DESC) v
+               USING (source_version_id)
+           JOIN sources s USING (source_id)
+           LEFT JOIN programs p USING (program_id)
+           ORDER BY c.embedding <=> %(query)s::vector
+           LIMIT %(limit)s""",
+        {"query": _vector(embedding), "limit": limit},
+    ).fetchall()

@@ -1,0 +1,19 @@
+home_university_id,department,study_field
+tau,Bilgisayar Mühendisliği,computer_engineering
+tau,Elektrik-Elektronik Mühendisliği,electrical_engineering
+tau,Endüstri Mühendisliği,industrial_engineering
+tau,İnşaat Mühendisliği,civil_engineering
+tau,Makine Mühendisliği,mechanical_engineering
+tau,Mekatronik Mühendisliği,mechatronics
+tau,Malzeme Bilimi ve Teknolojileri,materials_science
+tau,Moleküler Biyoteknoloji,biotechnology
+tau,Enerji Bilimi ve Teknolojileri,energy
+tau,İşletme,business
+tau,İktisat,economics
+tau,Siyaset Bilimi ve Uluslararası İlişkiler,political_science
+tau,Hukuk,law
+tau,Alman Dili ve Edebiyatı,german_studies
+tau,Kültür ve İletişim Bilimleri,media_studies
+tau,Psikoloji,psychology
+tau,Sosyoloji,sociology
+tau,Türk Dili ve Edebiyatı,turkish_studies

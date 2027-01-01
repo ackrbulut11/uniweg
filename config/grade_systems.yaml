@@ -1,0 +1,4 @@
+# best = Nmax, passing = Nmin in the Bavarian formula. The user can change both.
+- {id: tr_4, label: "4'lük sistem", best: 4.0, passing: 2.0}
+- {id: tr_100, label: "100'lük sistem", best: 100, passing: 50}
+- {id: de, label: Alman sistemi, best: 1.0, passing: 4.0}

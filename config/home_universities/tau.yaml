@@ -1,0 +1,15 @@
+# Prefill values for students of one university. Rules never read this file.
+# Add another university by adding a file here plus rows in department_areas.csv.
+id: tau
+name: Türk-Alman Üniversitesi
+short_name: TAÜ
+grade_system: tr_4
+total_ects: 240
+# Department names come from the faculty pages, read on 2027-01-01. The grade
+# scale and 240 ECTS come from the project owner; no official page was checked.
+sources:
+  - https://mf.tau.edu.tr/tr
+  - https://ff.tau.edu.tr/tr
+  - https://iibf.tau.edu.tr/tr
+  - https://hukuk.tau.edu.tr/tr
+  - https://ksbf.tau.edu.tr/tr
