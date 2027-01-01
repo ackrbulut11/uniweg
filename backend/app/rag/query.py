@@ -16,6 +16,8 @@ from pydantic import BaseModel
 from app.catalog import CONFIG_DIR
 
 _WORD = re.compile(r"[^\W_]+(?:-[^\W_]+)*")
+# The Turkish ending of a name: "VPD'den" is VPD, and "den" alone would be a German word.
+_ENDING = re.compile(r"(?<=\w)['’`´]\w+")
 _EXACT_UP_TO = 4  # "ki" must not match "kira", nor "fau" match "fauna"
 
 
@@ -32,6 +34,7 @@ class Term(BaseModel):
 
 class SearchConfig(BaseModel):
     universities: dict[str, University]
+    subjects: list[str]
     ignore: list[str]
     terms: list[Term]
     fields: dict[str, list[str]]
@@ -52,6 +55,9 @@ class SearchQuery:
     concepts: list[tuple[str, ...]]
     # Words of the question that are not in the list, such as VPD. Searched literally.
     own_words: list[str]
+    # The question without the names of universities and programs, for the search by
+    # meaning. The names already choose the pages, and there they are on every page.
+    topic: str
     # Fields of the approved table that the question is about, such as "tuition_non_eu".
     fields: frozenset[str] = frozenset()
 
@@ -104,9 +110,29 @@ def _match_lengths(phrases: list[str], words: list[str], **options) -> dict[int,
     return lengths
 
 
+def _programs_meant(entry: University, own: set[int], others: set[int], words: list[str]):
+    """Programs of a university that are named, with the positions of their names.
+
+    own, others: where this university and the other ones are named. In "Würzburg KI mi
+    Frankfurt Informatik mi?" the second program is not meant for Würzburg.
+    """
+    found = {
+        program: positions
+        for program, names in entry.programs.items()
+        if (positions := _find_any(names, words, name=True))
+    }
+
+    def follows_another(positions: set[int]) -> bool:
+        before = [i for i in own | others if i < min(positions)]
+        return bool(before) and max(before) in others
+
+    # "Würzburg ve Frankfurt Informatik" names the program once for both.
+    return {p: i for p, i in found.items() if not follows_another(i)} or found
+
+
 def understand(question: str) -> SearchQuery:
     config = load_search_config()
-    original = _WORD.findall(question)
+    original = _WORD.findall(_ENDING.sub("", question))
     words = [folded(word) for word in original]
     # The longer match wins: "Masterarbeit" is a topic although "master" is ignored, and
     # "yüksek lisans" is ignored although "lisans" is a topic.
@@ -125,21 +151,22 @@ def understand(question: str) -> SearchQuery:
     # "Nürnberg" alone means both of its universities, "FAU Nürnberg" only one.
     if not any(named[university] for university in cities if cities[university]):
         named = {university: named[university] | cities[university] for university in named}
-    used |= set().union(*named.values(), *cities.values())
+    names = set().union(*named.values(), *cities.values())
 
     targets = []
     for university, entry in config.universities.items():
         if not named[university]:
             continue
-        meant = []
-        for program, names in entry.programs.items():
-            if positions := _find_any(names, words, name=True):
-                used |= positions
-                meant.append(program)
+        others = set().union(*(named[other] for other in named if other != university))
+        meant = _programs_meant(entry, named[university], others, words)
+        names |= set().union(*meant.values())
         targets += [
             Target(university, tuple(p for p in entry.programs if p != program))
             for program in meant
         ] or [Target(university)]
+    if targets:
+        names |= _find_any(config.subjects, words, name=True)
+    used |= names
 
     concepts, translated = [], set()
     for term in config.terms:
@@ -148,4 +175,6 @@ def understand(question: str) -> SearchQuery:
             translated |= positions
     own_words = [word for i, word in enumerate(original) if i not in used | translated]
     fields = frozenset(key for key, asked in config.fields.items() if _find_any(asked, words))
-    return SearchQuery(targets, concepts, list(dict.fromkeys(own_words)), fields)
+    rest = " ".join(word for i, word in enumerate(original) if i not in names)
+    topic = rest if names and rest else question
+    return SearchQuery(targets, concepts, list(dict.fromkeys(own_words)), topic, fields)

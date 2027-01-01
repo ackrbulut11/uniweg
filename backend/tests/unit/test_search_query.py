@@ -47,6 +47,17 @@ def test_naming_one_program_leaves_the_other_one_out():
     assert understand(graduate).targets == [Target("Universität Würzburg", ())]
 
 
+def test_program_name_belongs_to_the_university_named_before_it():
+    ki = Target("Universität Würzburg", ("wuerzburg-informatik",))
+    informatik = Target("Universität Würzburg", ("wuerzburg-ki",))
+    frankfurt = Target("Goethe-Universität Frankfurt")
+    assert understand("Würzburg yapay zeka mı Frankfurt Informatik mi?").targets == [ki, frankfurt]
+    assert understand("Frankfurt Informatik mi Würzburg KI mi?").targets == [ki, frankfurt]
+    # Named once for both sides.
+    for question in ["Würzburg ve Frankfurt Informatik", "Informatik: Würzburg mu Frankfurt mu?"]:
+        assert understand(question).targets == [informatik, frankfurt]
+
+
 def terms(question):
     understood = understand(question)
     return [term for concept in understood.concepts for term in concept] + understood.own_words
@@ -75,6 +86,32 @@ def test_terms_of_the_documents_are_searched_as_they_are():
 def test_names_and_empty_words_are_not_searched():
     found = {term.lower() for term in terms("Würzburg Informatik master için nasıl VPD?")}
     assert found == {"vpd"}
+
+
+def test_name_of_the_program_is_not_searched_in_the_pages_of_its_university():
+    # There it is on every page and would push the pages about the topic down.
+    assert terms("UTN AI & Robotics için VPD") == ["VPD"]
+    assert terms("Frankfurt Informatik VPD") == ["VPD"]
+    # Without a university it is what the question is about.
+    assert {"AI", "VPD"} <= set(terms("AI programları için VPD"))
+
+
+def test_turkish_ending_after_an_apostrophe_is_not_a_word():
+    # "den" and "in" are German words that occur everywhere.
+    assert understand("TestDaF'ın ve VPD’den").own_words == ["TestDaF", "ve", "VPD"]
+
+
+@pytest.mark.parametrize(
+    ("question", "topic"),
+    [
+        ("Würzburg'da yapay zekâ için VPD gerekli mi?", "için VPD gerekli mi"),
+        ("FAU AI ile Darmstadt ücret farkı", "ile ücret farkı"),
+        ("VPD nedir?", "VPD nedir?"),
+        ("Würzburg Informatik", "Würzburg Informatik"),  # nothing else is left
+    ],
+)
+def test_topic_is_the_question_without_the_names(question, topic):
+    assert understand(question).topic == topic
 
 
 @pytest.mark.parametrize("word", ["Masterarbeit", "Abschlussarbeit", "tez"])

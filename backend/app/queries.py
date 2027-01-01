@@ -407,6 +407,8 @@ def list_shown_requirements(
 
 # Two rankings that cannot be compared by their scores (cosine distance and ts_rank)
 # are merged by position: 1 / (60 + rank), added up. This is reciprocal rank fusion.
+# The position by words counts twice, because it is the more reliable of the two when the
+# question is Turkish and the page is German.
 _HYBRID_SEARCH = f"""
 WITH searched AS (
     -- Only ids. With the other columns PostgreSQL would copy them into a temporary
@@ -440,17 +442,22 @@ WITH searched AS (
     FROM (SELECT chunk_id, sum(weight * (1 + strength)) AS score
           FROM matches JOIN rarity USING (query)
           GROUP BY chunk_id ORDER BY score DESC LIMIT %(candidates)s) matching
+), merged AS (
+    SELECT chunk_id, coalesce(w.score, 0) AS word_score,
+           coalesce(1.0 / (60 + m.rank), 0) + coalesce(2.0 / (60 + w.rank), 0) AS score
+    FROM by_meaning m FULL JOIN by_words w USING (chunk_id)
 )
 SELECT c.chunk_id, c.content, c.heading, c.page, s.url, s.university, p.program, s.is_example,
-       v.fetched_at, coalesce(w.score, 0) AS word_score,
-       coalesce(1.0 / (60 + m.rank), 0) + coalesce(1.0 / (60 + w.rank), 0) AS score
-FROM by_meaning m
-FULL JOIN by_words w USING (chunk_id)
+       v.fetched_at, merged.word_score, merged.score
+FROM merged
 JOIN chunks c USING (chunk_id)
 JOIN source_versions v USING (source_version_id)
 JOIN sources s USING (source_id)
 LEFT JOIN programs p USING (program_id)
-ORDER BY score DESC, c.chunk_id
+-- The best 3 passages of each page or document come before the rest. Otherwise long
+-- regulations fill every place and the short page with the answer is left out.
+ORDER BY row_number() OVER (PARTITION BY s.source_id ORDER BY merged.score DESC, c.chunk_id) > 3,
+         merged.score DESC, c.chunk_id
 LIMIT %(limit)s"""
 
 

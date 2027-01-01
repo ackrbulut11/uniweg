@@ -97,10 +97,51 @@ def test_turkish_word_is_not_stemmed_as_if_it_were_german(settings, conn, search
     assert found("vpd") == ["Ein VPD ist nötig"]
 
 
+def _replace_chunks(conn, texts_by_source, vectors=None):
+    """Puts these texts, in this order, into the first sources of the test pages."""
+    conn.execute("DELETE FROM chunks")
+    versions = conn.execute("SELECT source_version_id AS id FROM source_versions ORDER BY id")
+    for version, texts in zip(versions.fetchall(), texts_by_source, strict=False):
+        chunks = [Chunk("", text, None) for text in texts]
+        queries.insert_chunks(conn, version["id"], chunks, vectors or [[1.0] * 384] * len(texts))
+
+
+def test_one_long_document_does_not_take_all_places(conn, search):
+    long, short = [f"VPD VPD {n}" for n in range(6)], ["Ein VPD ist für Bewerbungen aus Drittstaaten nötig"]
+    _replace_chunks(conn, [long, short])
+
+    def found(limit):
+        rows = queries.search_chunks(
+            conn, embedding=[1.0] * 384, own_words=["VPD"], limit=limit
+        )
+        return [row["content"] for row in rows]
+
+    # The short document is worse by words and by meaning, but the long one gets only 3 places.
+    assert found(5)[3] == short[0]
+    # Nothing is lost: with more places the rest of the long document follows.
+    assert sorted(found(10)) == sorted(long + short)
+
+
+def test_order_of_the_word_search_counts_more(conn, search):
+    texts = ["VPD", "VPD VPD VPD", "Studium"]
+    # By meaning "VPD" is first and "VPD VPD VPD" second, by words it is the other way.
+    near = [[1.0, i] + [0.0] * 382 for i in (0.5, 1.0, 2.0)]
+    _replace_chunks(conn, [texts], near)
+    query = [1.0] + [0.0] * 383
+    rows = queries.search_chunks(conn, embedding=query, own_words=["VPD"], limit=5)
+    assert [row["content"] for row in rows][:2] == ["VPD VPD VPD", "VPD"]
+
+
 def test_only_the_named_university_and_program_are_searched(search):
     found = search("Würzburg Informatik ücret", k=10)
     assert {doc.metadata["program"] for doc in found} == {"Informatik"}
     assert len(search("ücret", k=10)) == 6
+
+
+def test_names_do_not_count_in_the_search_by_meaning(search):
+    # Without the names the question starts with B, like the passage about the deadline.
+    found = search("Würzburg Informatik Bewerbung", k=1, use_keywords=False)
+    assert found[0].page_content == "Bewerbungsfrist 15. März"
 
 
 def test_comparison_gets_passages_of_both_sides(search):

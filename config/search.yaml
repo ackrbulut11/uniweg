@@ -35,6 +35,11 @@ universities:
   Universität des Saarlandes:
     names: [saarbrücken, saarbruecken, saarland]
 
+# Names of our programs. If a university is named, they are not searched: they are on
+# each of its pages and would hide the topic of the question. "Machine learning" is left
+# out on purpose, because it is also the name of a course a program may require.
+subjects: [ki, ai, yapay zeka, künstliche intelligenz, artificial intelligence, informatik, computer science, robotics, robotik]
+
 # Words that say nothing about the topic of the question.
 ignore: [mi, mu, de, da, master, yüksek lisans, yükse, program, bölüm, üniversite, almanya, için, olan, nasıl, hangi, nedir, kadar]
 

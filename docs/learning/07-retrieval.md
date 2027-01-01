@@ -31,7 +31,7 @@ Bu yüzden `config/search.yaml` içinde küçük bir sözlük var: ücret → St
 
 ## RRF (reciprocal rank fusion)
 
-Cosine distance ile `ts_rank` puanları karşılaştırılamaz, sıralar karşılaştırılabilir. Her parça, bulunduğu her listeden `1 / (60 + sıra)` puan alır.
+Cosine distance ile `ts_rank` puanları karşılaştırılamaz, sıralar karşılaştırılabilir. Her parça, bulunduğu her listeden `1 / (60 + sıra)` puan alır. Kelime listesinin puanı iki kat sayılır, çünkü Türkçe soru ve Almanca sayfada daha güvenilir çıkan o (ayrıntı: aşağıda "Son iyileştirme").
 
 Kelime listesinde bir kavram ne kadar nadirse o kadar ağır basar: `ln(parça sayısı / kavramı içeren parça sayısı)`. BM25'teki IDF'nin aynısı; PostgreSQL'in `ts_rank`'i bunu yapmaz.
 
@@ -69,6 +69,25 @@ Kontrol setini üç kez çalıştırdık: ilk sürüm 18, karşılaştırmada he
 | RRF sabiti 1-60, aday sayısı 10-50 | 21 | fark yok, 60 ve 30 kaldı |
 | Türkçe kelimeleri kökle değil aynen aramak | 22 | kaldı |
 | İnceleme sonrası düzeltmeler (aşağıda) | 22 | kaldı, hataydı |
+
+### Son iyileştirme (B8'den sonra)
+
+Doğru parça neden altta kalıyordu:
+
+- **Adlar konuyu bastırıyordu.** Würzburg'un her sayfasında "Informatik" yazar. Üniversite seçildikten sonra bu kelimeyi aramak bir şey ayırt etmez, yalnızca asıl konuyu (VPD, ücret) gölgeler. Artık adlar sayfayı seçer, ama aranmaz.
+- **Türkçe ekler Almanca kelime oluyordu.** "VPD'den" içindeki "den" Almancada bir artikel. Kesme işaretinden sonrası artık atılıyor.
+- **Uzun belge listeyi dolduruyordu.** Frankfurt'un 922 parçasının 897'si yönetmelikten. Bir kaynağın en iyi 3 parçası önce gelir, gerisi arkaya geçer.
+- **Karşılaştırmada program yanlış üniversiteye yazılıyordu.**
+
+| Set | Önce | Sonra |
+|---|---|---|
+| B8 soruları (32) | 21 (%66) | 26 (%81) |
+| Ayar seti (24) | 22 | 23 |
+| Kontrol seti (24) | 18 | 22 |
+
+Kaybedilen soru yok. Ama bu sayı **iyimser**: yaklaşık 130 deneme aynı üç sete bakılarak yapıldı, yani kontrol seti de artık görülmüş sayılır. Temiz sayıyı yalnızca saklı 12 soru verecek. Hedef (%90) yine tutmadı.
+
+5 yerine 8 parça getirilirse 28/32 oluyor, ama modele giden metin %54 uzuyor. Gemini çalışınca cevaba faydası ölçülüp karar verilecek.
 
 ### İncelemede bulunan hatalar
 

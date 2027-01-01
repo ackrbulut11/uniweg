@@ -30,12 +30,12 @@ class HybridRetriever(BaseRetriever):
         self, query: str, *, run_manager: CallbackManagerForRetrieverRun
     ) -> list[Document]:
         understood = understand(query)
-        scopes = [{}]
+        scopes, text = [{}], query
         if self.use_targets and understood.targets:
-            scopes = [vars(target) for target in understood.targets]
+            scopes, text = [vars(target) for target in understood.targets], understood.topic
         # Each side of a comparison gets its own k places, as long as the prompt stays short.
         per_side = min(self.k, max(2, MAX_PASSAGES // len(scopes)))
-        embedding = self.embeddings.embed_query(query)
+        embedding = self.embeddings.embed_query(text)
         with self.pool.connection() as conn:
             results = [
                 queries.search_chunks(
