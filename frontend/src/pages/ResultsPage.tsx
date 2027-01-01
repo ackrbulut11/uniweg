@@ -57,7 +57,7 @@ export function ResultsPage({ catalog, profile, trial, setTrial }: Props) {
   // Which part of the list is shown is in the address, so other pages can link to it.
   const [params, setParams] = useSearchParams();
   const { profile: own, problems } = toApiProfile(profile, catalog);
-  const sliders = slidersFor(own, profile, catalog);
+  const sliders = slidersFor(own, profile, catalog, trial);
   const { results, error } = useRanks([applyTrial(own, sliders, trial)]);
   const degree = catalog.degrees.find((d) => d.key === profile.degree)!;
 

@@ -151,12 +151,20 @@ export function chooseHomeUniversity(
 }
 
 /** Bavarian formula, for display only. The backend computes its own for the ranking. */
-export function estimateGermanGrade(grade: GradeForm): number | null {
+export function estimateGermanGrade(
+  grade: Pick<GradeForm, "value" | "best" | "passing">,
+): number | null {
   const [value, best, passing] = [grade.value, grade.best, grade.passing].map(parseNumber);
   if (value === null || best === null || passing === null || best === passing) return null;
   if (value < Math.min(best, passing) || value > Math.max(best, passing)) return null;
   const german = 1 + (3 * (best - value)) / (best - passing);
   return Math.round((german + 1e-9) * 100) / 100;
+}
+
+/** The other way round: which grade of this scale matches a German one. For display only. */
+export function fromGermanGrade(german: number, scale: { best: number; passing: number }): number {
+  const value = scale.best - ((german - 1) * (scale.best - scale.passing)) / 3;
+  return Math.round((value + 1e-9) * 100) / 100;
 }
 
 export function toTestDaF(scores: Scores): TestDaF | null {

@@ -156,6 +156,7 @@ textarea { display: block; padding: 10px 14px; resize: vertical; line-height: 1.
 .choices label, .check { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; cursor: pointer; }
 .choices label > span { font-weight: 600; font-size: 19px; }
 .choices input, .check input { width: 19px; height: 19px; flex: none; accent-color: var(--ink); transform: translateY(3px); }
+.converted { grid-column: 1 / -1; background: var(--sign); border: 2px solid var(--ink); border-radius: 6px; padding: 10px 14px; }
 .strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding: 20px 28px; border-radius: 12px; background: var(--ink); color: var(--paper); }
 .strip p b { font-size: 46px; line-height: 1; color: var(--sign); letter-spacing: -0.02em; }
 .strip .button { border-color: var(--sign); background: none; color: var(--sign); }
@@ -188,9 +189,18 @@ input[type="range"] { display: block; width: 100%; height: 36px; margin: 0; acce
 .beside .bar .button { flex: none; }
 .sieve { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 18px; }
 .control { padding: 12px 0; }
-.control label, .sliders label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; line-height: 1.2; }
-.control label b, .control h2 { font-size: 21px; }
-.control label span { text-align: right; }
+.control > label, .sliders > div > label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; line-height: 1.2; }
+.control > label b, .control h2 { font-size: 21px; }
+.control > label span { text-align: right; }
+.control select, .sliders select { width: 100%; min-height: 40px; margin: 2px 0 8px; padding: 0 8px; border: 1.5px solid var(--edge); border-radius: 5px; background: var(--paper); }
+.grade { display: grid; grid-template-columns: minmax(0, 1fr) 62px; gap: 6px; margin: 2px 0 8px; }
+.grade legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.grade .set { flex-wrap: nowrap; }
+.grade .set span { min-height: 40px; padding: 0 6px; font-size: 15px; }
+.grade > input { width: 100%; min-height: 40px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); font-weight: 600; text-align: center; }
+.grade p { grid-column: 1 / -1; font-size: 16px; color: var(--red); }
+.sliders .grade { max-width: 320px; }
+.sliders select { max-width: 320px; }
 .gain { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 3px 10px; border: 1.5px solid var(--edge); border-radius: 5px; background: none; text-align: left; line-height: 1.15; }
 .gain:hover { border-color: var(--ink); background: var(--paper); }
 .gain.best { background: var(--sign); border: 2px solid var(--ink); font-weight: 600; }

@@ -69,6 +69,13 @@ export function ScoreInputs(props: { scores: Scores; onChange: (scores: Scores) 
   );
 }
 
+/** The converted grade as text, or null if there is nothing to convert. */
+function germanGradeOf(profile: ProfileForm): string | null {
+  const grade = profile.grades[profile.degree];
+  const estimate = grade.system === "de" ? null : estimateGermanGrade(grade);
+  return estimate === null ? null : formatNumber(estimate);
+}
+
 /** What the left column shows for each topic: value and small text. */
 function summary(topic: Topic, profile: ProfileForm, catalog: Catalog): [string, string] {
   const grade = profile.grades[profile.degree].value || "Girilmedi";
@@ -78,14 +85,17 @@ function summary(topic: Topic, profile: ProfileForm, catalog: Catalog): [string,
     case "degree":
       return [catalog.degrees.find((d) => d.key === profile.degree)!.label, catalog.intake_label];
     case "education": {
+      const estimate = germanGradeOf(profile);
+      const german = estimate && `Alman notu ${estimate}`;
       if (profile.degree === "bachelor") {
-        return [grade, [profile.diplomaType, profile.schoolCountry].filter(Boolean).join(", ")];
+        const school = [german, profile.diplomaType, profile.schoolCountry];
+        return [grade, school.filter(Boolean).join(", ")];
       }
       const ects = profile.totalEcts && `${profile.totalEcts} AKTS`;
       const parts =
         profile.degree === "master"
-          ? [home?.short_name ?? profile.universityName, field, ects]
-          : [field, catalog.study_fields[profile.masterField]];
+          ? [german, home?.short_name ?? profile.universityName, field, ects]
+          : [german, field, catalog.study_fields[profile.masterField]];
       return [grade, parts.filter(Boolean).join(", ")];
     }
     case "research": {
@@ -137,7 +147,6 @@ export function ProfilePage({ catalog, profile, setProfile }: Props) {
     ects: "Alan AKTS'si",
     fees: "Ücret",
   };
-  const estimate = estimateGermanGrade(profile.grades[profile.degree]);
   const { profile: request, problems } = toApiProfile(profile, catalog);
   const programs = useRanks([request]).results?.[0]?.programs;
 
@@ -165,9 +174,6 @@ export function ProfilePage({ catalog, profile, setProfile }: Props) {
               );
             })}
           </ul>
-          {estimate !== null && (
-            <p className="foot">Tahmini Alman notun {formatNumber(estimate)}.</p>
-          )}
         </>
       }
     >
@@ -252,6 +258,7 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
 
   const gradeInputs = (label: string) => {
     const grade = profile.grades[profile.degree];
+    const german = germanGradeOf(profile);
     const setGrade = (change: Partial<typeof grade>) =>
       set({ grades: { ...profile.grades, [profile.degree]: { ...grade, ...change } } });
     return (
@@ -263,7 +270,7 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
             onChange={(e) => setGrade({ value: e.target.value })}
           />
         </Field>
-        <Field label="Not sistemi">
+        <Field label="Hangi not sistemi?">
           <select
             value={grade.system}
             onChange={(e) => setGrade(applyGradeSystem(grade, e.target.value, catalog))}
@@ -290,6 +297,11 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
             onChange={(e) => setGrade({ passing: e.target.value })}
           />
         </Field>
+        {german && (
+          <p className="converted" role="status">
+            <b>Alman notuyla yaklaşık {german}</b> (Bavyera formülü, kesin hesabı üniversite yapar)
+          </p>
+        )}
       </>
     );
   };
@@ -358,7 +370,7 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
               ["", "Almanca belgem yok"],
               ["testdaf", "TestDaF"],
               ["dsh", "DSH"],
-              ["cefr", "Seviye belgesi (Goethe, telc...)"],
+              ["cefr", "telc, Goethe, ÖSD (seviye belgesi)"],
             ])}
             {profile.germanTest === "dsh" &&
               choice("dshLevel", "DSH sonucu", [["1", "DSH-1"], ["2", "DSH-2"], ["3", "DSH-3"]])}

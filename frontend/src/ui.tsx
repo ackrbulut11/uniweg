@@ -85,7 +85,7 @@ export function Row(props: {
         aria-current={props.selected ? "true" : undefined}
         onClick={props.onSelect}
       >
-        <b>{props.name}</b> <span className="value">{props.value}</span>
+        <b>{props.name}</b> <span className="value">{props.value}</span>{" "}
         {props.detail && <small>{props.detail}</small>}
       </button>
     </li>

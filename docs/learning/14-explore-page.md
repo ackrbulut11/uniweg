@@ -27,6 +27,18 @@ Denenen değerler kaydedilmez. Programlar sayfası da aynı denemeyi kullanır v
 - **Dil süzgeci konmadı.** Programın öğretim dili veride yok, tahmin edilmedi.
 - **Listenin sekmesi, şehri ve seçili programı adreste durur** (`/programlar?sehir=Würzburg`). Profil adrese yazılmaz.
 
+## Türk notu, Alman notu
+
+Notunu kendi sisteminde yazarsın, Alman karşılığı hemen görünür. 3,15 (4'lük sistem, geçme notu 2) yaklaşık 2,28 eder: `1 + 3 × (4 − 3,15) / (4 − 2) = 2,275`. Buna Bavyera formülü denir; kesin hesabı üniversite yapar.
+
+Ekrandaki sayı yalnızca göstermek için. Backend'e yazdığın not ve ölçeği gider, çeviriyi orada `Decimal` ile yeniden yapar. Ekrandaki 2,28 gönderilseydi yuvarlama yüzünden sınırdaki bir program yanlış çıkabilirdi.
+
+## Sınav seçimi
+
+Her dilde sınav seçilir: TestDaF, DSH, telc/Goethe/ÖSD; IELTS, TOEFL (iki ölçek), seviye belgesi. telc ve Goethe seviyeyle (B2, C1) karşılaştırılır, çünkü kaynaklar onları böyle istiyor.
+
+"+1" yalnızca şart gerçekten tutuyorsa yazılır. İlk halde "IELTS 3,5 alırsan +1" çıkıyordu: FAU'nun sayfasında IELTS yazmadığı için şart "eksik"ten "belirsiz"e dönüyordu. Bu kazanç değil, artık ayrı yazılıyor.
+
 ## Tabelalar neden üst üste binmiyor
 
 `frontend/src/map.ts`: enlem ve boylam piksele çevrilir. Çakışan iki tabela, kısa yönde birbirinden itilir; çakışma kalmayana kadar tekrarlanır. Çizgi, kayan tabelayı şehrin yerine bağlar.

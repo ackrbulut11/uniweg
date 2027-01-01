@@ -133,6 +133,13 @@ export type Certificate =
   | { test: "ielts"; overall: number }
   | { test: "toefl_ibt_120" | "toefl_ibt_6"; total: number };
 
+/** A grade in its own scale. The backend converts it to a German one. */
+export interface Grade {
+  value: number;
+  best: number;
+  passing: number;
+}
+
 export interface ApiProfile {
   degree_level: DegreeKey;
   german: Certificate | null;
@@ -140,7 +147,7 @@ export interface ApiProfile {
   is_eu_citizen: boolean | null;
   only_free: boolean;
   study_areas: string[];
-  grade: { value: number; best: number; passing: number } | null;
+  grade: Grade | null;
   total_ects?: number | null;
   subject_ects?: Record<string, number>;
   degree_completed?: boolean | null;

@@ -3,6 +3,7 @@ import {
   chooseHomeUniversity,
   emptyProfile,
   estimateGermanGrade,
+  fromGermanGrade,
   loadProfile,
   toApiProfile,
   type ProfileForm,
@@ -67,4 +68,11 @@ test.each([
 test("a damaged stored profile does not break the app", () => {
   localStorage.setItem("uniweg.profile", "{broken");
   expect(loadProfile()).toEqual(emptyProfile);
+});
+
+test("a German grade is shown in the own scale", () => {
+  expect(fromGermanGrade(2.275, { best: 4, passing: 2 })).toBe(3.15);
+  expect(fromGermanGrade(1, { best: 100, passing: 50 })).toBe(100);
+  expect(fromGermanGrade(4, { best: 100, passing: 50 })).toBe(50);
+  expect(fromGermanGrade(2.3, { best: 1, passing: 4 })).toBe(2.3);
 });

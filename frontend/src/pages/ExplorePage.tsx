@@ -3,17 +3,28 @@ import { Link, useSearchParams } from "react-router";
 import type { Catalog, ProgramResult } from "../api";
 import {
   applyTrial,
+  chooseTest,
   labelOf,
   move,
   nextPosition,
   slidersFor,
+  TESTS,
+  typeGrade,
   type Slider,
+  type Test,
   type Trial,
 } from "../explore";
 import { GermanyMap, type TownSign } from "../GermanyMap";
-import { toApiProfile, type ProfileForm } from "../profile";
+import {
+  estimateGermanGrade,
+  formatNumber,
+  fromGermanGrade,
+  parseNumber,
+  toApiProfile,
+  type ProfileForm,
+} from "../profile";
 import { blockers, cityOf, daysLeft, daysText, isOpen, statusText } from "../programs";
-import { formatDate, Page, Tabs, TrialNote, Warning } from "../ui";
+import { Choice, formatDate, Page, Tabs, TrialNote, Warning } from "../ui";
 import { useRanks } from "../useRanks";
 
 const VIEWS = [
@@ -44,8 +55,9 @@ export function ExplorePage({ catalog, profile, trial, setTrial }: Props) {
   const view = params.get("gorunum") === "harita" ? "harita" : "elek";
 
   const own = toApiProfile(profile, catalog).profile;
-  const sliders = slidersFor(own, profile, catalog);
+  const sliders = slidersFor(own, profile, catalog, trial);
   const now = applyTrial(own, sliders, trial);
+  const scale = scaleOf(profile);
   // One more question per slider: what would one step better open?
   const steps = sliders.flatMap((slider) => {
     const position = nextPosition(slider, trial);
@@ -59,14 +71,22 @@ export function ExplorePage({ catalog, profile, trial, setTrial }: Props) {
   const programs = results?.[0]?.programs ?? [];
   const open = programs.filter(isOpen);
   const wasOpen = new Set(open.map((p) => p.program_id));
-  const gains = new Map(
-    steps.map(({ slider }, i) => [
+  const gains = new Map<string, string[]>();
+  const onlyUnclear = new Map<string, number>();
+  steps.forEach(({ slider }, i) => {
+    const opened = (results?.[i + 1]?.programs ?? []).filter(
+      (p) => isOpen(p) && !wasOpen.has(p.program_id),
+    );
+    // An exam the source does not name makes a requirement unclear. That is not a gain.
+    const met = opened.filter((p) =>
+      p.checks.some((check) => check.field === slider.field && check.status === "met"),
+    );
+    gains.set(
       slider.key,
-      (results?.[i + 1]?.programs ?? [])
-        .filter((p) => isOpen(p) && !wasOpen.has(p.program_id))
-        .map((p) => p.program_id),
-    ]),
-  );
+      met.map((p) => p.program_id),
+    );
+    onlyUnclear.set(slider.key, opened.length - met.length);
+  });
   const best = Math.max(0, ...[...gains.values()].map((ids) => ids.length));
 
   // Every program stops at the first slider it fails, or at the end if none covers it.
@@ -161,8 +181,10 @@ export function ExplorePage({ catalog, profile, trial, setTrial }: Props) {
                   slider={slider}
                   trial={trial}
                   setTrial={setTrial}
+                  scale={scale}
                   stopped={stoppedAt.get(slider.key) ?? []}
                   gain={gain}
+                  onlyUnclear={onlyUnclear.get(slider.key) ?? 0}
                   best={best > 0 && gain.length === best}
                   catalog={catalog}
                 />
@@ -227,7 +249,12 @@ export function ExplorePage({ catalog, profile, trial, setTrial }: Props) {
               <div className="sliders">
                 {sliders.map((slider) => (
                   <div key={slider.key}>
-                    <SliderInput slider={slider} trial={trial} setTrial={setTrial} />
+                    <SliderInput
+                      slider={slider}
+                      trial={trial}
+                      setTrial={setTrial}
+                      scale={scale}
+                    />
                   </div>
                 ))}
               </div>
@@ -241,13 +268,95 @@ export function ExplorePage({ catalog, profile, trial, setTrial }: Props) {
   );
 }
 
+interface Scale {
+  name: string;
+  best: number;
+  passing: number;
+  value: number | null; // the grade of the profile, if it is in this scale
+}
+
+/** The scale of the grade in the profile. Somebody with a German grade still gets the Turkish one. */
+function scaleOf(profile: ProfileForm): Scale {
+  const { value, system, best, passing } = profile.grades[profile.degree];
+  const own = { best: parseNumber(best), passing: parseNumber(passing) };
+  if (system === "de" || own.best === null || own.passing === null || own.best === own.passing) {
+    return { name: "Türk notu", best: 4, passing: 2, value: null };
+  }
+  return {
+    name: system === "other" ? "Kendi notun" : "Türk notu",
+    best: own.best,
+    passing: own.passing,
+    value: parseNumber(value),
+  };
+}
+
 interface SliderProps {
   slider: Slider;
   trial: Trial;
   setTrial: (trial: Trial) => void;
+  scale: Scale;
 }
 
-function SliderInput({ slider, trial, setTrial }: SliderProps) {
+/** The grade as a number, in the own scale or the German one. Each is converted to the other. */
+function GradeInput({ slider, trial, setTrial, scale }: SliderProps) {
+  const [unit, setUnit] = useState<"own" | "german">("own");
+  const [draft, setDraft] = useState<string | null>(null); // what is being typed right now
+  const german = parseNumber(labelOf(slider, trial));
+  const { best, passing } = unit === "own" ? scale : { best: 1, passing: 4 };
+  const typed = trial.typedGrade;
+
+  let shown = "";
+  if (typed && typed.best === best && typed.passing === passing) shown = formatNumber(typed.value);
+  else if (trial.grade === undefined && unit === "own" && scale.value !== null) {
+    shown = formatNumber(scale.value);
+  } else if (german !== null) shown = formatNumber(fromGermanGrade(german, { best, passing }));
+
+  const text = draft ?? shown;
+  const isValid = (value: string) =>
+    estimateGermanGrade({ value, best: `${best}`, passing: `${passing}` }) !== null;
+
+  function type(value: string) {
+    setDraft(value);
+    if (isValid(value)) {
+      setTrial(typeGrade(slider, trial, { value: parseNumber(value)!, best, passing }));
+    }
+  }
+
+  const names = { own: scale.name, german: "Alman notu" };
+  const [low, high] = [best, passing].sort((a, b) => a - b).map(formatNumber);
+  return (
+    <div className="grade">
+      <Choice
+        label="Hangi notla yazacaksın?"
+        value={unit}
+        options={[
+          ["own", names.own],
+          ["german", names.german],
+        ]}
+        onChange={(next) => {
+          setUnit(next);
+          setDraft(null);
+        }}
+      />
+      <input
+        aria-label={names[unit]}
+        inputMode="decimal"
+        placeholder="yaz"
+        value={text}
+        onChange={(e) => type(e.target.value)}
+        onBlur={() => setDraft(null)}
+      />
+      {text !== "" && !isValid(text) && (
+        <p role="alert">
+          {low} ile {high} arasında bir not yaz.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function SliderInput(props: SliderProps) {
+  const { slider, trial, setTrial } = props;
   const id = `slider-${slider.key}`;
   const label = labelOf(slider, trial);
   return (
@@ -264,6 +373,20 @@ function SliderInput({ slider, trial, setTrial }: SliderProps) {
         aria-valuetext={label}
         onChange={(e) => setTrial(move(slider, trial, Number(e.target.value)))}
       />
+      {slider.key === "grade" && <GradeInput {...props} />}
+      {(slider.key === "german" || slider.key === "english") && (
+        <select
+          aria-label={`${slider.name} sınavı`}
+          value={slider.test}
+          onChange={(e) => setTrial(chooseTest(slider, trial, e.target.value as Test))}
+        >
+          {TESTS[slider.key].map(([test, name]) => (
+            <option key={test} value={test}>
+              {name}
+            </option>
+          ))}
+        </select>
+      )}
     </>
   );
 }
@@ -272,6 +395,7 @@ function Sieve(
   props: SliderProps & {
     stopped: ProgramResult[];
     gain: string[];
+    onlyUnclear: number;
     best: boolean;
     catalog: Catalog;
   },
@@ -281,21 +405,25 @@ function Sieve(
   return (
     <section className="sieve" aria-label={slider.name}>
       <div className="control">
-        <SliderInput slider={slider} trial={trial} setTrial={setTrial} />
+        <SliderInput slider={slider} trial={trial} setTrial={setTrial} scale={props.scale} />
         {next !== null && gain.length > 0 ? (
           <button
             type="button"
             className={props.best ? "gain best" : "gain"}
             onClick={() => setTrial(move(slider, trial, next))}
           >
-            <span>{stepText(slider, next)}</span> <b>+{gain.length}</b>
+            <span>{stepText(slider, next, props.scale)}</span> <b>+{gain.length}</b>
           </button>
         ) : (
           <p className="muted small">
             {next !== null
-              ? "Bir adım fazlası yeni program açmıyor."
-              : slider.own === null
-                ? "Profilinde bu değer yok."
+              ? props.onlyUnclear > 0
+                ? `${slider.options[next]!.label} ile ${props.onlyUnclear} program yalnızca belirsiz olur.`
+                : "Bir adım fazlası yeni program açmıyor."
+              : trial[slider.key] === undefined && slider.own === null
+                ? slider.test
+                  ? "Profilinde bu sınav yok. Denemek için sürgüyü oynat."
+                  : "Profilinde bu değer yok."
                 : "Daha yükseği yok."}
           </p>
         )}
@@ -305,9 +433,12 @@ function Sieve(
   );
 }
 
-function stepText({ key, options }: Slider, position: number): string {
+function stepText({ key, options }: Slider, position: number, scale: Scale): string {
   const { label } = options[position]!;
-  if (key === "grade") return `Notun ${label} olsaydı`;
+  if (key === "grade") {
+    const own = formatNumber(fromGermanGrade(parseNumber(label)!, scale));
+    return `Notun ${own} olsaydı (Alman notu ${label})`;
+  }
   if (key === "mathematics") return `${label} olursa`;
   return key === "only_free" ? "Ücret ödeyebilirsen" : `${label} alırsan`;
 }

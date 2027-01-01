@@ -1,5 +1,5 @@
 import { catalog } from "./fixtures";
-import { applyTrial, slidersFor } from "./explore";
+import { applyTrial, chooseTest, labelOf, move, nextPosition, slidersFor, typeGrade } from "./explore";
 import { emptyProfile, toApiProfile, type ProfileForm } from "./profile";
 
 const grades = {
@@ -68,4 +68,46 @@ test("missing entries are named, and a degree shows only its own sliders", () =>
   expect(master.slider("mathematics")).toMatchObject({ own: null, ownLabel: "Girilmedi" });
   expect(setUp({ degree: "bachelor" }).sliders.map((s) => s.key)).toEqual(["german", "english", "only_free"]);
   expect(setUp({ degree: "doctorate" }).sliders.map((s) => s.key)).toEqual(["grade", "german", "english"]);
+});
+
+test("a typed Turkish grade is sent as it is and shown as a German grade", () => {
+  const { profile, sliders, slider } = setUp({ grades });
+  const trial = typeGrade(slider("grade"), {}, { value: 3.15, best: 4, passing: 2 });
+  // The backend converts it itself, so nothing is rounded on the way.
+  expect(applyTrial(profile, sliders, trial).grade).toEqual({ value: 3.15, best: 4, passing: 2 });
+  expect(labelOf(slider("grade"), trial)).toBe("2,28");
+  expect(slider("grade").options[nextPosition(slider("grade"), trial)!]!.label).toBe("2,0");
+
+  // Moving the slider replaces the typed grade.
+  const moved = move(slider("grade"), trial, 0);
+  expect(applyTrial(profile, sliders, moved).grade).toEqual({ value: 4, best: 1, passing: 4 });
+  expect(labelOf(slider("grade"), moved)).toBe("4,0");
+});
+
+test("another test can be tried without converting the own certificate", () => {
+  const form = { ...emptyProfile, germanTest: "dsh", dshLevel: "2" } as const;
+  const { profile } = toApiProfile(form, catalog);
+  const sliders = slidersFor(profile, form, catalog, { germanTest: "cefr" });
+  const german = sliders.find((s) => s.key === "german")!;
+  // DSH-2 has no place among the levels, so nothing is claimed about it.
+  expect(german).toMatchObject({ test: "cefr", own: null, ownLabel: "DSH-2" });
+  expect(nextPosition(german, { germanTest: "cefr" })).toBeNull();
+  expect(applyTrial(profile, sliders, { germanTest: "cefr" })).toEqual(profile);
+
+  const c1 = german.options.findIndex((option) => option.label === "C1 belgesi");
+  const trial = move(german, { germanTest: "cefr" }, c1);
+  expect(applyTrial(profile, sliders, trial).german).toEqual({ test: "cefr", level: "C1" });
+});
+
+test("choosing a test ends the trial of the other test", () => {
+  const { slider } = setUp({});
+  const trial = chooseTest(slider("english"), { english: 3, grade: 5 }, "toefl_ibt_120");
+  expect(trial).toEqual({ grade: 5, englishTest: "toefl_ibt_120" });
+});
+
+test("TOEFL points are exact, one step better means five points", () => {
+  const { slider } = setUp({ englishTest: "toefl_ibt_120", englishScore: "83" });
+  const toefl = slider("english");
+  expect(toefl.options[toefl.own!]!.label).toBe("TOEFL 83");
+  expect(toefl.options[nextPosition(toefl, {})!]!.label).toBe("TOEFL 88");
 });

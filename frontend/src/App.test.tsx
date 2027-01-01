@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { App } from "./App";
@@ -374,6 +374,62 @@ test("a slider tries a value, the list follows and the profile stays", async () 
   expect(screen.queryByText(/Deneme:/)).toBeNull();
 });
 
+test("the grade can be typed as a Turkish or a German grade", async () => {
+  const sent = open("/kesfet", { "/api/rank": { german_grade: null, programs: [reachable] } });
+  const region = within(await screen.findByRole("region", { name: "Alman notu" }));
+  const box = region.getByRole("textbox", { name: "Türk notu" });
+  await userEvent.type(box, "3.15");
+  expect(region.getByText("2,28")).toBeTruthy();
+  await waitFor(() =>
+    expect(JSON.stringify(sent)).toContain('"grade":{"value":3.15,"best":4,"passing":2}'),
+  );
+
+  await userEvent.click(region.getByRole("radio", { name: "Alman notu" }));
+  const german = region.getByRole<HTMLInputElement>("textbox", { name: "Alman notu" });
+  expect(german.value).toBe("2,28");
+  await userEvent.clear(german);
+  await userEvent.type(german, "1,7");
+  await userEvent.click(region.getByRole("radio", { name: "Türk notu" }));
+  expect(region.getByRole<HTMLInputElement>("textbox").value).toBe("3,53");
+
+  // A number outside the scale is refused in words, and the last valid value stays.
+  await userEvent.clear(region.getByRole("textbox"));
+  await userEvent.type(region.getByRole("textbox"), "5");
+  expect(region.getByText("2 ile 4 arasında bir not yaz.")).toBeTruthy();
+});
+
+test("the grade of the profile is shown as it was typed", async () => {
+  // 77.7 is 2.34 in German grades, and 2.34 alone would lead back to 77.67.
+  const bachelorGrade = { value: "77,7", system: "tr_100", best: "100", passing: "50" };
+  localStorage.setItem("uniweg.profile", JSON.stringify({ grades: { master: bachelorGrade } }));
+  open("/kesfet", { "/api/rank": { german_grade: null, programs: [reachable] } });
+  const box = await screen.findByRole<HTMLInputElement>("textbox", { name: "Türk notu" });
+  expect(box.value).toBe("77,7");
+});
+
+test("telc, DSH and TOEFL can be tried, not only TestDaF and IELTS", async () => {
+  const sent = open("/kesfet", { "/api/rank": { german_grade: null, programs: [reachable] } });
+  const german = within(await screen.findByRole("region", { name: "Almanca" }));
+  await userEvent.selectOptions(german.getByLabelText("Almanca sınavı"), "telc, Goethe, ÖSD");
+  fireEvent.change(german.getByRole("slider"), { target: { value: "5" } });
+  await waitFor(() =>
+    expect(JSON.stringify(sent)).toContain('"german":{"test":"cefr","level":"C1"}'),
+  );
+  const english = within(screen.getByRole("region", { name: "İngilizce" }));
+  await userEvent.selectOptions(english.getByLabelText("İngilizce sınavı"), "TOEFL (0-120)");
+  fireEvent.change(english.getByRole("slider"), { target: { value: "46" } });
+  expect(english.getByText("TOEFL 95")).toBeTruthy();
+  expect(screen.getByText(/Almanca: C1 belgesi, İngilizce: TOEFL 95/)).toBeTruthy();
+});
+
+test("the profile shows the German grade next to the typed one", async () => {
+  open("/", {});
+  await userEvent.click(await screen.findByRole("button", { name: /^Lisans/ }));
+  await userEvent.type(screen.getByLabelText("Not ortalaması"), "3,15");
+  expect(within(screen.getByRole("main")).getByText(/Alman notuyla yaklaşık 2,28/)).toBeTruthy();
+  expect(screen.getByRole("button", { name: /^Lisans 3,15 Alman notu 2,28/ })).toBeTruthy();
+});
+
 test("before the answer arrives, or without one, no number is claimed", async () => {
   vi.stubGlobal("fetch", async (url: string) =>
     url === "/api/catalog"
@@ -389,6 +445,21 @@ test("before the answer arrives, or without one, no number is claimed", async ()
   expect(screen.queryByText(/takıldı/)).toBeNull();
   expect(await screen.findByRole("alert")).toBeTruthy();
   expect(screen.queryByText(/takıldı|Karşılaştırılıyor/)).toBeNull();
+});
+
+test("an exam the source does not name is not advertised as a gain", async () => {
+  // ÖRNEK rule: with any German certificate the requirement becomes unclear, not met.
+  const unclear = { ...shut, status: "unclear", checks: [check("Almanca", "unclear", "german")] };
+  open("/kesfet", {
+    "/api/rank": ({ profile }: { profile: ApiProfile }) => ({
+      german_grade: null,
+      programs: [profile.german ? unclear : shut],
+    }),
+  });
+  const german = within(await screen.findByRole("region", { name: "Almanca" }));
+  expect(german.getByText("TestDaF 3 ile 1 program yalnızca belirsiz olur.")).toBeTruthy();
+  expect(german.queryByRole("button")).toBeNull();
+  expect(german.getByRole("link", { name: /Kiel/ }).className).not.toContain("near");
 });
 
 test("a program stopped by something without a slider is shown, not lost", async () => {
