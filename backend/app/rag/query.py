@@ -34,6 +34,7 @@ class SearchConfig(BaseModel):
     universities: dict[str, University]
     ignore: list[str]
     terms: list[Term]
+    fields: dict[str, list[str]]
 
 
 @dataclass(frozen=True)
@@ -51,6 +52,8 @@ class SearchQuery:
     concepts: list[tuple[str, ...]]
     # Words of the question that are not in the list, such as VPD. Searched literally.
     own_words: list[str]
+    # Fields of the approved table that the question is about, such as "tuition_non_eu".
+    fields: frozenset[str] = frozenset()
 
 
 @cache
@@ -131,4 +134,5 @@ def understand(question: str) -> SearchQuery:
             concepts.append(tuple(term.search))
             translated |= positions
     own_words = [word for i, word in enumerate(original) if i not in used | translated]
-    return SearchQuery(targets, concepts, list(dict.fromkeys(own_words)))
+    fields = frozenset(key for key, asked in config.fields.items() if _find_any(asked, words))
+    return SearchQuery(targets, concepts, list(dict.fromkeys(own_words)), fields)

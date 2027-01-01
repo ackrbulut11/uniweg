@@ -2,7 +2,7 @@
 
 Almanya'daki bachelor, master ve doktora programlarının başvuru şartlarını resmi kaynaktan alıntısıyla gösteren, profilini bu şartlarla karşılaştırıp programları sıralayan ve soruları kaynak göstererek cevaplayan web uygulaması.
 
-**Durum:** B6 (arama). Arama gerçek sayfalarda çalışıyor ve ölçülüyor. Şart çıkarmanın (B4) kodu hazır, ama Gemini ile henüz çalıştırılmadı ve cevap anahtarı boş. Gerçek programların şartları bu yüzden henüz girilmedi. Şartları dolu görünen iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
+**Durum:** B7 (kaynaklı cevaplar). Arama gerçek sayfalarda çalışıyor ve ölçülüyor. Şart çıkarma (B4) ve cevapların (B7) kodu hazır, ama ikisi de Gemini ile henüz çalıştırılmadı ve cevap anahtarı boş. Gerçek programların şartları bu yüzden henüz girilmedi. Şartları dolu görünen iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
 
 ## Kurulum (Windows, PowerShell)
 

@@ -103,7 +103,7 @@ test("a degree without programs says so", async () => {
 
 test("an answer without a source reads 'bulamadım'", async () => {
   open("/soru", {
-    "/api/ask": { found: false, answer: null, fake_model: false, passages: [] },
+    "/api/ask": { found: false, answer: null, fake_model: false, removed_claims: 0, conflicts: [], passages: [] },
   });
   await userEvent.type(await screen.findByLabelText("Sorun"), "Burs var mı?");
   await userEvent.click(screen.getByRole("button", { name: "Sor" }));
@@ -124,7 +124,7 @@ test("a passage names its section and opens the right page of the PDF", async ()
     cited: true,
   };
   open("/soru", {
-    "/api/ask": { found: true, answer: "15 Temmuz. [1]", fake_model: false, passages: [passage] },
+    "/api/ask": { found: true, answer: "15 Temmuz. [1]", fake_model: false, removed_claims: 0, conflicts: [], passages: [passage] },
   });
   await userEvent.type(await screen.findByLabelText("Sorun"), "Son gün?");
   await userEvent.click(screen.getByRole("button", { name: "Sor" }));
@@ -138,6 +138,63 @@ test("a passage names its section and opens the right page of the PDF", async ()
   expect(screen.queryByText(/---/)).toBeNull();
   // List items stay on their own lines.
   expect(screen.getByText(/eins/).textContent).toContain("- eins\n- zwei");
+});
+
+test("approved value, contradiction and removed lines are explained in words", async () => {
+  const source = {
+    page: null,
+    university: "Uni A",
+    program: "KI",
+    is_example: false,
+    fetched_at: "2027-01-01",
+  };
+  const passages = [
+    {
+      ...source,
+      number: 1,
+      cited: true,
+      heading: "AB dışı öğrenci ücreti",
+      value_text: "Ücretsiz",
+      content: "keine Studiengebühren",
+      url: "https://example.org/a",
+    },
+    {
+      ...source,
+      number: 2,
+      cited: false,
+      heading: "Kosten",
+      value_text: null,
+      content: "Die Studiengebühren betragen 900 Euro. Mehr Text.",
+      url: "https://example.org/b",
+    },
+  ];
+  const conflicts = [
+    {
+      program: "Uni A, KI",
+      label: "AB dışı öğrenci ücreti",
+      approved: "Ücretsiz",
+      passage: 2,
+      sentence: "Die Studiengebühren betragen 900 Euro.",
+    },
+  ];
+  open("/soru", {
+    "/api/ask": {
+      found: true,
+      answer: "Ücretsiz. [1]",
+      fake_model: false,
+      removed_claims: 1,
+      conflicts,
+      passages,
+    },
+  });
+  await userEvent.type(await screen.findByLabelText("Sorun"), "Ücret?");
+  await userEvent.click(screen.getByRole("button", { name: "Sor" }));
+  expect(await screen.findByText("Onaylı değer: Ücretsiz")).toBeTruthy();
+  const warning = screen.getByRole("heading", { name: "Kaynaklar farklı söylüyor olabilir" });
+  expect(warning.parentElement!.textContent).toMatch(/Ücretsiz.*900 Euro.*\[2\]/s);
+  expect(screen.getByText(/1 cümle çıkarıldı/)).toBeTruthy();
+  // The passage that disagrees is listed openly, not in the folded part.
+  expect(screen.getByText(/Mehr Text/).closest("details")).toBeNull();
 });
 
 test("approving sends the decision and shows the new status", async () => {

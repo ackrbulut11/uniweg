@@ -136,10 +136,10 @@ def test_unknown_requirement_is_not_found(api):
 
 
 def test_answer_names_its_source(make_client):
-    body = make_client("180 AKTS gerekir. [2]").post("/api/ask", json={"question": "AKTS?"}).json()
+    body = make_client("180 AKTS gerekir. [1]").post("/api/ask", json={"question": "AKTS?"}).json()
     assert body["found"] is True
     assert body["fake_model"] is True
-    assert [p["number"] for p in body["passages"] if p["cited"]] == [2]
+    assert [p["number"] for p in body["passages"] if p["cited"]] == [1]
     assert all(p["is_example"] and p["url"] for p in body["passages"])
     assert all({"heading", "page"} <= p.keys() for p in body["passages"])
 
@@ -149,6 +149,54 @@ def test_answer_without_a_valid_source_is_not_shown(make_client, answer):
     body = make_client(answer).post("/api/ask", json={"question": "Burs var mı?"}).json()
     assert body["found"] is False
     assert body["answer"] is None
+
+
+def test_approved_table_comes_before_the_pages(make_client):
+    client = make_client("Son gün 31 Mayıs 2027. [1]")
+    question = {"question": "Son başvuru ne zaman?"}
+    body = client.post("/api/ask", json=question).json()
+    assert body["answer"] == "Son gün 31 Mayıs 2027. [1]"
+    first = body["passages"][0]
+    assert (first["heading"], first["university"]) == ("Son başvuru tarihi", "ÖRNEK Üniversitesi A")
+    assert "31 Mayıs 2027" in first["value_text"]
+    assert "31. Mai 2027" in first["content"]
+    assert first["url"].startswith("https://") and first["cited"]
+
+
+def test_only_approved_values_count_as_the_table(make_client):
+    body = make_client().post("/api/ask", json={"question": "Kaç AKTS gerekir?"}).json()
+    table = [(p["university"], p["heading"]) for p in body["passages"] if p["value_text"]]
+    # B's total is pending and its subjects are open to interpretation.
+    assert table == [
+        ("ÖRNEK Üniversitesi A", "Toplam AKTS"),
+        ("ÖRNEK Üniversitesi A", "Alan bazlı AKTS"),
+    ]
+
+
+def test_either_or_requirement_names_the_other_option(make_client):
+    body = make_client().post("/api/ask", json={"question": "Almanca şart mı?"}).json()
+    [german] = [p["value_text"] for p in body["passages"] if p["value_text"] and "DSH" in p["value_text"]]
+    assert "bunun yerine şu da yeter: İngilizce: C1 belgesi" in german
+
+
+def test_wrong_number_is_removed_from_the_answer(make_client):
+    client = make_client("Son gün 31 Mayıs 2027. [1]\nSon gün 30 Haziran 2027. [1]")
+    body = client.post("/api/ask", json={"question": "Son başvuru ne zaman?"}).json()
+    assert body["answer"] == "Son gün 31 Mayıs 2027. [1]"
+    assert body["removed_claims"] == 1
+
+
+def test_page_that_contradicts_the_approved_table_is_named(make_client, conn):
+    client = make_client("Ücretsiz. [1]")
+    conn.execute(
+        """UPDATE chunks SET content = 'Die Studiengebühren betragen 900 Euro.'
+           WHERE content LIKE 'Studiengebühren werden nicht erhoben%'"""
+    )
+    body = client.post("/api/ask", json={"question": "Ücret ne kadar?"}).json()
+    [conflict] = [c for c in body["conflicts"] if "ÖRNEK Üniversitesi A" in c["program"]]
+    assert conflict["approved"] == "Ücretsiz"
+    assert conflict["sentence"] == "Die Studiengebühren betragen 900 Euro."
+    assert body["passages"][conflict["passage"] - 1]["content"] == conflict["sentence"]
 
 
 def test_failing_model_gives_a_clear_error_without_the_question(make_client, caplog, monkeypatch):

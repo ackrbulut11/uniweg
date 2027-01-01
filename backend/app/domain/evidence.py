@@ -9,7 +9,7 @@ from decimal import Decimal
 from app.domain import text
 from app.domain.values import DateValue
 
-_MONTHS = [
+MONTH_NAMES = [
     ("januar", "january", "jan"),
     ("februar", "february", "feb"),
     ("märz", "march", "mar", "mär"),
@@ -29,7 +29,7 @@ def missing_from_quote(value, quote: str) -> list[str]:
     """The parts of the value that the quote does not contain. Empty means it fits."""
     if isinstance(value, DateValue):
         return _missing_dates(value, quote)
-    numbers, words = _numbers(quote), set(re.findall(r"\w+", quote.upper()))
+    numbers, words = numbers_in(quote), set(re.findall(r"\w+", quote.upper()))
     missing = [text.number(n) for n in _claimed_numbers(value) if Decimal(n) not in numbers]
     missing += [
         cert.level
@@ -57,7 +57,8 @@ def _claimed_numbers(value) -> list:
     return [n for n in numbers if n is not None]
 
 
-def _numbers(quote: str) -> set[Decimal]:
+def numbers_in(quote: str) -> set[Decimal]:
+    """Every reading of the numbers in a text: 4.000 is four, and four thousand."""
     found = set()
     for token in re.findall(r"\d+(?:[.,]\d+)*", quote):
         parts = re.split(r"[.,]", token)
@@ -71,13 +72,13 @@ def _numbers(quote: str) -> set[Decimal]:
 def _missing_dates(value: DateValue, quote: str) -> list[str]:
     numbers = {int(n) for n in re.findall(r"\d+", quote)}
     words = set(re.findall(r"[^\W\d_]+", quote.lower()))
-    names_a_month = any(words.intersection(names) for names in _MONTHS)
+    names_a_month = any(words.intersection(names) for names in MONTH_NAMES)
     missing = []
     for entry in value.entries:
         day, month, year = entry.date.day, entry.date.month, entry.date.year
         if day not in numbers:
             missing.append(str(day))
-        in_words = bool(words.intersection(_MONTHS[month - 1]))
+        in_words = bool(words.intersection(MONTH_NAMES[month - 1]))
         if not (in_words if names_a_month else month in numbers):
             missing.append(text.MONTHS[month - 1])
         if value.year_stated and not {year, year % 100} & numbers:

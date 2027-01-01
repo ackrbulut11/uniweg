@@ -87,3 +87,9 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 - **Karşılaştırmada her üniversite kendi 5 parçasını getirir**, toplam en fazla 10.
 - **HNSW index'i yok, GIN var.** Ölçümler `docs/learning/07-retrieval.md` içinde.
 - **Ölçüm soruları taslak.** Hazırlayan, aramayı görmeyen iki ayrı yapay zekâ. B8'deki 50 soru ayrı olacak.
+
+## B7: Kaynaklı cevaplar (1 Ocak 2027)
+
+- **Cevabın her satırı ayrı denetlenir.** Kaynağı olmayan ya da sayısı, tarihi kaynağında geçmeyen satır silinir ve silindiği söylenir.
+- **Onaylı değerler cevapta sayfa parçalarından önce gelir.** Onaysız değer cevaba girmez.
+- **Çelişkiyi Python bulur, kararı kullanıcı verir.** Yalnızca konunun adını söyleyen cümlelere bakılır; yanlış alarmdansa bazı çelişkileri kaçırmayı seçtik.

@@ -24,8 +24,10 @@ export function AskPage() {
     }
   }
 
-  const cited = answer?.passages.filter((p) => p.cited) ?? [];
-  const others = answer?.passages.filter((p) => !p.cited) ?? [];
+  const shown = (p: Answer["passages"][number]) =>
+    p.cited || answer?.conflicts.some((c) => c.passage === p.number);
+  const sources = answer?.passages.filter(shown) ?? [];
+  const others = answer?.passages.filter((p) => !shown(p)) ?? [];
 
   return (
     <Page
@@ -70,10 +72,29 @@ export function AskPage() {
             <p className="answer">
               {answer.found ? answer.answer : "Bunu kayıtlı kaynaklarda bulamadım."}
             </p>
+            {answer.removed_claims > 0 && (
+              <p className="notice">
+                Cevaptan {answer.removed_claims} cümle çıkarıldı. Ya kaynağı yazmıyordu ya da
+                içindeki sayı veya tarih, gösterdiği kaynakta geçmiyordu.
+              </p>
+            )}
+            {answer.conflicts.length > 0 && (
+              <div className="notice conflicts">
+                <h3>Kaynaklar farklı söylüyor olabilir</h3>
+                {answer.conflicts.map((conflict, i) => (
+                  <p key={i}>
+                    {conflict.program}, {conflict.label}. Onaylı değer: {conflict.approved}.
+                    Sayfada ise şu yazıyor: <span lang="de">“{conflict.sentence}”</span> [
+                    {conflict.passage}]
+                  </p>
+                ))}
+                <p>Hangisinin geçerli olduğunu resmi sayfadan kontrol et.</p>
+              </div>
+            )}
           </>
         )}
       </div>
-      {cited.length > 0 && <Passages title="Kaynaklar" passages={cited} />}
+      {sources.length > 0 && <Passages title="Kaynaklar" passages={sources} />}
       {others.length > 0 && (
         <details>
           <summary>Aramada çıkan diğer parçalar ({others.length})</summary>
@@ -99,6 +120,7 @@ function Passages({ title, passages }: { title?: string; passages: Answer["passa
                 .join(", ")}
             </small>
           </p>
+          {passage.value_text && <p className="approved">Onaylı değer: {passage.value_text}</p>}
           <Source
             quote={passage.content}
             url={passage.url}

@@ -355,9 +355,36 @@ def delete_all_chunks(conn: Connection) -> None:
     conn.execute("TRUNCATE chunks")
 
 
+# The invented examples are only for trying the app without real pages.
+_EXAMPLES_ONLY_WITHOUT_REAL_PAGES = """NOT EXISTS (
+          SELECT 1 FROM sources r JOIN chunks rc ON rc.source_version_id = r.current_version_id
+          WHERE r.active AND NOT r.is_example)"""
+
+
+def list_shown_requirements(
+    conn: Connection, university: str | None = None, without_programs: Sequence[str] = ()
+) -> list[dict]:
+    """Current requirements of the programs whose pages search_chunks looks at."""
+    return conn.execute(
+        f"""SELECT p.program_id, p.university, p.program, p.degree_level, p.is_example,
+                   r.field, r.value, r.quote, r.ambiguous, r.review_status,
+                   r.alternative_group, r.checked_at, s.url
+            FROM requirements r
+            JOIN programs p USING (program_id)
+            LEFT JOIN source_versions v USING (source_version_id)
+            LEFT JOIN sources s USING (source_id)
+            WHERE r.superseded_at IS NULL
+              AND p.is_example = {_EXAMPLES_ONLY_WITHOUT_REAL_PAGES}
+              AND (%(university)s::text IS NULL OR p.university = %(university)s)
+              AND NOT p.program_id = ANY(%(without_programs)s::text[])
+            ORDER BY p.university, p.program, r.requirement_id""",
+        {"university": university, "without_programs": list(without_programs)},
+    ).fetchall()
+
+
 # Two rankings that cannot be compared by their scores (cosine distance and ts_rank)
 # are merged by position: 1 / (60 + rank), added up. This is reciprocal rank fusion.
-_HYBRID_SEARCH = """
+_HYBRID_SEARCH = f"""
 WITH searched AS (
     -- Only ids. With the other columns PostgreSQL would copy them into a temporary
     -- result and could no longer use the index on words.
@@ -365,10 +392,7 @@ WITH searched AS (
     FROM sources s
     JOIN chunks c ON c.source_version_id = s.current_version_id
     WHERE s.active
-      -- The invented examples are only for trying the app without real pages.
-      AND s.is_example = NOT EXISTS (
-          SELECT 1 FROM sources r JOIN chunks rc ON rc.source_version_id = r.current_version_id
-          WHERE r.active AND NOT r.is_example)
+      AND s.is_example = {_EXAMPLES_ONLY_WITHOUT_REAL_PAGES}
       AND (%(university)s::text IS NULL OR s.university = %(university)s)
       AND NOT coalesce(s.program_id = ANY(%(without_programs)s::text[]), false)
 ), by_meaning AS (

@@ -1,5 +1,6 @@
 import pytest
 
+from app.catalog import load_catalog
 from app.rag.query import Target, load_search_config, understand
 from app.sources.source_list import load_sources
 
@@ -80,6 +81,25 @@ def test_no_term_is_swallowed_by_the_ignored_words():
     for term in load_search_config().terms:
         for word in term.words:
             assert tuple(term.search) in understand(word).concepts, word
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ("FAU'nun ücreti ne kadar?", {"tuition_non_eu"}),
+        ("En geç ne zaman başvurmalıyım?", {"application_deadline"}),
+        ("VPD gerekli mi?", {"uni_assist"}),
+        ("Kaç AKTS lazım?", {"total_ects", "subject_ects"}),
+        ("Yurt var mı?", set()),
+    ],
+)
+def test_question_names_the_fields_of_the_approved_table(question, expected):
+    assert understand(question).fields == expected
+
+
+def test_listed_fields_exist():
+    known = {spec.key for degree in load_catalog().degrees.values() for spec in degree.fields}
+    assert set(load_search_config().fields) <= known
 
 
 def test_every_listed_university_and_program_exists():

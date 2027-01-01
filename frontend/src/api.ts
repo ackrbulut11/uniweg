@@ -69,6 +69,14 @@ export interface Answer {
   found: boolean;
   answer: string | null;
   fake_model: boolean;
+  removed_claims: number;
+  conflicts: {
+    program: string;
+    label: string;
+    approved: string;
+    passage: number;
+    sentence: string;
+  }[];
   passages: {
     number: number;
     content: string;
@@ -80,6 +88,7 @@ export interface Answer {
     is_example: boolean;
     fetched_at: string;
     cited: boolean;
+    value_text: string | null;
   }[];
 }
 

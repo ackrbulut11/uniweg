@@ -77,3 +77,18 @@ terms:
   - {words: [ders, modül], search: [Modul, module, courses]}
   - {words: [tekrar, yeniden], search: [Wiederholung, repeat, again]}
   - {words: [posta, kargo], search: [Post, postal, mail]}
+
+# Words that ask for a field of the approved table (fields: config/degrees.yaml). Values
+# a person has checked are then shown before the passages of the pages.
+fields:
+  min_grade: [not, ortalama, gpa, şartlar, koşullar]
+  english: [ingilizce, ielts, toefl, dil, şartlar, koşullar]
+  german: [almanca, testdaf, dsh, goethe zertifika, goethe-zertifika, dil, şartlar, koşullar]
+  total_ects: [akts, ects, kredi, şartlar, koşullar]
+  subject_ects: [akts, ects, kredi, matematik, şartlar, koşullar]
+  tuition_non_eu: [ücret, harç, harc, paralı, kaç para, maliyet, masraf]
+  application_start: [ne zaman aç, başvuru başl, başvuru tarih, tarihler arasında, hangi tarih]
+  application_deadline: [son başvuru, son tarih, son gün, en geç, deadline, ne zaman başvur, başvuru tarih, tarihler arasında, hangi tarih]
+  uni_assist: [uni-assist, uni assist, vpd, nereden başvur, nereye başvur]
+  early_application: [mezun olma, henüz mezun, diploma çıkma, diplomam yok, diploması olmadan, diploma olmadan]
+  availability: [kapandı, kapatıl, hâlâ açık]

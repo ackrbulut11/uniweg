@@ -72,6 +72,8 @@ h3 { font-size: 18px; }
 .table { overflow-x: auto; margin-bottom: 12px; }
 .table table { border-collapse: collapse; font-size: 16px; }
 .table th, .table td { text-align: left; vertical-align: top; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); }
+.conflicts { display: grid; gap: 10px; }
+.approved { font-weight: 600; }
 .passage small { display: block; color: var(--muted); }
 
 .correction { margin-top: 26px; }

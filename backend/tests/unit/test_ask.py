@@ -1,7 +1,7 @@
 import pytest
 from langchain_core.documents import Document
 
-from app.rag.ask import PROMPT, cited_numbers, format_sources, hide_personal_data
+from app.rag.ask import PROMPT, checked_claims, cited_numbers, format_sources, hide_personal_data
 from app.rag.llm import load_chat_model
 from app.settings import Settings
 
@@ -47,11 +47,31 @@ def test_braces_in_a_page_do_not_break_the_prompt():
 
 
 @pytest.mark.parametrize(
-    ("answer", "expected"),
-    [("A [1]. B [3].", {1, 3}), ("A [1, 2].", {1, 2}), ("A.", set()), ("A [1]. B [4].", None)],
+    ("line", "expected"),
+    [("A [1]. B [3].", {1, 3}), ("A [1, 2].", {1, 2}), ("A.", set()), ("A [1]. B [4].", set())],
 )
-def test_cited_numbers(answer, expected):
-    assert cited_numbers(answer, available=3) == expected
+def test_cited_numbers(line, expected):
+    assert cited_numbers(line, available=3) == expected
+
+
+SOURCES = ["Uni A\nBewerbung bis 15. Juli", "Uni B\nmindestens 180 ECTS"]
+
+
+def test_every_line_needs_its_own_source():
+    answer = "Son gün 15 Temmuz. [1]\nBaşvuru kolaydır.\n- 180 AKTS gerekir. [2]"
+    kept, removed = checked_claims(answer, SOURCES)
+    assert kept == [("Son gün 15 Temmuz. [1]", {1}), ("180 AKTS gerekir. [2]", {2})]
+    assert removed == 1
+
+
+def test_number_must_be_in_the_source_that_is_cited():
+    # 180 is in the second source, not in the first.
+    assert checked_claims("180 AKTS gerekir. [1]", SOURCES) == ([], 1)
+    assert checked_claims("180 AKTS, son gün 15 Temmuz. [1, 2]", SOURCES)[1] == 0
+
+
+def test_not_found_is_no_claim():
+    assert checked_claims("BULUNAMADI", SOURCES) == ([], 0)
 
 
 def test_personal_data_is_removed_but_dates_and_scores_stay():
