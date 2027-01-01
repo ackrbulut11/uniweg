@@ -26,6 +26,10 @@ universities:
   FAU Erlangen-Nürnberg:
     names: [fau, erlangen]
     city: [nürnberg, nuernberg]
+  OTH Regensburg:
+    names: [regensburg]
+  TH Rosenheim:
+    names: [rosenheim]
 
 # Words that say nothing about the topic of the question.
 ignore: [mi, mu, de, da, master, yüksek lisans, yükse, program, bölüm, üniversite, almanya, için, olan, nasıl, hangi, nedir, kadar]
