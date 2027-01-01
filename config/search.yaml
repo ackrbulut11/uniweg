@@ -30,6 +30,10 @@ universities:
     names: [regensburg]
   TH Rosenheim:
     names: [rosenheim]
+  Universität Kassel:
+    names: [kassel]
+  Universität des Saarlandes:
+    names: [saarbrücken, saarbruecken, saarland]
 
 # Words that say nothing about the topic of the question.
 ignore: [mi, mu, de, da, master, yüksek lisans, yükse, program, bölüm, üniversite, almanya, için, olan, nasıl, hangi, nedir, kadar]
