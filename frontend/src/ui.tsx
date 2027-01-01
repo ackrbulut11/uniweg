@@ -136,6 +136,12 @@ function QuotedTable({ lines }: { lines: string[] }) {
   );
 }
 
+const MAX_AGE_DAYS = 30;
+
+function isOld(checkedAt: string): boolean {
+  return Date.now() - Date.parse(checkedAt) > MAX_AGE_DAYS * 86_400_000;
+}
+
 interface SourceProps {
   quote: string;
   url: string;
@@ -165,6 +171,9 @@ export function Source({ quote, url, date, page }: SourceProps) {
         </a>
         <br />
         Kontrol tarihi: {formatDate(date)}
+        {isOld(date) && (
+          <strong> (30 günden eski, resmi sayfadan tekrar kontrol et)</strong>
+        )}
       </cite>
     </blockquote>
   );

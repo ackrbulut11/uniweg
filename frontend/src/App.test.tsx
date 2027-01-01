@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { App } from "./App";
 import type { ProgramResult, ReviewItem } from "./api";
 import { catalog } from "./fixtures";
+import { Source } from "./ui";
 
 const program: ProgramResult = {
   program_id: "p",
@@ -138,6 +139,17 @@ test("a passage names its section and opens the right page of the PDF", async ()
   expect(screen.queryByText(/---/)).toBeNull();
   // List items stay on their own lines.
   expect(screen.getByText(/eins/).textContent).toContain("- eins\n- zwei");
+});
+
+test("a value that was not checked for more than 30 days says so", () => {
+  const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+  const source = (days: number) => (
+    <Source quote="180 ECTS" url="https://example.org" date={daysAgo(days)} />
+  );
+  const { rerender } = render(source(29));
+  expect(screen.queryByText(/tekrar kontrol et/)).toBeNull();
+  rerender(source(31));
+  expect(screen.getByText(/30 günden eski, resmi sayfadan tekrar kontrol et/)).toBeTruthy();
 });
 
 test("approved value, contradiction and removed lines are explained in words", async () => {

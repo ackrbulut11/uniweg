@@ -77,6 +77,11 @@ def test_names_and_empty_words_are_not_searched():
     assert found == {"vpd"}
 
 
+@pytest.mark.parametrize("word", ["Masterarbeit", "Abschlussarbeit", "tez"])
+def test_thesis_is_a_topic_although_master_is_ignored(word):
+    assert {"Masterarbeit", "Abschlussarbeit", "thesis"} <= set(terms(f"FAU'da {word} kaç ay?"))
+
+
 def test_no_term_is_swallowed_by_the_ignored_words():
     for term in load_search_config().terms:
         for word in term.words:

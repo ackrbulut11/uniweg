@@ -95,11 +95,24 @@ def _find_any(phrases: list[str], words: list[str], **options) -> set[int]:
     return set().union(*(_find(phrase, words, **options) for phrase in phrases))
 
 
+def _match_lengths(phrases: list[str], words: list[str], **options) -> dict[int, int]:
+    """For each matched position, the length of the longest phrase that covers it."""
+    lengths: dict[int, int] = {}
+    for phrase in phrases:
+        for position in _find(phrase, words, **options):
+            lengths[position] = max(lengths.get(position, 0), len(phrase))
+    return lengths
+
+
 def understand(question: str) -> SearchQuery:
     config = load_search_config()
     original = _WORD.findall(question)
     words = [folded(word) for word in original]
-    used = _find_any(config.ignore, words, name=True)
+    # The longer match wins: "Masterarbeit" is a topic although "master" is ignored, and
+    # "yüksek lisans" is ignored although "lisans" is a topic.
+    topics = _match_lengths([word for term in config.terms for word in term.words], words)
+    ignored = _match_lengths(config.ignore, words, name=True)
+    used = {position for position, n in ignored.items() if n >= topics.get(position, 0)}
 
     named = {
         university: _find_any(entry.names, words, name=True)

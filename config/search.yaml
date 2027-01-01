@@ -52,7 +52,7 @@ terms:
   - {words: [akts, kredi], search: [ECTS, Leistungspunkte, credits, CP]}
   - {words: [matematik], search: [Mathematik, mathematics]}
   - {words: [bilgisayar], search: [Informatik, computer science]}
-  - {words: [tez, bitirme], search: [Abschlussarbeit, Bachelorarbeit, Masterarbeit, thesis]}
+  - {words: [tez, bitirme, masterarbeit, abschlussarbeit, thesis], search: [Abschlussarbeit, Bachelorarbeit, Masterarbeit, thesis]}
   - {words: [lisans], search: [Bachelor, Bachelorabschluss]}
   - {words: [diploma, mezun], search: [Abschluss, Abschlusszeugnis, Zeugnis, degree, certificate, graduation]}
   - {words: [mezun olma, henüz mezun, diploma çıkma, diplomam yok, şartlı], search: [vorläufig, noch nicht, provisional, conditional, nachgereicht]}
