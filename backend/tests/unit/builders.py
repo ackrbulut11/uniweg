@@ -43,8 +43,13 @@ def master(**fields):
     return TypeAdapter(Profile).validate_python({"degree_level": "master"} | fields)
 
 
-def deadline(day, intake=INTAKE, audience="all", **overrides):
-    value = {"type": "fixed", "intake": intake, "entries": [{"audience": audience, "date": day}]}
+def deadline(day, intake=INTAKE, audience="all", year_stated=True, **overrides):
+    value = {
+        "type": "fixed",
+        "intake": intake,
+        "entries": [{"audience": audience, "date": day}],
+        "year_stated": year_stated,
+    }
     return requirement("application_deadline", "deadline", value, **overrides)
 
 

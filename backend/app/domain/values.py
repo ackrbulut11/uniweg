@@ -118,11 +118,15 @@ class DateEntry(Strict):
 
 
 class DateValue(Strict):
-    """A fixed date belongs to one intake. 'rolling' means no fixed date."""
+    """A fixed date belongs to one intake. 'rolling' means no fixed date.
+
+    year_stated is False when the source repeats the date every year without naming
+    the year, as in "bis 15. Juli"."""
 
     type: Literal["fixed", "rolling"]
     intake: str | None = None
     entries: list[DateEntry] = []
+    year_stated: bool = True
 
     @model_validator(mode="after")
     def _fixed_needs_dates(self):

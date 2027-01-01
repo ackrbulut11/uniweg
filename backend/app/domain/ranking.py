@@ -132,6 +132,7 @@ def _nearest_deadline(program: Program, profile, intake: str) -> Deadline | None
                 req.review_status == "approved"
                 and not req.ambiguous
                 and req.value.intake == intake
+                and req.value.year_stated
                 and len(dates) == 1
             )
             return Deadline(date=min(dates), is_estimate=not certain)

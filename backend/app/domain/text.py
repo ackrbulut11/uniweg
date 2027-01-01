@@ -52,6 +52,10 @@ def certificate(cert) -> str:
             return f"TOEFL iBT {number(cert.total)} (1-6 ölçeği)"
 
 
+def year_note(value) -> str:
+    return "" if value.year_stated else " (kaynakta yıl yazmıyor)"
+
+
 def describe(kind: str, value) -> str:
     """The requirement value as one line."""
     match kind:
@@ -77,7 +81,7 @@ def describe(kind: str, value) -> str:
             if value.type == "rolling":
                 return "Sürekli başvuru"
             dates = ", ".join(AUDIENCES[e.audience] + day(e.date) for e in value.entries)
-            return f"{dates} ({intake(value.intake)})"
+            return f"{dates} ({intake(value.intake)}){year_note(value)}"
         case "uni_assist":
             if value.vpd:
                 return "uni-assist ve VPD gerekli" if value.uni_assist else "VPD gerekli"

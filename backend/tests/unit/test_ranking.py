@@ -142,3 +142,8 @@ def test_what_if_leaves_out_programs_without_any_change():
     assert [(c.program_id, c.before, c.after) for c in changes] == [
         ("opens", Status.MISSING, Status.MET)
     ]
+
+
+def test_deadline_without_a_year_in_the_source_is_an_estimate():
+    [result] = run(master(), program(deadline("2027-07-15", year_stated=False)))
+    assert result.deadline.is_estimate

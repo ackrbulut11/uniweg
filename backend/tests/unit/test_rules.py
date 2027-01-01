@@ -248,3 +248,9 @@ def test_uni_assist_is_a_step_not_an_obstacle():
 @pytest.mark.parametrize(("is_open", "expected"), [(True, Status.MET), (False, Status.ELIMINATED)])
 def test_closed_program_is_eliminated(is_open, expected):
     assert status(requirement("a", "availability", {"open": is_open}), master()) is expected
+
+
+def test_date_without_a_year_in_the_source_says_so():
+    outcome = evaluate(deadline("2027-07-15", year_stated=False), master(), TODAY, INTAKE)
+    assert outcome.status is Status.MET
+    assert "kaynakta yıl yazmıyor" in outcome.reason

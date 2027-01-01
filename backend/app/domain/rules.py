@@ -208,10 +208,12 @@ def _dated(value: DateValue, profile, ctx: Context, decide: Callable[[date], Out
 
 
 def _deadline(value, profile, ctx) -> Outcome:
+    year_note = text.year_note(value)
+
     def decide(last_day: date) -> Outcome:
         if last_day < ctx.today:
-            return _eliminated(f"Son başvuru tarihi geçti: {text.day(last_day)}.")
-        return _met(f"Son başvuru {text.day(last_day)}.")
+            return _eliminated(f"Son başvuru tarihi geçti: {text.day(last_day)}{year_note}.")
+        return _met(f"Son başvuru {text.day(last_day)}{year_note}.")
 
     return _dated(value, profile, ctx, decide)
 

@@ -19,6 +19,13 @@ class FieldSpec(BaseModel):
     optional: bool = False
 
 
+class FieldQuestion(BaseModel):
+    """What to look for in the sources, and the source types that usually state it."""
+
+    ask: str
+    sources: list[str]
+
+
 class DegreeSpec(BaseModel):
     label: str
     draft: bool
@@ -51,6 +58,7 @@ class Catalog(BaseModel):
     subject_areas: dict[str, str]
     study_fields: dict[str, str]
     degrees: dict[str, DegreeSpec]
+    questions: dict[str, FieldQuestion]
     grade_systems: list[GradeSystem]
     home_universities: list[HomeUniversity]
 
@@ -82,6 +90,7 @@ def load_catalog() -> Catalog:
     ]
     catalog = Catalog(
         **_yaml(CONFIG_DIR / "degrees.yaml"),
+        questions=_yaml(CONFIG_DIR / "extraction.yaml"),
         grade_systems=_yaml(CONFIG_DIR / "grade_systems.yaml"),
         home_universities=universities,
     )
