@@ -89,6 +89,7 @@ def test_profile_is_neither_logged_nor_stored(api, conn, caplog):
     tables = conn.execute("SELECT tablename FROM pg_tables WHERE schemaname = 'public'").fetchall()
     assert {t["tablename"] for t in tables} == {
         "programs", "sources", "source_versions", "requirements", "chunks", "schema_migrations",
+        "snapshots",
     }  # fmt: skip
 
 

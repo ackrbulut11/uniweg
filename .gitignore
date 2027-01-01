@@ -226,3 +226,7 @@ __marimo__/
 node_modules/
 frontend/dist/
 *.tsbuildinfo
+
+# Downloaded and hand-saved university pages belong to the universities
+data/raw/
+data/manual/

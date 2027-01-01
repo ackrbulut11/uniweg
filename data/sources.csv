@@ -1,0 +1,19 @@
+program_id,university,program,degree_level,departments,url,type
+wuerzburg-ki,Universität Würzburg,Künstliche Intelligenz (M.Sc.),master,computer_engineering,https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-kuenstliche-intelligenz/bewerbung/,application_page
+wuerzburg-ki,Universität Würzburg,Künstliche Intelligenz (M.Sc.),master,computer_engineering,https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/KI-MA-120-20240516-Netz.pdf,regulations
+wuerzburg-informatik,Universität Würzburg,Informatik (M.Sc.),master,computer_engineering,https://www.informatik.uni-wuerzburg.de/studium/studiengaenge/master-informatik/bewerbung/,application_page
+wuerzburg-informatik,Universität Würzburg,Informatik (M.Sc.),master,computer_engineering,https://www.uni-wuerzburg.de/fileadmin/32020000/Ordnungen/Informatik-MA-120-9aes-20241114-kon-Netz.pdf,regulations
+uni-wuerzburg,Universität Würzburg,,all,all,https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/application/master-and-llm/,international_application
+darmstadt-aiml,TU Darmstadt,Artificial Intelligence and Machine Learning (M.Sc.),master,computer_engineering,https://www.informatik.tu-darmstadt.de/studium_fb20/im_studium/studiengaenge_liste/aim_msc.en.jsp,program_page
+darmstadt-aiml,TU Darmstadt,Artificial Intelligence and Machine Learning (M.Sc.),master,computer_engineering,https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/ordnung_des_studiengangs_m_sc_artificial_intelligence_and_machine_learning_po_2023_14045082.en.pdf,regulations
+darmstadt-aiml,TU Darmstadt,Artificial Intelligence and Machine Learning (M.Sc.),master,computer_engineering,https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/bewerbungsfristen/bachelor_studiengaenge_2/index.en.jsp,deadlines
+utn-ai-robotics,UTN Nürnberg,AI & Robotics (M.Sc.),master,computer_engineering,https://www.utn.de/en/study/ai-robotics-en/,program_page
+utn-ai-robotics,UTN Nürnberg,AI & Robotics (M.Sc.),master,computer_engineering,https://www.utn.de/files/2025/02/250220_Eignungssatzung_L2.pdf,admission_rules
+uni-utn,UTN Nürnberg,,all,all,https://www.utn.de/en/study/application-to-study/,application_page
+uni-utn,UTN Nürnberg,,all,all,https://www.utn.de/en/study/faq/,faq
+frankfurt-informatik,Goethe-Universität Frankfurt,Informatik (M.Sc.),master,computer_engineering,https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung,application_page
+frankfurt-informatik,Goethe-Universität Frankfurt,Informatik (M.Sc.),master,computer_engineering,https://www.uni-frankfurt.de/143118241/Informatik__MSc__nichtamtliche_Lesefassung.pdf,regulations
+uni-frankfurt,Goethe-Universität Frankfurt,,all,all,https://www.uni-frankfurt.de/de/studium/bewerbung-einschreibung/internationale-studierende/sprachkenntnisse,language_page
+fau-ai,FAU Erlangen-Nürnberg,Artificial Intelligence (M.Sc.),master,computer_engineering,https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/,application_page
+fau-ai,FAU Erlangen-Nürnberg,Artificial Intelligence (M.Sc.),master,computer_engineering,https://www.fau.de/wp-json/rrze-faubox/v1/download?file=%2Fwebdav%2FL1%2FPO%2FTech%2FArtificial_Intelligence_Master%2Fkonsolidierte_Fassungen%2FFPOMScAI_20240328_idF_20260213.pdf&sig=db7d601e1cd6ce6eeffefa8c2b5b9489c0262b0ecaccd6a8de6b72e2f894536f,regulations
+uni-fau,FAU Erlangen-Nürnberg,,all,all,https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/tuition-fees-for-students-from-non-eu-states/,tuition_page

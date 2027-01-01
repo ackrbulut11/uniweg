@@ -40,3 +40,16 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 - **Onay API'si** bağlantı adresine, `Host` ve `Origin` başlıklarına bakar. Yalnızca adrese bakmak yetmez: Vite proxy'sinden gelen herkes yerel görünür, kötü niyetli bir site de kendi tarayıcın üzerinden istek atabilir.
 - **Embedding modelinin revision'ı sabit**, aynı metin hep aynı vektörü versin.
 - **Vektör index'i yok.** Veri çok az; B6'da ölçüp karar vereceğiz.
+
+## B1: Kaynaklar (1 Ocak 2027)
+
+- **Würzburg KI yönetmeliği:** `KI-MA-120-20240516`. Arama motoru `xtAI-MA120-...` dosyasını da "Künstliche Intelligenz" diye gösteriyor, ama o "Artificial Intelligence & Extended Reality" adlı başka bir program.
+- **Würzburg Informatik yönetmeliği:** 9. değişiklik (14 Kasım 2024). Üniversitenin yönetmelik listesindeki en yeni sürüm. Başvuru sayfasının İngilizcesi hâlâ 2021 sürümüne link veriyor.
+- **TU Darmstadt yönetmeliğinin İngilizcesi** kullanılıyor. Bağlayıcı olan [Almanca PDF](https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/ordnung_des_studiengangs_m_sc_artificial_intelligence_and_machine_learning_po_2023_14045082.de.pdf) makinece okunabilir metin içermiyor, yani alıntı kontrolü yapılamaz. Bu kaynaktan gelen değeri onaylarken Almancasına da bak.
+- **Frankfurt yönetmeliği** "nichtamtliche Lesefassung", yani değişikliklerin işlendiği resmi olmayan okuma sürümü. Bağlayıcı metin 2019 yönetmeliği ve sonraki değişiklikler.
+- **FAU yönetmeliğinin adresi** imza içeriyor (`sig=`). Üniversite imzayı değiştirirse indirme hata verir ve listedeki adres güncellenir.
+- **Okul geneli kaynaklar** `program_id` sütununda `uni-...` adını taşır, `program` boş kalır.
+- **Her (program, tür) çifti tek.** Elle kaydedilen dosyanın adı buradan geliyor.
+- **Ham dosyalar git'e girmiyor**, çünkü içerik üniversitelere ait.
+- **Tarayıcı kimliği** `uniweg/0.1` ve kişisel bilgi içermiyor.
+- **Her istek yeni bağlantı açar.** TU Darmstadt, açık bağlantıyı 5 saniyelik bekleme sırasında kapattığı için ilk denemede hata aldık.

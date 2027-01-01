@@ -1,7 +1,7 @@
 """Every SQL statement of the application. Values are always passed as parameters."""
 
 from collections.abc import Sequence
-from datetime import date
+from datetime import date, datetime
 
 from psycopg import Connection
 from psycopg.types.json import Jsonb
@@ -43,11 +43,55 @@ def upsert_source(conn: Connection, source: dict) -> int:
                degree_level = EXCLUDED.degree_level,
                departments = EXCLUDED.departments,
                type = EXCLUDED.type,
-               is_example = EXCLUDED.is_example
+               is_example = EXCLUDED.is_example,
+               active = true
            RETURNING source_id""",
         source,
     ).fetchone()
     return row["source_id"]
+
+
+def retire_other_sources(conn: Connection, listed_ids: list[int]) -> None:
+    """Sources that are not in the list any more stay stored but are not used."""
+    conn.execute(
+        "UPDATE sources SET active = false WHERE NOT is_example AND NOT source_id = ANY(%s)",
+        (listed_ids,),
+    )
+
+
+def set_fetch_result(
+    conn: Connection, source_id: int, result: str, note: str, at: datetime
+) -> None:
+    conn.execute(
+        """UPDATE sources SET last_result = %s, last_note = %s, last_attempt_at = %s
+           WHERE source_id = %s""",
+        (result, note, at, source_id),
+    )
+
+
+def get_latest_snapshot(conn: Connection, source_id: int) -> dict | None:
+    return conn.execute(
+        """SELECT snapshot_id, sha256, fetched_at FROM snapshots
+           WHERE source_id = %s ORDER BY snapshot_id DESC LIMIT 1""",
+        (source_id,),
+    ).fetchone()
+
+
+def insert_snapshot(
+    conn: Connection, source_id: int, sha256: str, media_type: str, origin: str, seen_at: datetime
+) -> None:
+    conn.execute(
+        """INSERT INTO snapshots (source_id, sha256, media_type, origin, fetched_at, seen_at)
+           VALUES (%s, %s, %s, %s, %s, %s)""",
+        (source_id, sha256, media_type, origin, seen_at, seen_at),
+    )
+
+
+def touch_snapshot(conn: Connection, snapshot_id: int, seen_at: datetime) -> None:
+    conn.execute(
+        "UPDATE snapshots SET seen_at = greatest(seen_at, %s) WHERE snapshot_id = %s",
+        (seen_at, snapshot_id),
+    )
 
 
 def add_source_version(conn: Connection, source_id: int, sha256: str, content: str) -> int:
@@ -209,6 +253,7 @@ def search_chunks_by_vector(conn: Connection, embedding: Sequence[float], limit:
                USING (source_version_id)
            JOIN sources s USING (source_id)
            LEFT JOIN programs p USING (program_id)
+           WHERE s.active
            ORDER BY c.embedding <=> %(query)s::vector
            LIMIT %(limit)s""",
         {"query": _vector(embedding), "limit": limit},

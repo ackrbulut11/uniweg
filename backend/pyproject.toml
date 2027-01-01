@@ -11,6 +11,8 @@ dependencies = [
     "psycopg[binary]==3.3.11",
     "psycopg-pool==3.3.4",
     "pyyaml==6.0.5",
+    "httpx==0.29.0",
+    "protego==0.7.0",
     "tzdata",
     "langchain==1.7.1",
     "langchain-core==1.9.8",
@@ -21,7 +23,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest==9.2.0", "httpx==0.29.0"]
+dev = ["pytest==9.2.0"]
 
 [tool.uv]
 package = false

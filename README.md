@@ -2,7 +2,7 @@
 
 Almanya'daki bachelor, master ve doktora programlarının başvuru şartlarını resmi kaynaktan alıntısıyla gösteren, profilini bu şartlarla karşılaştırıp programları sıralayan ve soruları kaynak göstererek cevaplayan web uygulaması.
 
-**Durum:** Aşama A (çalışan iskelet). Kayıtlı iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
+**Durum:** B1 (kaynak indirme). Gerçek programların sayfaları indiriliyor ama şartları henüz girilmedi. Şartları dolu görünen iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
 
 ## Kurulum (Windows, PowerShell)
 
@@ -35,9 +35,20 @@ Uygulama: <http://localhost:5173>
 
 `npm.cmd`, PowerShell'in script çalıştırma kısıtına takılmamak için. Kapatmak için iki pencerede `Ctrl+C`, sonra repo klasöründe `docker compose down`. Veriler silinmez.
 
+## Resmi sayfaları indirmek
+
+`data/sources.csv` içindeki sayfaları indirir, son sürümle karşılaştırır ve sonucu yazar. İstekler arasında 5 saniye beklediği için birkaç dakika sürer.
+
+```powershell
+cd backend
+uv run python -m app.sources.fetch
+```
+
+Yalnızca bir üniversite için adın başını yaz: `uv run python -m app.sources.fetch fau`. Rapor "ELLE KAYDET" derse sayfayı tarayıcıda aç, söylediği adla `data/manual/` altına kaydet ve komutu yeniden çalıştır. İndirilen dosyalar git'e girmez.
+
 ## Testler
 
-Veritabanı açık olmalı. Testler ayrı bir `uniweg_test` veritabanı kullanır.
+Veritabanı açık olmalı. Testler ayrı bir `uniweg_test` veritabanı kullanır ve internete çıkmaz; embedding modeli kurulumdaki `app.rag.index` adımında inmiş olmalı.
 
 ```powershell
 cd backend
@@ -63,7 +74,9 @@ npm.cmd test
 | `backend/app/api/` | HTTP endpoint'leri |
 | `backend/migrations/` | Numaralı `.sql` dosyaları |
 | `config/` | Derecelerin alan listesi, not sistemleri, TAÜ bilgileri |
+| `data/sources.csv` | Resmi sayfaların listesi |
 | `data/examples/` | ÖRNEK programlar |
+| `backend/app/sources/` | Sayfaları indirme |
 | `frontend/src/` | React arayüzü |
 | `docs/` | Kararlar ve öğrenme notları |
 
