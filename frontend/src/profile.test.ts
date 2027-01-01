@@ -1,9 +1,13 @@
 import { catalog } from "./fixtures";
+import { saveLanguage } from "./i18n";
 import {
+  applyGradeSystem,
   chooseHomeUniversity,
   emptyProfile,
   estimateGermanGrade,
+  formatNumber,
   fromGermanGrade,
+  parseNumber,
   loadProfile,
   toApiProfile,
   type ProfileForm,
@@ -70,9 +74,40 @@ test("a damaged stored profile does not break the app", () => {
   expect(loadProfile()).toEqual(emptyProfile);
 });
 
+test("a profile stored with the old yes/no fee setting is kept", () => {
+  const store = (stored: object) => localStorage.setItem("uniweg.profile", JSON.stringify(stored));
+  store({ department: "Fizik", onlyFree: true });
+  expect(loadProfile()).toEqual({ ...emptyProfile, department: "Fizik", maxTuition: "0" });
+  store({ department: "Fizik", onlyFree: false });
+  expect(loadProfile()).toEqual({ ...emptyProfile, department: "Fizik" });
+  store({ maxTuition: "500" });
+  expect(loadProfile().maxTuition).toBe("500");
+});
+
+test.each([
+  ["", null],
+  ["0", 0],
+  ["500", 500],
+] as const)("fee limit %j is sent as %j", (maxTuition, expected) => {
+  expect(send({ maxTuition }).profile.max_tuition).toBe(expected);
+});
+
 test("a German grade is shown in the own scale", () => {
   expect(fromGermanGrade(2.275, { best: 4, passing: 2 })).toBe(3.15);
   expect(fromGermanGrade(1, { best: 100, passing: 50 })).toBe(100);
   expect(fromGermanGrade(4, { best: 100, passing: 50 })).toBe(50);
   expect(fromGermanGrade(2.3, { best: 1, passing: 4 })).toBe(2.3);
+});
+
+test("numbers are written in the notation of the language and read in both", () => {
+  saveLanguage("en");
+  expect(formatNumber(2.28)).toBe("2.28");
+  expect(formatNumber(2, 1)).toBe("2.0");
+  expect([parseNumber("2,28"), parseNumber("2.28")]).toEqual([2.28, 2.28]);
+  for (const language of ["de", "tr"] as const) {
+    saveLanguage(language);
+    expect(formatNumber(2.28)).toBe("2,28");
+  }
+  const filled = applyGradeSystem(grade("3"), "tr_100", catalog);
+  expect(filled).toMatchObject({ best: "100", passing: "50" });
 });

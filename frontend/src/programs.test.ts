@@ -1,4 +1,5 @@
-import { daysLeft, statusText, tabOf } from "./programs";
+import { saveLanguage } from "./i18n";
+import { daysLeft, daysText, statusText, tabOf } from "./programs";
 import type { Check, ProgramResult, Status } from "./api";
 
 const program = (...statuses: Status[]) =>
@@ -22,6 +23,21 @@ test("the status says what is missing or how much is unclear", () => {
   expect(statusText(program("met", "unclear", "unclear"))).toBe("Belirsiz: 2 şart");
   expect(statusText(program("unclear", "missing", "eliminated"))).toBe("Eksik: Şart 2, Şart 3");
   expect(statusText({ ...program(), status: "unclear" })).toBe("Bu program için henüz şart girilmedi.");
+});
+
+test("the status and the days are in the chosen language", () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(2027, 0, 2, 12) });
+  const due = {
+    ...program("met", "unclear"),
+    deadline: { date: "2027-01-03", is_estimate: false },
+  };
+  expect([statusText(due), daysText(due)]).toEqual(["Belirsiz: 1 şart", "1 gün"]);
+  saveLanguage("de");
+  expect([statusText(due), daysText(due)]).toEqual(["Unklar: 1 Voraussetzung", "1 Tag"]);
+  saveLanguage("en");
+  expect([statusText(due), daysText(due)]).toEqual(["Unclear: 1 requirement", "1 day"]);
+  expect(statusText(program("met", "unclear", "unclear"))).toBe("Unclear: 2 requirements");
+  vi.useRealTimers();
 });
 
 test("a program is in the tab of its status, and may be one requirement away", () => {

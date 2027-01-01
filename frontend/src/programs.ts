@@ -2,6 +2,7 @@
 // always comes from the backend.
 
 import type { Catalog, Check, ProgramResult } from "./api";
+import { t } from "./i18n";
 
 export const cityOf = (program: ProgramResult, catalog: Catalog): string | null =>
   catalog.university_cities[program.university] ?? null;
@@ -24,13 +25,13 @@ export type Tab = keyof typeof tabOf;
 /** Short text for a row: what is missing, or how many requirements are unclear. */
 export function statusText(program: ProgramResult): string {
   if (program.checks.length === 0) return program.reason;
-  if (program.status === "met") return "Tutuyor";
+  if (program.status === "met") return t("Tutuyor");
   if (program.status === "unclear") {
-    return `Belirsiz: ${program.checks.filter((check) => check.status === "unclear").length} şart`;
+    const count = program.checks.filter((check) => check.status === "unclear").length;
+    return t("Belirsiz: {count} şart", { count });
   }
-  return `Eksik: ${blockers(program)
-    .map((check) => check.label)
-    .join(", ")}`;
+  const labels = blockers(program).map((check) => check.label);
+  return t("Eksik: {labels}", { labels: labels.join(", ") });
 }
 
 /** Whole days until a date like "2027-03-15", counted from the local calendar day. */
@@ -43,5 +44,6 @@ export function daysLeft(iso: string, now = new Date()): number {
 export function daysText({ deadline }: ProgramResult): string | null {
   if (!deadline) return null;
   const days = daysLeft(deadline.date);
-  return days < 0 ? "geçti" : days === 0 ? "bugün" : `${days} gün`;
+  if (days < 0) return t("geçti");
+  return days === 0 ? t("bugün") : t("{count} gün", { count: days });
 }

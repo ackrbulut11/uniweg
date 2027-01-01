@@ -3,11 +3,12 @@
 
 import { useEffect, useState } from "react";
 import type { ApiProfile, Catalog, Certificate, DegreeKey, TestDaF } from "./api";
+import { currentLanguage, t, type Text } from "./i18n";
 
 export const SECTIONS = ["reading", "listening", "writing", "speaking"] as const;
 export type Scores = Record<(typeof SECTIONS)[number], string>;
 
-export const SECTION_LABELS: Scores = {
+export const SECTION_LABELS: Record<keyof Scores, Text> = {
   reading: "Okuma",
   listening: "Dinleme",
   writing: "Yazma",
@@ -42,7 +43,7 @@ export interface ProfileForm {
   englishScore: string;
   englishLevel: string;
   euCitizen: "" | "yes" | "no";
-  onlyFree: boolean;
+  maxTuition: "" | "0" | "300" | "500" | "1000"; // euros per semester, "" when it does not matter
   schoolCountry: string;
   diplomaType: string;
   entranceExam: string;
@@ -78,7 +79,7 @@ export const emptyProfile: ProfileForm = {
   englishScore: "",
   englishLevel: "B2",
   euCitizen: "",
-  onlyFree: false,
+  maxTuition: "",
   schoolCountry: "",
   diplomaType: "",
   entranceExam: "",
@@ -90,9 +91,11 @@ const STORAGE_KEY = "uniweg.profile";
 
 export function loadProfile(): ProfileForm {
   try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
+    // Older profiles have the yes/no setting onlyFree instead of maxTuition.
+    const { onlyFree, ...stored } = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
     return {
       ...emptyProfile,
+      maxTuition: onlyFree ? "0" : "",
       ...stored,
       grades: { ...emptyProfile.grades, ...stored.grades },
       testdaf: { ...emptyScores, ...stored.testdaf },
@@ -114,8 +117,10 @@ export function parseNumber(text: string): number | null {
   return /^\d+(\.\d+)?$/.test(clean) ? Number(clean) : null;
 }
 
-export function formatNumber(value: number): string {
-  return String(value).replace(".", ",");
+/** In the notation of the language: 2,28 or 2.28. With `digits` also 2,0 instead of 2. */
+export function formatNumber(value: number, digits?: number): string {
+  const text = digits === undefined ? `${value}` : value.toFixed(digits);
+  return currentLanguage() === "en" ? text : text.replace(".", ",");
 }
 
 export function applyGradeSystem(grade: GradeForm, id: string, catalog: Catalog): GradeForm {
@@ -204,7 +209,7 @@ export function toApiProfile(
     switch (form.germanTest) {
       case "testdaf": {
         const scores = toTestDaF(form.testdaf);
-        if (!scores) problems.push("Almanca: TestDaF'ın dört bölümünü de gir");
+        if (!scores) problems.push(t("Almanca: TestDaF'ın dört bölümünü de gir"));
         return scores;
       }
       case "dsh":
@@ -220,25 +225,26 @@ export function toApiProfile(
     const test = form.englishTest;
     if (test === "") return null;
     if (test === "cefr") return { test, level: form.englishLevel };
+    const label = t("İngilizce puanı");
     if (form.englishScore.trim() === "") {
-      problems.push("İngilizce puanı");
+      problems.push(label);
       return null;
     }
     if (test === "ielts") {
-      const overall = read(form.englishScore, "İngilizce puanı", 0, 9, 0.5);
+      const overall = read(form.englishScore, label, 0, 9, 0.5);
       return overall === null ? null : { test, overall };
     }
     const total =
       test === "toefl_ibt_120"
-        ? read(form.englishScore, "İngilizce puanı", 0, 120)
-        : read(form.englishScore, "İngilizce puanı", 1, 6, 0.5);
+        ? read(form.englishScore, label, 0, 120)
+        : read(form.englishScore, label, 1, 6, 0.5);
     return total === null ? null : { test, total };
   }
 
   const gradeForm = form.grades[form.degree];
   let grade: ApiProfile["grade"] = null;
   if (gradeForm.value.trim() !== "") {
-    if (estimateGermanGrade(gradeForm) === null) problems.push("Not ortalaması veya not sistemi");
+    if (estimateGermanGrade(gradeForm) === null) problems.push(t("Not ortalaması veya not sistemi"));
     else
       grade = {
         value: parseNumber(gradeForm.value)!,
@@ -257,19 +263,20 @@ export function toApiProfile(
     german: german(),
     english: english(),
     is_eu_citizen: yesNo[form.euCitizen],
-    only_free: form.onlyFree,
+    max_tuition: form.maxTuition === "" ? null : Number(form.maxTuition),
     study_areas: [],
     grade,
   };
 
   if (form.degree === "master") {
     profile.study_areas = ownField;
-    profile.total_ects = read(form.totalEcts, "Toplam AKTS", 0, 600);
+    profile.total_ects = read(form.totalEcts, t("Toplam AKTS"), 0, 600);
     profile.degree_completed = yesNo[form.degreeCompleted];
-    profile.current_ects = read(form.currentEcts, "Şu anki AKTS", 0, 600);
+    profile.current_ects = read(form.currentEcts, t("Şu anki AKTS"), 0, 600);
     profile.subject_ects = {};
     for (const [area, text] of Object.entries(form.subjectEcts)) {
-      const value = read(text, `${catalog.subject_areas[area] ?? area} AKTS`, 0, 600);
+      const label = t("{area} AKTS", { area: catalog.subject_areas[area] ?? area });
+      const value = read(text, label, 0, 600);
       if (value !== null) profile.subject_ects[area] = value;
     }
   }

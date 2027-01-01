@@ -45,6 +45,7 @@ const item: ReviewItem = {
   label: "Almanca",
   hint: "DSH-2 | gerekmiyor",
   value_text: "DSH-2",
+  is_absent: false,
   quote: "DSH-2",
   url: "https://example.org/x",
   more_evidence: [],
@@ -374,10 +375,10 @@ test("a slider tries a value, the list follows and the profile stays", async () 
   expect(screen.queryByText(/Deneme:/)).toBeNull();
 });
 
-test("the grade can be typed as a Turkish or a German grade", async () => {
+test("the grade can be typed as a GPA or a German grade", async () => {
   const sent = open("/kesfet", { "/api/rank": { german_grade: null, programs: [reachable] } });
   const region = within(await screen.findByRole("region", { name: "Alman notu" }));
-  const box = region.getByRole("textbox", { name: "Türk notu" });
+  const box = region.getByRole("textbox", { name: "GPA" });
   await userEvent.type(box, "3.15");
   expect(region.getByText("2,28")).toBeTruthy();
   await waitFor(() =>
@@ -389,7 +390,7 @@ test("the grade can be typed as a Turkish or a German grade", async () => {
   expect(german.value).toBe("2,28");
   await userEvent.clear(german);
   await userEvent.type(german, "1,7");
-  await userEvent.click(region.getByRole("radio", { name: "Türk notu" }));
+  await userEvent.click(region.getByRole("radio", { name: "GPA" }));
   expect(region.getByRole<HTMLInputElement>("textbox").value).toBe("3,53");
 
   // A number outside the scale is refused in words, and the last valid value stays.
@@ -403,7 +404,7 @@ test("the grade of the profile is shown as it was typed", async () => {
   const bachelorGrade = { value: "77,7", system: "tr_100", best: "100", passing: "50" };
   localStorage.setItem("uniweg.profile", JSON.stringify({ grades: { master: bachelorGrade } }));
   open("/kesfet", { "/api/rank": { german_grade: null, programs: [reachable] } });
-  const box = await screen.findByRole<HTMLInputElement>("textbox", { name: "Türk notu" });
+  const box = await screen.findByRole<HTMLInputElement>("textbox", { name: "GPA" });
   expect(box.value).toBe("77,7");
 });
 
@@ -425,7 +426,7 @@ test("telc, DSH and TOEFL can be tried, not only TestDaF and IELTS", async () =>
 test("the profile shows the German grade next to the typed one", async () => {
   open("/", {});
   await userEvent.click(await screen.findByRole("button", { name: /^Lisans/ }));
-  await userEvent.type(screen.getByLabelText("Not ortalaması"), "3,15");
+  await userEvent.type(screen.getByLabelText("Not ortalaması (GPA)"), "3,15");
   expect(within(screen.getByRole("main")).getByText(/Alman notuyla yaklaşık 2,28/)).toBeTruthy();
   expect(screen.getByRole("button", { name: /^Lisans 3,15 Alman notu 2,28/ })).toBeTruthy();
 });

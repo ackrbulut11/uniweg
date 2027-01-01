@@ -1,5 +1,7 @@
 // Types of the backend responses, and the only place that calls the backend.
 
+import { currentLanguage, t } from "./i18n";
+
 export type DegreeKey = "bachelor" | "master" | "doctorate";
 export type Status = "met" | "unclear" | "missing" | "eliminated";
 export type ReviewStatus = "pending" | "approved" | "rejected";
@@ -109,6 +111,7 @@ export interface ReviewItem {
   label: string;
   hint: string;
   value_text: string;
+  is_absent: boolean; // the source does not state the requirement
   quote: string | null;
   url: string | null;
   more_evidence: Quote[];
@@ -145,7 +148,7 @@ export interface ApiProfile {
   german: Certificate | null;
   english: Certificate | null;
   is_eu_citizen: boolean | null;
-  only_free: boolean;
+  max_tuition: number | null; // euros per semester, null when the fee does not matter
   study_areas: string[];
   grade: Grade | null;
   total_ects?: number | null;
@@ -160,11 +163,14 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
   try {
     response = await fetch(`/api${path}`, {
       method: body === undefined ? "GET" : "POST",
-      headers: body === undefined ? {} : { "Content-Type": "application/json" },
+      headers: {
+        "Accept-Language": currentLanguage(),
+        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+      },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new Error("Sunucuya ulaşılamıyor. Backend çalışıyor mu?");
+    throw new Error(t("Sunucuya ulaşılamıyor. Backend çalışıyor mu?"));
   }
   if (!response.ok) {
     const detail = await response.json().then(
@@ -174,7 +180,9 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
     throw new Error(
       typeof detail === "string"
         ? detail
-        : `İstek tamamlanamadı (hata ${response.status}). Backend çalışıyor mu?`,
+        : t("İstek tamamlanamadı (hata {status}). Backend çalışıyor mu?", {
+            status: response.status,
+          }),
     );
   }
   return response.status === 204 ? (undefined as T) : response.json();

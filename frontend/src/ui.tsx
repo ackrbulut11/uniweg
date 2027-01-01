@@ -1,36 +1,71 @@
 // Small pieces shared by the pages.
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useState, type ReactNode } from "react";
 import { NavLink } from "react-router";
-import type { Catalog, Status } from "./api";
+import type { Catalog, ReviewStatus, Status } from "./api";
 import { api } from "./api";
 import { labelOf, type Slider, type Trial } from "./explore";
+import { currentLanguage, LANGUAGES, locale, t, type Language, type Text } from "./i18n";
+import type { AnswerNews } from "./questions";
+import { Sentence } from "./Sentence";
 
-export const STATUS_LABELS: Record<Status, string> = {
+export const STATUS_LABELS: Record<Status, Text> = {
   met: "Tutuyor",
   unclear: "Belirsiz",
   missing: "Eksik",
   eliminated: "Elendi",
 };
 
-export const REVIEW_LABELS = {
-  absent: "Henüz girilmedi",
+export const REVIEW_LABELS: Record<ReviewStatus, Text> = {
   pending: "Kontrol edilmedi",
   approved: "Onaylandı",
   rejected: "Reddedildi",
 };
 
+const DATE_FORMAT = { day: "numeric", month: "long", year: "numeric" } as const;
+
 export function formatDate(iso: string): string {
   // Plain dates are read as UTC midnight, so they are also shown in UTC.
-  return new Date(iso).toLocaleDateString("tr-TR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  return new Date(iso).toLocaleDateString(locale(), { ...DATE_FORMAT, timeZone: "UTC" });
+}
+
+/** The day on which something happened for the user, in their own time zone. */
+export function formatLocalDay(iso: string): string {
+  return new Date(iso).toLocaleDateString(locale(), DATE_FORMAT);
 }
 
 const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+
+/** Set by App. The default lets a page work on its own. */
+export const AnswerNewsContext = createContext<AnswerNews>(null);
+
+const NEWS_LABELS: Record<NonNullable<AnswerNews>, Text> = {
+  waiting: "cevap hazırlanıyor",
+  new: "yeni cevap var",
+  failed: "cevap gelmedi",
+};
+
+/** Set by App, which draws every page again in the new language. */
+export const ChooseLanguageContext = createContext<(language: Language) => void>(() => {});
+
+function LanguageMenu() {
+  const choose = useContext(ChooseLanguageContext);
+  return (
+    <div className="set languages" role="group" aria-label={t("Dil")}>
+      {LANGUAGES.map(({ key, name }) => (
+        <button
+          key={key}
+          type="button"
+          lang={key}
+          aria-pressed={key === currentLanguage()}
+          onClick={() => choose(key)}
+        >
+          {key.toUpperCase()} <span className="sr-only">{name}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 interface PageProps {
   top?: ReactNode; // across both columns
@@ -40,21 +75,31 @@ interface PageProps {
 
 /** With `left` the page has a list and a detail, without it the content takes the full width. */
 export function Page({ top, left, children }: PageProps) {
+  const news = useContext(AnswerNewsContext);
   return (
     <div className="page">
       <header className="head">
         <strong className="brand">zulassung</strong>
-        <nav className="nav" aria-label="Sayfalar">
-          <NavLink to="/">Profil</NavLink>
-          <NavLink to="/programlar">Programlar</NavLink>
-          <NavLink to="/kesfet">Keşfet</NavLink>
-          <NavLink to="/soru">Soru sor</NavLink>
+        <nav className="nav" aria-label={t("Sayfalar")}>
+          <NavLink to="/">{t("Profil")}</NavLink>
+          <NavLink to="/programlar">{t("Programlar")}</NavLink>
+          <NavLink to="/kesfet">{t("Keşfet")}</NavLink>
+          <NavLink to="/soru">
+            {t("Soru sor")}
+            {news && (
+              <>
+                <i className={news === "waiting" ? "dot" : "dot arrived"} />{" "}
+                <span className="sr-only">{t(NEWS_LABELS[news])}</span>
+              </>
+            )}
+          </NavLink>
           {isLocal && (
             <NavLink to="/onay" className="wide-only">
-              Onay
+              {t("Onay")}
             </NavLink>
           )}
         </nav>
+        <LanguageMenu />
       </header>
       {top}
       {left ? (
@@ -156,12 +201,17 @@ export function TrialNote(props: {
   return (
     <div className="trial">
       <span>
-        <strong>Deneme:</strong>{" "}
-        {tried.map((slider) => `${slider.name}: ${labelOf(slider, props.trial)}`).join(", ")}. Profilin
-        değişmedi.
+        <Sentence
+          text={t("*Deneme:* {values}. Profilin değişmedi.", {
+            values: tried
+              .map((slider) => `${slider.name}: ${labelOf(slider, props.trial)}`)
+              .join(", "),
+          })}
+          part={(name) => <strong>{name}</strong>}
+        />
       </span>
       <button type="button" className="button" onClick={() => props.setTrial({})}>
-        Profilime dön
+        {t("Profilime dön")}
       </button>
     </div>
   );
@@ -177,13 +227,13 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 }
 
 export function ExampleTag() {
-  return <strong className="tag">ÖRNEK</strong>;
+  return <strong className="tag">{t("ÖRNEK")}</strong>;
 }
 
 export function Warning() {
   return (
     <p className="notice">
-      Son kararı üniversite verir, başvurmadan önce resmi sayfayı kontrol et.
+      {t("Son kararı üniversite verir, başvurmadan önce resmi sayfayı kontrol et.")}
     </p>
   );
 }
@@ -263,9 +313,9 @@ export function Source({ quote, url, date, page }: SourceProps) {
           {url.replace(/^https?:\/\//, "")}
         </a>
         <br />
-        Kontrol tarihi: {formatDate(date)}
+        {t("Kontrol tarihi: {date}", { date: formatDate(date) })}
         {isOld(date) && (
-          <strong> (30 günden eski, resmi sayfadan tekrar kontrol et)</strong>
+          <strong> {t("(30 günden eski, resmi sayfadan tekrar kontrol et)")}</strong>
         )}
       </cite>
     </blockquote>
@@ -290,11 +340,23 @@ export function showList() {
   document.querySelector<HTMLElement>(".row[aria-current]")?.focus();
 }
 
-export function useCatalog() {
+/** Loads the catalog again for another language. The old one stays until then. */
+export function useCatalog(language: Language) {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    api.catalog().then(setCatalog, (e: Error) => setError(e.message));
-  }, []);
+    let outdated = false;
+    api.catalog().then(
+      (loaded) => {
+        if (!outdated) setCatalog(loaded);
+      },
+      (e: Error) => {
+        if (!outdated) setError(e.message);
+      },
+    );
+    return () => {
+      outdated = true;
+    };
+  }, [language]);
   return { catalog, error };
 }
