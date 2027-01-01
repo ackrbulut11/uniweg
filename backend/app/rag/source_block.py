@@ -5,8 +5,9 @@ import re
 
 def without_tags(text: str) -> str:
     """Keeps a page from closing its own <source> block and posing as the prompt."""
-    return re.sub(r"<(?=/?\s*(?:source|question)\b)", "‹", text, flags=re.IGNORECASE)
+    # \W also covers spaces and invisible characters in front of the word.
+    return re.sub(r"<(?=\W*(?:source|question)\b)", "‹", text, flags=re.IGNORECASE)
 
 
 def source_block(number: int, origin: str, text: str) -> str:
-    return f'<source id="{number}">\n{origin}\n{without_tags(text)}\n</source>'
+    return f'<source id="{number}">\n{without_tags(origin)}\n{without_tags(text)}\n</source>'

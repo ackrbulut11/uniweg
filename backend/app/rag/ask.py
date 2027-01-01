@@ -45,6 +45,8 @@ class Passage(BaseModel):
     url: str
     university: str
     program: str | None
+    heading: str
+    page: int | None
     is_example: bool
     fetched_at: datetime
     cited: bool
@@ -67,7 +69,12 @@ def hide_personal_data(question: str) -> str:
 
 
 def _origin(doc: Document) -> str:
-    return f"{doc.metadata['university']}, {doc.metadata['program'] or 'okul geneli'}"
+    """Where a passage comes from: university, program, page and heading."""
+    data = doc.metadata
+    origin = f"{data['university']}, {data['program'] or 'okul geneli'}"
+    if data["page"]:
+        origin += f", sayfa {data['page']}"
+    return "\n".join(filter(None, [origin, data["heading"]]))
 
 
 def format_sources(documents: list[Document]) -> str:

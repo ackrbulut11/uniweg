@@ -1,0 +1,79 @@
+# How a Turkish question is prepared for the search. No code change is needed to add a
+# university, a program or a term.
+#
+# Words are compared without accents and as word beginnings, so "basvuru" also covers
+# "başvurusu" and "başvurular". Names and ignored words of up to 4 letters must match
+# exactly. "city" counts only if none of the universities in it is named.
+
+# A question that names a university is searched only in the pages of that university.
+# List programs only where a university has more than one: naming one of them leaves
+# out the pages of the others.
+universities:
+  Universität Würzburg:
+    names: [würzburg, wuerzburg, jmu]
+    programs:
+      wuerzburg-ki: [ki, ai, yapay zeka, künstliche intelligenz, artificial intelligence]
+      # Not "bilgisayar" alone: "bilgisayar mühendisliği mezunu" describes the applicant.
+      wuerzburg-informatik: [informatik, bilgisayar bilim, bilgisayar master, bilgisayar program, computer science]
+  TU Darmstadt:
+    names: [darmstadt, tuda, aiml]
+  UTN Nürnberg:
+    names: [utn, tu nürnberg]
+    city: [nürnberg, nuernberg]
+  Goethe-Universität Frankfurt:
+    # Not "goethe" alone: the Goethe-Zertifikat is a language certificate.
+    names: [frankfurt, goethe üni, goethe-uni]
+  FAU Erlangen-Nürnberg:
+    names: [fau, erlangen]
+    city: [nürnberg, nuernberg]
+
+# Words that say nothing about the topic of the question.
+ignore: [mi, mu, de, da, master, yüksek lisans, yükse, program, bölüm, üniversite, almanya, için, olan, nasıl, hangi, nedir, kadar]
+
+# Turkish words and what German and English pages call the same thing. A single word of
+# at least 5 letters also finds compounds: Bewerbung finds Bewerbungsunterlagen.
+terms:
+  - {words: [başvur, müracaat], search: [Bewerbung, application, apply]}
+  - {words: [son başvuru, son tarih, son gün, en geç, deadline], search: [Bewerbungsfrist, Bewerbungsschluss, Bewerbungszeitraum, Frist, deadline, application period]}
+  - {words: [ne zaman aç, başvuru başl, başvuru tarih, tarihler arasında, hangi tarih], search: [Bewerbungszeitraum, Zeitraum, application period, Bewerbungsfrist]}
+  - {words: [not, ortalama, gpa], search: [Note, Gesamtnote, Durchschnittsnote, grade]}
+  - {words: [dil], search: [Sprache, Sprachkenntnisse, Sprachnachweis, language]}
+  - {words: [ingilizce], search: [Englisch, English, Englischkenntnisse]}
+  - {words: [almanca], search: [Deutsch, German, Deutschkenntnisse]}
+  - {words: [eğitim dil, ders dil, öğretim dil], search: [Unterrichtssprache, Prüfungssprache, language of instruction]}
+  - {words: [belge, evrak, doküman], search: [Unterlagen, Nachweis, documents]}
+  - {words: [sertifika], search: [Zertifikat, Sprachnachweis, certificate]}
+  - {words: [çeviri, tercüme, yeminli], search: [Übersetzung, translation, translator]}
+  - {words: [noter, onaylı kopya, tasdik], search: [beglaubigt, certified]}
+  - {words: [ücret, harç, paralı, kaç para, maliyet, masraf], search: [Studiengebühren, Gebühren, tuition, fees, costs]}
+  - {words: [dönem ücret, katkı pay, dönem harc], search: [Semesterbeitrag, semester fee, semester contribution]}
+  - {words: [muaf, istisna], search: [befreit, Befreiung, Ausnahme, exempt, exemption]}
+  - {words: [burs], search: [Stipendium, scholarship]}
+  - {words: [akts, kredi], search: [ECTS, Leistungspunkte, credits, CP]}
+  - {words: [matematik], search: [Mathematik, mathematics]}
+  - {words: [bilgisayar], search: [Informatik, computer science]}
+  - {words: [tez, bitirme], search: [Abschlussarbeit, Bachelorarbeit, Masterarbeit, thesis]}
+  - {words: [lisans], search: [Bachelor, Bachelorabschluss]}
+  - {words: [diploma, mezun], search: [Abschluss, Abschlusszeugnis, Zeugnis, degree, certificate, graduation]}
+  - {words: [mezun olma, henüz mezun, diploma çıkma, diplomam yok, şartlı], search: [vorläufig, noch nicht, provisional, conditional, nachgereicht]}
+  - {words: [sınav], search: [Prüfung, examination, exam]}
+  - {words: [mülakat, görüşme], search: [Auswahlgespräch, Gespräch, interview]}
+  - {words: [yeterlilik, uygunluk, ön eleme, seçim süreci], search: [Eignungsverfahren, Eignung, Vorauswahl, aptitude]}
+  - {words: [kabul, şart, koşul], search: [Zulassung, Zugangsvoraussetzungen, Voraussetzungen, admission, requirements]}
+  - {words: [kontenjan, sınırlı], search: [zulassungsbeschränkt, zulassungsfrei, restricted]}
+  - {words: [süre, kaç dönem, kaç yıl], search: [Regelstudienzeit, duration, semesters]}
+  - {words: [yarı zamanlı], search: [Teilzeit, part-time]}
+  - {words: [kış, güz], search: [Wintersemester, winter semester, winter term]}
+  - {words: [yaz dönem, yazın, yaz sömestr, bahar], search: [Sommersemester, summer semester, summer term]}
+  - {words: [başlangıç, başla, eğitime başla], search: [Studienbeginn, start]}
+  - {words: [motivasyon, niyet mektub], search: [Motivationsschreiben, motivation]}
+  - {words: [özgeçmiş, cv], search: [Lebenslauf, curriculum vitae, CV]}
+  - {words: [transkript, not döküm], search: [Transcript of Records, transcript, Leistungsübersicht]}
+  - {words: [lise], search: [Hochschulzugangsberechtigung, Abitur, high school]}
+  - {words: [vize], search: [Visum, visa]}
+  - {words: [kayıt, kaydol, kesin kayıt], search: [Immatrikulation, Einschreibung, enrolment, enrollment]}
+  - {words: [iletişim, kime yaz, kime sor, e-posta, mail], search: [Kontakt, contact, E-Mail, email]}
+  - {words: [ab dış, ab üye, türkiye, türk, yabancı, uluslararası], search: [Nicht-EU, non-EU, Drittstaaten, international, ausländisch, foreign]}
+  - {words: [ders, modül], search: [Modul, module, courses]}
+  - {words: [tekrar, yeniden], search: [Wiederholung, repeat, again]}
+  - {words: [posta, kargo], search: [Post, postal, mail]}

@@ -95,14 +95,72 @@ export function Warning() {
   );
 }
 
-export function Source({ quote, url, date }: { quote: string; url: string; date: string }) {
-  // Single line breaks come from the page layout; blank lines separate paragraphs.
-  const text = quote.trim().replace(/(?<!\n)\n(?!\n)/g, " ");
+/** Splits a passage into text and tables. Table lines start with a vertical bar. */
+function blocksOf(quote: string): { isTable: boolean; lines: string[] }[] {
+  const blocks: { isTable: boolean; lines: string[] }[] = [];
+  for (const line of quote.trim().split("\n")) {
+    const isTable = line.startsWith("|");
+    const last = blocks.at(-1);
+    if (last?.isTable === isTable) last.lines.push(line);
+    else blocks.push({ isTable, lines: [line] });
+  }
+  return blocks.filter((block) => block.lines.some((line) => line.trim()));
+}
+
+const cellsOf = (row: string) => row.replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
+
+function QuotedTable({ lines }: { lines: string[] }) {
+  const [head, ...rows] = lines.filter((line) => !/^\|( --- \|)+\s*$/.test(line)).map(cellsOf);
+  if (!head) return null;
+  return (
+    <div className="table">
+      <table lang="de">
+        <thead>
+          <tr>
+            {head.map((cell, i) => (
+              <th key={i}>{cell}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, y) => (
+            <tr key={y}>
+              {row.map((cell, x) => (
+                <td key={x}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+interface SourceProps {
+  quote: string;
+  url: string;
+  date: string;
+  page?: number | null;
+}
+
+export function Source({ quote, url, date, page }: SourceProps) {
+  const blocks = blocksOf(quote);
   return (
     <blockquote>
-      <p lang="de">“{text}”</p>
+      {blocks.map(({ isTable, lines }, i) =>
+        isTable ? (
+          <QuotedTable key={i} lines={lines} />
+        ) : (
+          <p key={i} lang="de">
+            {i === 0 && "“"}
+            {/* Single line breaks come from the page layout. Blank lines and lists stay. */}
+            {lines.join("\n").trim().replace(/(?<!\n)\n(?!\n|- )/g, " ")}
+            {i === blocks.length - 1 && "”"}
+          </p>
+        ),
+      )}
       <cite>
-        <a href={url} target="_blank" rel="noreferrer">
+        <a href={page ? `${url}#page=${page}` : url} target="_blank" rel="noreferrer">
           {url.replace(/^https?:\/\//, "")}
         </a>
         <br />

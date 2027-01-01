@@ -2,7 +2,7 @@
 
 Almanya'daki bachelor, master ve doktora programlarının başvuru şartlarını resmi kaynaktan alıntısıyla gösteren, profilini bu şartlarla karşılaştırıp programları sıralayan ve soruları kaynak göstererek cevaplayan web uygulaması.
 
-**Durum:** B4 (şart çıkarma). Kod hazır, ama Gemini ile henüz çalıştırılmadı ve cevap anahtarı boş. Gerçek programların şartları bu yüzden henüz girilmedi. Şartları dolu görünen iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
+**Durum:** B6 (arama). Arama gerçek sayfalarda çalışıyor ve ölçülüyor. Şart çıkarmanın (B4) kodu hazır, ama Gemini ile henüz çalıştırılmadı ve cevap anahtarı boş. Gerçek programların şartları bu yüzden henüz girilmedi. Şartları dolu görünen iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
 
 ## Kurulum (Windows, PowerShell)
 
@@ -52,6 +52,12 @@ Ardından dosyaları metne çevir. Bu adım internete çıkmaz; metin değiştiy
 uv run python -m app.sources.extract
 ```
 
+Son olarak metinleri arama için hazırla. Bilgisayarın hızına göre birkaç dakika sürer:
+
+```powershell
+uv run python -m app.rag.index
+```
+
 ## Şartları çıkarmak
 
 `.env` içinde `LLM_API_KEY` dolu olmalı (aşağıda "Gemini kullanmak").
@@ -99,9 +105,10 @@ npm.cmd test
 | `backend/app/rag/` | LangChain ile soru-cevap |
 | `backend/app/api/` | HTTP endpoint'leri |
 | `backend/migrations/` | Numaralı `.sql` dosyaları |
-| `config/` | Derecelerin alan listesi, not sistemleri, TAÜ bilgileri |
+| `config/` | Derecelerin alan listesi, arama sözlüğü, not sistemleri, TAÜ bilgileri |
 | `data/sources.csv` | Resmi sayfaların listesi |
 | `data/answer_key/` | Elle doldurulan cevap anahtarı |
+| `data/eval/` | Arama ölçümünün soruları |
 | `data/examples/` | ÖRNEK programlar |
 | `backend/app/sources/` | Sayfaları indirme ve metne çevirme |
 | `frontend/src/` | React arayüzü |
@@ -113,7 +120,22 @@ Profil tarayıcının `localStorage` alanında durur. Sunucuya yalnızca sırala
 
 ## Ölçümler
 
-Henüz ölçüm yok. Retrieval ve cevap kalitesi B8'de ölçülüp buraya yazılacak.
+Arama, 24 soruluk kontrol setinde (Hit@5: cevabı taşıyan parça ilk 5 sonuçta mı):
+
+| Arama | Hit@5 |
+|---|---|
+| Yalnızca vektör, başlıksız parçalar | 6/24 |
+| Yalnızca vektör, başlığa göre parçalar | 11/24 |
+| Vektör + kelime araması + üniversite seçimi | 17/24 |
+
+Hedef olan %90 tutmadı; en zayıf yer iki programı karşılaştıran sorular (1/6). Sorular taslak, henüz elle onaylanmadı. Yöntem ve ayrıntılar: [docs/learning/07-retrieval.md](docs/learning/07-retrieval.md).
+
+```powershell
+cd backend
+uv run python -m app.evaluation.retrieval data/eval/retrieval_check.yaml
+```
+
+Cevap kalitesi ve şart çıkarma doğruluğu henüz ölçülmedi.
 
 ## Bu sürümde olmayanlar
 

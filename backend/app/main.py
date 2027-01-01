@@ -10,7 +10,7 @@ from psycopg_pool import ConnectionPool
 
 from app.api import ask, catalog, rank, review
 from app.rag.llm import ChatModel, load_chat_model
-from app.rag.retriever import PgVectorRetriever
+from app.rag.retriever import HybridRetriever
 from app.settings import Settings, get_settings
 
 
@@ -33,7 +33,7 @@ def create_app(
                     model = load_embeddings(settings.embedding_model, settings.embedding_revision)
                 rag.extend(
                     [
-                        PgVectorRetriever(pool=app.state.pool, embeddings=model),
+                        HybridRetriever(pool=app.state.pool, embeddings=model),
                         chat or load_chat_model(settings),
                     ]
                 )

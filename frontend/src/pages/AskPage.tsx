@@ -93,8 +93,18 @@ function Passages({ title, passages }: { title?: string; passages: Answer["passa
           <p>
             [{passage.number}] {passage.is_example && <ExampleTag />} {passage.university}
             {passage.program && `, ${passage.program}`}
+            <small>
+              {[passage.heading.replace(/,$/, ""), passage.page && `sayfa ${passage.page}`]
+                .filter(Boolean)
+                .join(", ")}
+            </small>
           </p>
-          <Source quote={passage.content} url={passage.url} date={passage.fetched_at} />
+          <Source
+            quote={passage.content}
+            url={passage.url}
+            page={passage.page}
+            date={passage.fetched_at}
+          />
         </div>
       ))}
     </>

@@ -69,6 +69,11 @@ h3 { font-size: 18px; }
 .choices small, .check small { display: block; font-size: 15px; color: var(--muted); }
 
 .reply { display: grid; gap: 16px; }
+.table { overflow-x: auto; margin-bottom: 12px; }
+.table table { border-collapse: collapse; font-size: 16px; }
+.table th, .table td { text-align: left; vertical-align: top; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); }
+.passage small { display: block; color: var(--muted); }
+
 .correction { margin-top: 26px; }
 .correction summary { font-weight: 700; cursor: pointer; padding: 8px 0; }
 .correction form { display: grid; gap: 16px; justify-items: start; margin-top: 10px; }

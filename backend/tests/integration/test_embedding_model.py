@@ -6,6 +6,7 @@ from sentence_transformers import SentenceTransformer
 
 from app.rag.chunking import split_text
 from app.rag.embeddings import MAX_TOKENS, load_embeddings, load_tokenizer
+from app.rag.index import _embedded_text
 from app.settings import get_settings
 
 
@@ -24,9 +25,16 @@ def test_e5_prefixes_are_applied(model_id):
     assert len(query) == 384
 
 
-def test_no_chunk_exceeds_the_token_limit(model_id):
+def test_no_embedded_text_exceeds_the_token_limit(model_id):
     tokenizer = load_tokenizer(*model_id)
-    text = "Zulassungsvoraussetzungen für das Masterstudium. " * 400 + "x" * 5000
-    chunks = split_text(text, tokenizer)
+
+    def count(text):
+        return len(tokenizer.encode(text, add_special_tokens=False, verbose=False))
+
+    origin = {"university": "Goethe-Universität Frankfurt", "program": "Informatik (M.Sc.)"}
+    heading = "## " + "Zulassungsvoraussetzungen " * 30
+    text = f"{heading}\n\n" + "Nachweis der Sprachkenntnisse. " * 400 + "x" * 5000
+    chunks = split_text(text, count)
     assert len(chunks) > 1
-    assert max(len(tokenizer.encode("passage: " + c)) for c in chunks) <= MAX_TOKENS
+    embedded = ["passage: " + _embedded_text(origin, chunk) for chunk in chunks]
+    assert max(len(tokenizer.encode(text)) for text in embedded) <= MAX_TOKENS

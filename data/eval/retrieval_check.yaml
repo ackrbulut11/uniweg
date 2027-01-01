@@ -1,0 +1,220 @@
+- id: c01
+  kind: direct
+  question: "Goethe Frankfurt informatik master için uni-assist'e ne kadar ödüyorum? yurt dışı diplomam var"
+  needs:
+    - - source: frankfurt-informatik-application_page
+        quote: "Dieses beträgt 75,00 Euro für den ersten Studienwunsch und 30,00 Euro für jeden weiteren."
+- id: c02
+  kind: direct
+  question: "FAU AI icin GRE skorumun en az kacinci percentile olmasi lazim?"
+  needs:
+    - - source: fau-ai-application_page
+        quote: "The test should be over-average (percentile average score > 60%)."
+      - source: fau-ai-regulations
+        quote: "immer mindestens bei 60% („Percentile Rank (% Below)“)"
+- id: c03
+  kind: direct
+  question: "Türkiye'den lisans mezunuyum. Würzburg Künstliche Intelligenz başvurusunda VPD istiyorlar mı?"
+  needs:
+    - - source: uni-wuerzburg-international_application
+        quote: "| Künstliche Intelligenz (Artificial Intelligence) | no VPD required | VPD required |"
+      - source: wuerzburg-ki-application_page
+        quote: "uni-Assist VPD (nur wenn der Bachelorabschluss nicht in Europa erworben wurde)"
+- id: c04
+  kind: direct
+  question: "UTN ai robotics ielts kaç olmalı"
+  needs:
+    - - source: utn-ai-robotics-program_page
+        quote: "IELTS (min. overall score 6.5)"
+      - source: utn-ai-robotics-program_page
+        quote: "TOEFL computer-based min. 233 points, IELTS min. overall score 6.5"
+      - source: uni-utn-application_page
+        quote: "TOEFL paper min. 577 points, IELTS min. overall score 6.5"
+      - source: utn-ai-robotics-admission_rules
+        quote: "Paper mind. 577 Punkte, IELTS mind. 6,5, Cambridge Language Assessment C1"
+- id: c05
+  kind: direct
+  question: "TU Darmstadt AI and Machine Learning için TOEFL iBT'den kaç puan almam gerekiyor?"
+  needs:
+    - - source: darmstadt-aiml-program_page
+        quote: "TOEFL test (Paper 550, CBT 213, iBT 95), IELTS 7.0"
+      - source: uni-darmstadt-international_application
+        quote: "TOEFL iBT (includes Special Home Edition) 95"
+- id: c06
+  kind: direct
+  question: "Frankfurt Goethe'de almanca için TestDaF'tan hangi seviyeyi almam lazım? informatik yüksek lisansı düşünüyorum"
+  needs:
+    - - source: uni-frankfurt-language_page
+        quote: "TestDaF: alle Prüfungsergebnisse mit mindestens TDN 4"
+- id: c07
+  kind: direct
+  question: "Würzburg Informatik masterında matematik ve teorik bilgisayar bilimlerinden kaç ECTS istiyorlar?"
+  needs:
+    - - source: wuerzburg-informatik-application_page
+        quote: "darunter mindestens 25 ECTS-Punkte aus dem Bereich der Mathematik und theoretischen Informatik"
+      - source: wuerzburg-informatik-regulations
+        quote: "darunter mindestens 25 ECTS-Punkte aus dem Bereich der Mathematik und theoretischen Informatik"
+      - source: wuerzburg-informatik-regulations
+        quote: "25 ECTS-Punkte aus dem Bereich der Mathematik und theoretischen Informatik und der"
+- id: c08
+  kind: direct
+  question: "würzburg informatik'e ingilizce C1 ile girersem A2 almancayı en geç ne zamana kadar göstermem lazım?"
+  needs:
+    - - source: wuerzburg-informatik-regulations
+        quote: "Rückmeldefrist für das dritte Fachsemester im Studienfach Informatik nachgewiesen"
+- id: c09
+  kind: direct
+  question: "FAU yapay zeka masterına AB dışından başvurunca processing fee ne kadar?"
+  needs:
+    - - source: fau-ai-application_page
+        quote: "FAU is charging a processing fee of 100 euros per application for applicants from non-EU states"
+      - source: fau-ai-application_page
+        quote: "FAU will be charging a processing fee of 100 euros per application"
+      - source: uni-fau-tuition_page
+        quote: "Processing fee of 100 euros per application for applicants from non-EU"
+- id: c10
+  kind: turkish_german
+  question: "Würzburg yapay zekâ yüksek lisansı için Türkçe olan belgelerimi çevirtmem gerekiyor mu, noter onayı falan?"
+  needs:
+    - - source: wuerzburg-ki-application_page
+        quote: "müssen zusätzlich als amtlich beglaubigte Übersetzung ins Deutsche oder Englische beigelegt werden"
+- id: c11
+  kind: turkish_german
+  question: "Würzburg Üniversitesi bilgisayar bilimi yükseğine bahar döneminde de başlayabiliyor muyum?"
+  needs:
+    - - source: wuerzburg-informatik-application_page
+        quote: "Der Studienbeginn ist im Winter- und Sommersemester möglich"
+      - source: wuerzburg-informatik-regulations
+        quote: "kann das Studium im Studienfach Informatik sowohl zum"
+      - source: uni-wuerzburg-international_application
+        quote: "| Informatik (Computer Science) | WUESTUDY | WS/ SS |"
+- id: c12
+  kind: turkish_german
+  question: "Nürnberg Teknik Üniversitesi (UTN) yapay zeka-robotik için diplomam henüz elimde değil, dersler başladıktan sonra en geç ne zaman versem olur?"
+  needs:
+    - - source: utn-ai-robotics-program_page
+        quote: "it can be submitted up to 5 weeks after start of the semester at the latest"
+      - source: uni-utn-faq
+        quote: "you can submit it to Team Student Services up to five weeks after the start of the semester"
+      - source: uni-utn-faq
+        quote: "you have time to submit them until you register your master’s thesis"
+      - source: utn-ai-robotics-admission_rules
+        quote: "qualifizierenden Studienabschluss hervorgehen. Das Zeugnis ist bis fünf"
+- id: c13
+  kind: turkish_german
+  question: "darmstadt yapay zeka masterında bazı derslerim eksik çıkarsa direkt reddediliyor muyum yoksa sonradan tamamlayabiliyor muyum"
+  needs:
+    - - source: darmstadt-aiml-program_page
+        quote: "admission can be made subject to remedial coursework"
+      - source: darmstadt-aiml-regulations
+        quote: "compensated for by completing credits amounting to no more than 30 CP, a conditional admission may"
+- id: c14
+  kind: turkish_german
+  question: "Frankfurt'ta informatik yükseğine lisansı bitirmeden kabul alabilir miyim? son sınıftayım daha"
+  needs:
+    - - source: frankfurt-informatik-application_page
+        quote: "Eine vorläufige Zulassung ist unter Vorbehalt möglich, wenn mindestens 80%"
+- id: c15
+  kind: turkish_german
+  question: "FAU'da yapay zeka yükseğini çalışırken yarı zamanlı okumak mümkün mü?"
+  needs:
+    - - source: fau-ai-regulations
+        quote: "Masterstudium Artificial Intelligence kann in Vollzeit und in Teilzeit absolviert"
+      - source: uni-fau-tuition_page
+        quote: "* The degree program can also be studied part-time. Tuition fees are halved for part-time study."
+- id: c16
+  kind: turkish_german
+  question: "UTN robotik masterında mülakata çağırırlarsa görüşme kaç dakika sürüyor, hangi dilde yapılıyor?"
+  needs:
+    - - source: uni-utn-application_page
+        quote: "The selection interview lasts approximately 10-15 minutes and is conducted online in English."
+      - source: utn-ai-robotics-admission_rules
+        quote: "Gespräch dauert in der Regel zwischen 10 und 15 Minuten pro Person"
+- id: c17
+  kind: turkish_german
+  question: "Würzburg KI'de not ortalamam pek iyi değil, bu durumda beni ayrıca sınava mı alıyorlar?"
+  needs:
+    - - source: wuerzburg-ki-application_page
+        quote: "Werden die Voraussetzungen mit einer schlechteren Note erfüllt dann erfolgt die Einladung"
+      - source: wuerzburg-ki-regulations
+        quote: "werden zu einer zusätzlichen Prüfung eingeladen"
+      - source: wuerzburg-ki-regulations
+        quote: "benoteten Klausur (ca. 30-60 Min.) oder einer mündlichen Einzelprüfung (20 bis 30 Min.)"
+- id: c18
+  kind: turkish_german
+  question: "TU Darmstadt AI masterına başvururken evrakları kargoyla da yollamam gerekiyor mu yoksa her şey internetten mi?"
+  needs:
+    - - source: uni-darmstadt-international_application
+        quote: "For these Master’s programs, you apply entirely online via TUCaN. You do not need to send any"
+- id: c19
+  kind: compare
+  question: "Würzburg'da yapay zeka (KI) ve informatik masterlarının kış dönemi için son başvuru tarihleri ne? ikisine de bakıyorum"
+  needs:
+    - - source: wuerzburg-ki-application_page
+        quote: "Bewerbungszeitraum ist von Juni bis 15. Juli."
+      - source: wuerzburg-ki-application_page
+        quote: "Bewerbungen müssen vollständig über WueStudy bis zum 15.7. eingereicht werden."
+      - source: wuerzburg-ki-regulations
+        quote: "festgelegten Form bis zum 15. Juli an die Vorsitzende bzw. den"
+      - source: uni-wuerzburg-international_application
+        quote: "| Künstliche Intelligenz (Artificial Intelligence) | WUESTUDY | WS | end of May-15.7.** |"
+    - - source: wuerzburg-informatik-application_page
+        quote: "Bewerbungsfrist für das Wintersemester ist der 15.3."
+      - source: wuerzburg-informatik-regulations
+        quote: "zum 15. März (für das jeweils folgende Wintersemester)"
+      - source: uni-wuerzburg-international_application
+        quote: "| Informatik (Computer Science) | WUESTUDY | WS/ SS | 23.1.-15.3. (WS)/"
+- id: c20
+  kind: compare
+  question: "Darmstadt AIML mi Frankfurt informatik mi, hangisi daha yüksek ingilizce seviyesi istiyor?"
+  needs:
+    - - source: darmstadt-aiml-program_page
+        quote: "IELTS 7.0, CEFR C1 or equivalent"
+      - source: uni-darmstadt-international_application
+        quote: "TOEFL iBT (includes Special Home Edition) 95"
+    - - source: frankfurt-informatik-application_page
+        quote: "Sie benötigen Englischkenntnisse (Niveau B1, empfohlen wird B2)."
+- id: c21
+  kind: compare
+  question: "FAU AI ile UTN AI&Robotics motivasyon mektubundan ne bekliyor, uzunluk sınırı vs var mı?"
+  needs:
+    - - source: fau-ai-application_page
+        quote: "Your letter of motivation (VERY IMPORTANT, please tell us WHY you chose AI Master at FAU)."
+    - - source: utn-ai-robotics-program_page
+        quote: "Explanatory letter in English (max. 600 words)"
+      - source: uni-utn-faq
+        quote: "a written justification in English of no more than 600 words"
+      - source: utn-ai-robotics-admission_rules
+        quote: "maximal 600 Wörtern für die Wahl des jeweiligen Masterstudiengangs an der"
+- id: c22
+  kind: compare
+  question: "Mezuniyet belgem geç çıkacak. Darmstadt AI ve Erlangen (FAU) AI bunu ne kadar bekliyor?"
+  needs:
+    - - source: darmstadt-aiml-deadlines
+        quote: "you have until 1. September of the following year to submit your Bachelor’s degree certificate"
+    - - source: fau-ai-application_page
+        quote: "you will have to present your full certificate on the day you enroll"
+- id: c23
+  kind: compare
+  question: "Almanca bilmiyorum sayılır: Frankfurt informatik ve Würzburg informatik masterlarından hangisinde almanca belgesi şart?"
+  needs:
+    - - source: frankfurt-informatik-application_page
+        quote: "Zur Bewerbung ist ein Nachweis über Deutschkenntnisse auf Niveau DSH-2 oder gleichwertig"
+    - - source: wuerzburg-informatik-application_page
+        quote: "Deutsche oder Englische (Niveau B2) Sprachkenntnisse"
+      - source: wuerzburg-informatik-application_page
+        quote: "Deutscher Sprachnachweis mit Niveau B2 oder englischer Sprachnachweis mit Niveau C1"
+      - source: uni-wuerzburg-international_application
+        quote: "| Informatik (Computer Science) | B2 if studied in German, no knowledge required if studied in English |"
+      - source: wuerzburg-informatik-regulations
+        quote: "er aber auch komplett in englischer Sprache"
+      - source: wuerzburg-informatik-regulations
+        quote: "zusätzlich Grundkenntnisse der deutschen Sprache auf dem Niveau A2"
+- id: c24
+  kind: compare
+  question: "Würzburg KI ile Nürnberg UTN robotik'te okul harcı ödeniyor mu"
+  needs:
+    - - source: uni-wuerzburg-tuition_page
+        quote: "There are no tuition fees at the University of Würzburg."
+    - - source: uni-utn-faq
+        quote: "The program is free of tuition fees, but there is a charge for student services"

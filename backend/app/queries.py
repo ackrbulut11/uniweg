@@ -1,10 +1,15 @@
 """Every SQL statement of the application. Values are always passed as parameters."""
 
+import re
 from collections.abc import Sequence
 from datetime import date, datetime
+from typing import TYPE_CHECKING
 
 from psycopg import Connection
 from psycopg.types.json import Jsonb
+
+if TYPE_CHECKING:
+    from app.rag.chunking import Chunk
 
 # --- Programs and sources
 
@@ -297,6 +302,15 @@ def list_current_requirements(conn: Connection, degree_level: str | None = None)
     ).fetchall()
 
 
+def list_current_texts(conn: Connection) -> list[dict]:
+    return conn.execute(
+        """SELECT s.url, v.content
+           FROM sources s
+           JOIN source_versions v ON v.source_version_id = s.current_version_id
+           WHERE s.active AND NOT s.is_example"""
+    ).fetchall()
+
+
 # --- Chunks
 
 
@@ -307,9 +321,12 @@ def _vector(values: Sequence[float]) -> str:
 def list_unindexed_versions(conn: Connection) -> list[dict]:
     """Current text of each source in use, if it has no chunks yet."""
     return conn.execute(
-        """SELECT v.source_version_id, v.content
+        """SELECT v.source_version_id, v.content, s.university, p.program,
+                  ARRAY(SELECT o.program FROM programs o WHERE o.university = s.university
+                        ORDER BY o.program) AS university_programs
            FROM sources s
            JOIN source_versions v ON v.source_version_id = s.current_version_id
+           LEFT JOIN programs p USING (program_id)
            WHERE s.active AND NOT EXISTS (
                SELECT 1 FROM chunks c WHERE c.source_version_id = v.source_version_id)
            ORDER BY v.source_version_id"""
@@ -319,32 +336,111 @@ def list_unindexed_versions(conn: Connection) -> list[dict]:
 def insert_chunks(
     conn: Connection,
     source_version_id: int,
-    texts: Sequence[str],
+    chunks: "Sequence[Chunk]",
     embeddings: Sequence[Sequence[float]],
 ) -> None:
     rows = [
-        (source_version_id, ordinal, text, _vector(embedding))
-        for ordinal, (text, embedding) in enumerate(zip(texts, embeddings, strict=True))
+        (source_version_id, ordinal, chunk.heading, chunk.content, chunk.page, _vector(embedding))
+        for ordinal, (chunk, embedding) in enumerate(zip(chunks, embeddings, strict=True))
     ]
     with conn.cursor() as cursor:
         cursor.executemany(
-            """INSERT INTO chunks (source_version_id, ordinal, content, embedding)
-               VALUES (%s, %s, %s, %s::vector)""",
+            """INSERT INTO chunks (source_version_id, ordinal, heading, content, page, embedding)
+               VALUES (%s, %s, %s, %s, %s, %s::vector)""",
             rows,
         )
 
 
-def search_chunks_by_vector(conn: Connection, embedding: Sequence[float], limit: int) -> list[dict]:
-    """Nearest chunks by cosine distance, current text of each source only."""
+def delete_all_chunks(conn: Connection) -> None:
+    conn.execute("TRUNCATE chunks")
+
+
+# Two rankings that cannot be compared by their scores (cosine distance and ts_rank)
+# are merged by position: 1 / (60 + rank), added up. This is reciprocal rank fusion.
+_HYBRID_SEARCH = """
+WITH searched AS (
+    -- Only ids. With the other columns PostgreSQL would copy them into a temporary
+    -- result and could no longer use the index on words.
+    SELECT c.chunk_id
+    FROM sources s
+    JOIN chunks c ON c.source_version_id = s.current_version_id
+    WHERE s.active
+      -- The invented examples are only for trying the app without real pages.
+      AND s.is_example = NOT EXISTS (
+          SELECT 1 FROM sources r JOIN chunks rc ON rc.source_version_id = r.current_version_id
+          WHERE r.active AND NOT r.is_example)
+      AND (%(university)s::text IS NULL OR s.university = %(university)s)
+      AND NOT coalesce(s.program_id = ANY(%(without_programs)s::text[]), false)
+), by_meaning AS (
+    SELECT chunk_id, row_number() OVER (ORDER BY distance, chunk_id) AS rank
+    FROM (SELECT chunk_id, embedding <=> %(embedding)s::vector AS distance
+          FROM searched JOIN chunks USING (chunk_id) ORDER BY distance LIMIT %(candidates)s) nearest
+), matches AS (
+    SELECT chunk_id, query, ts_rank_cd(words, query, 32) AS strength  -- 32: between 0 and 1
+    FROM chunks
+    JOIN searched USING (chunk_id)
+    JOIN (SELECT to_tsquery('german', text) || to_tsquery('english', text) AS query
+          FROM unnest(%(concepts)s::text[]) AS text
+          UNION
+          SELECT phraseto_tsquery('simple', text)
+          FROM unnest(%(own_words)s::text[]) AS text) concepts ON words @@ query
+), rarity AS (
+    -- A concept found in every chunk says nothing (weight 0), a rare one says a lot.
+    SELECT query, ln((SELECT count(*) FROM searched)::float / count(*)) AS weight
+    FROM matches GROUP BY query
+), by_words AS (
+    SELECT chunk_id, score, row_number() OVER (ORDER BY score DESC, chunk_id) AS rank
+    FROM (SELECT chunk_id, sum(weight * (1 + strength)) AS score
+          FROM matches JOIN rarity USING (query)
+          GROUP BY chunk_id ORDER BY score DESC LIMIT %(candidates)s) matching
+)
+SELECT c.chunk_id, c.content, c.heading, c.page, s.url, s.university, p.program, s.is_example,
+       v.fetched_at, coalesce(w.score, 0) AS word_score,
+       coalesce(1.0 / (60 + m.rank), 0) + coalesce(1.0 / (60 + w.rank), 0) AS score
+FROM by_meaning m
+FULL JOIN by_words w USING (chunk_id)
+JOIN chunks c USING (chunk_id)
+JOIN source_versions v USING (source_version_id)
+JOIN sources s USING (source_id)
+LEFT JOIN programs p USING (program_id)
+ORDER BY score DESC, c.chunk_id
+LIMIT %(limit)s"""
+
+
+def _word_query(terms: Sequence[str]) -> str:
+    """Words of one concept -> tsquery text. Only letters and digits of a term are used, so nothing in
+    a question can act as an operator."""
+    parts = []
+    for term in terms:
+        words = re.findall(r"[^\W_]+", term)
+        if len(words) == 1 and len(words[0]) >= 5 and words[0].isalpha():
+            parts.append(f"{words[0]}:*")  # Bewerbung also finds Bewerbungsunterlagen
+        elif words:
+            parts.append("(" + " <-> ".join(words) + ")")
+    return " | ".join(parts)
+
+
+def search_chunks(
+    conn: Connection,
+    *,
+    embedding: Sequence[float],
+    concepts: Sequence[Sequence[str]] = (),
+    own_words: Sequence[str] = (),
+    university: str | None = None,
+    without_programs: Sequence[str] = (),
+    limit: int,
+    candidates: int = 30,
+) -> list[dict]:
+    """Chunks that are close in meaning or share words, current text of each source only."""
     return conn.execute(
-        """SELECT c.chunk_id, c.content, s.url, s.university, p.program, s.is_example,
-                  v.fetched_at, 1 - (c.embedding <=> %(query)s::vector) AS similarity
-           FROM sources s
-           JOIN source_versions v ON v.source_version_id = s.current_version_id
-           JOIN chunks c ON c.source_version_id = v.source_version_id
-           LEFT JOIN programs p USING (program_id)
-           WHERE s.active
-           ORDER BY c.embedding <=> %(query)s::vector
-           LIMIT %(limit)s""",
-        {"query": _vector(embedding), "limit": limit},
+        _HYBRID_SEARCH,
+        {
+            "embedding": _vector(embedding),
+            "concepts": [text for concept in concepts if (text := _word_query(concept))],
+            "own_words": list(own_words),
+            "university": university,
+            "without_programs": list(without_programs),
+            "limit": limit,
+            "candidates": candidates,
+        },
     ).fetchall()

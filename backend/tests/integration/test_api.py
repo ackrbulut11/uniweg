@@ -141,6 +141,7 @@ def test_answer_names_its_source(make_client):
     assert body["fake_model"] is True
     assert [p["number"] for p in body["passages"] if p["cited"]] == [2]
     assert all(p["is_example"] and p["url"] for p in body["passages"])
+    assert all({"heading", "page"} <= p.keys() for p in body["passages"])
 
 
 @pytest.mark.parametrize("answer", ["BULUNAMADI", "Kaynaksız iddia.", "Olmayan kaynak. [9]"])

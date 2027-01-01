@@ -5,6 +5,7 @@ import pytest
 
 from app import queries
 from app.migrate import MigrationError, migrate
+from app.rag.chunking import Chunk
 from app.rag.index import index_sources
 from app.requirements import RejectedValue, load_programs, record_requirement
 from app.seed_examples import seed_examples
@@ -115,13 +116,12 @@ def test_seeding_twice_keeps_reviews(conn):
 
 def test_only_the_newest_version_of_a_source_is_searched(conn, embeddings):
     seed_examples(conn)
-    whole = lambda text: [text]  # noqa: E731
+    whole = lambda text: [Chunk("", text, None)]  # noqa: E731
     index_sources(conn, embeddings, whole)
     source = conn.execute("SELECT min(source_id) AS id FROM sources").fetchone()["id"]
     queries.add_source_version(conn, source, "new-hash", "Neue Fassung")
     assert index_sources(conn, embeddings, whole) == 1
 
-    found = queries.search_chunks_by_vector(conn, embeddings.embed_query("Neue Fassung"), 10)
+    found = queries.search_chunks(conn, embedding=[1.0] * 384, limit=10)
     assert len(found) == 2
-    assert found[0]["content"] == "Neue Fassung"
-    assert found[0]["similarity"] == pytest.approx(1)
+    assert "Neue Fassung" in {row["content"] for row in found}

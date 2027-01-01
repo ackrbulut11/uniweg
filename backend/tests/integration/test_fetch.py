@@ -149,19 +149,20 @@ def test_listed_program_appears_without_any_requirement(setup):
 
 
 def test_source_removed_from_the_list_is_retired_but_kept(setup, embeddings):
+    from app.rag.chunking import Chunk
     from app.rag.index import index_sources
 
     setup.run(b"<html>1")
     row = setup.conn.execute("SELECT source_id FROM sources").fetchone()
     queries.add_source_version(setup.conn, row["source_id"], "h", "Alte Ordnung")
-    index_sources(setup.conn, embeddings, lambda text: [text])
+    index_sources(setup.conn, embeddings, lambda text: [Chunk("", text, None)])
     query = embeddings.embed_query("Ordnung")
-    assert len(queries.search_chunks_by_vector(setup.conn, query, 5)) == 1
+    assert len(queries.search_chunks(setup.conn, embedding=query, limit=5)) == 1
 
     newer = source(url="https://uni.de/new")
     setup.answers[newer.url] = b"<html>new"
     setup.run(sources=[newer])
-    assert queries.search_chunks_by_vector(setup.conn, query, 5) == []
+    assert queries.search_chunks(setup.conn, embedding=query, limit=5) == []
     assert len(setup.snapshots()) == 2
 
 

@@ -77,3 +77,13 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 - **"İngilizce veya Almanca"nın bir yarısı okunamazsa** öteki yarı da "yoruma açık" olur. Yoksa tek başına zorunlu şart gibi görünürdü.
 - **Elle düzeltilen değer hemen onaylı sayılır**, çünkü kontrol eden sensin. Alıntı yine kaynakta geçmek zorunda.
 - **Program başına tek LLM çağrısı.** En uzun prompt yaklaşık 133 bin karakter (Würzburg Informatik).
+
+## B6: Arama (1 Ocak 2027)
+
+- **Türkçe soru için LLM çevirisi değil sözlük** (`config/search.yaml`). Ek istek harcamıyor ve ölçülebiliyor. Anahtar gelince LLM çevirisiyle karşılaştırılabilir.
+- **Soruda adı geçen üniversitenin dışındaki sayfalar aranmaz.** "Nürnberg" hem UTN hem FAU sayılır.
+- **Okul geneli tablolarda yalnızca listedeki programların satırları aranır.** Başka bir bölümü soran "bulamadım" cevabı alır. Kaynak metin tam duruyor.
+- **ÖRNEK programlar, gerçek sayfalar index'lenince aramada çıkmaz.**
+- **Karşılaştırmada her üniversite kendi 5 parçasını getirir**, toplam en fazla 10.
+- **HNSW index'i yok, GIN var.** Ölçümler `docs/learning/07-retrieval.md` içinde.
+- **Ölçüm soruları taslak.** Hazırlayan, aramayı görmeyen iki ayrı yapay zekâ. B8'deki 50 soru ayrı olacak.

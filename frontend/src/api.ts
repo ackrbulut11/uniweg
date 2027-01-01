@@ -72,6 +72,8 @@ export interface Answer {
   passages: {
     number: number;
     content: string;
+    heading: string;
+    page: number | null;
     url: string;
     university: string;
     program: string | null;

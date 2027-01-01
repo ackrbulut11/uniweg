@@ -110,6 +110,36 @@ test("an answer without a source reads 'bulamadım'", async () => {
   expect(await screen.findByText(/bulamadım\./)).toBeTruthy();
 });
 
+test("a passage names its section and opens the right page of the PDF", async () => {
+  const passage = {
+    number: 1,
+    content: "- eins\n- zwei\n\n| Fach | Frist |\n| --- | --- |\n| KI | 15. Juli |\n\n| --- |",
+    heading: "Zulassung > § 4 Zugang,",
+    page: 7,
+    url: "https://example.org/po.pdf",
+    university: "Uni A",
+    program: "KI",
+    is_example: false,
+    fetched_at: "2027-01-01T10:00:00Z",
+    cited: true,
+  };
+  open("/soru", {
+    "/api/ask": { found: true, answer: "15 Temmuz. [1]", fake_model: false, passages: [passage] },
+  });
+  await userEvent.type(await screen.findByLabelText("Sorun"), "Son gün?");
+  await userEvent.click(screen.getByRole("button", { name: "Sor" }));
+  expect(await screen.findByText(/Zulassung > § 4 Zugang, sayfa 7/)).toBeTruthy();
+  expect(screen.getByRole("link", { name: "example.org/po.pdf" }).getAttribute("href")).toBe(
+    "https://example.org/po.pdf#page=7",
+  );
+  // A table is shown as a table, not as text with vertical bars.
+  expect(screen.getByRole("columnheader", { name: "Frist" })).toBeTruthy();
+  expect(screen.getByRole("cell", { name: "15. Juli" })).toBeTruthy();
+  expect(screen.queryByText(/---/)).toBeNull();
+  // List items stay on their own lines.
+  expect(screen.getByText(/eins/).textContent).toContain("- eins\n- zwei");
+});
+
 test("approving sends the decision and shows the new status", async () => {
   const sent = open("/onay", { "/api/review": [item] });
   expect(await screen.findByText(/VEYA şartı/)).toBeTruthy();

@@ -1,6 +1,6 @@
 # RAG iskeleti (/ask)
 
-Kod: `backend/app/rag/` · Kalite ayarı B6-B8'de.
+Kod: `backend/app/rag/` · A aşamasındaki ilk hali. Parçalama ve arama B6'da değişti: [07-retrieval.md](07-retrieval.md)
 
 ## RAG nedir
 

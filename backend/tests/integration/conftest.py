@@ -10,6 +10,7 @@ from psycopg.rows import dict_row
 
 from app.main import create_app
 from app.migrate import migrate
+from app.rag.chunking import Chunk
 from app.rag.index import index_sources
 from app.rag.llm import ChatModel
 from app.seed_examples import seed_examples
@@ -61,7 +62,7 @@ def embeddings():
 def make_client(settings, conn, embeddings):
     """A client on the example data, with a chat model that gives a fixed answer."""
     seed_examples(conn)
-    index_sources(conn, embeddings, lambda text: text.split("\n\n"))
+    index_sources(conn, embeddings, lambda text: [Chunk("", part, None) for part in text.split("\n\n")])
     clients = []
 
     def make(answer="Cevap. [1]", client=("127.0.0.1", 50000), base_url="http://localhost"):
