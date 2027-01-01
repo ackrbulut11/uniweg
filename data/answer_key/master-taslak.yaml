@@ -41,7 +41,7 @@ darmstadt-aiml:
 
 utn-ai-robotics:
   min_grade: yoruma açık
-  english: C1; IELTS 6,5; TOEFL 90
+  english: IELTS 6,5; TOEFL 90
   german: gerekmiyor
   english_or_german: 
   total_ects: kaynakta yok
@@ -53,12 +53,12 @@ utn-ai-robotics:
   early_application: evet 140
 
 frankfurt-informatik:
-  min_grade: 
-  english: B1
+  min_grade: kaynakta yok
+  english: B1; IELTS 3,5; TOEFL 57
   german: DSH-2; TestDaF 4 4 4 4
   english_or_german: hayır
   total_ects: 180
-  subject_ects: 
+  subject_ects: kaynakta yok
   tuition_non_eu: kaynakta yok
   application_start: 01.04.
   application_deadline: 30.06.
@@ -71,7 +71,7 @@ fau-ai:
   german: kaynakta yok
   english_or_german: 
   total_ects: kaynakta yok
-  subject_ects: Matematik 20; Teorik bilgisayar bilimi 15; Uygulamalı bilgisayar bilimi 35
+  subject_ects: yoruma açık
   tuition_non_eu: 4000
   application_start: 15.02.
   application_deadline: 31.05.

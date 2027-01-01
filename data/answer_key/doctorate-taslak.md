@@ -6,6 +6,8 @@
 2. Doğruysa kutuyu `[x]` yap, yanlışsa değeri düzelt.
 3. Önce **DİKKAT** yazanlara bak: yorum gerektiriyorlar.
 
+Web sayfalarındaki alıntılar 1 Ocak 2027'de Chrome'da canlı sayfalarda da bulundu.
+
 8 alanın 8 tanesinde öneri var. Sayfa metinleri 1 Ocak 2027 tarihli.
 
 ## Saarbrücken Graduate School of Computer Science, Universität des Saarlandes

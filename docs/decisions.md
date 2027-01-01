@@ -104,8 +104,8 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 
 ## B5 ve B9: Sıralama kontrolü ve yeni programlar (1 Ocak 2027)
 
-- **Cevap anahtarının taslağını senin isteğinle yapay zekâ yazdı** (`data/answer_key/*-taslak.md`). Ölçüm yalnızca asıl dosyayı (`master.yaml`) okur; taslak, sen her değeri kaynakla karşılaştırmadan oraya geçmez. Dezavantajı: hazır değere bakarken hatayı gözden kaçırmak kolay. O yüzden önce **DİKKAT** yazanlara ve linke bak.
-- **Frankfurt yönetmeliğini program indirmiyor**, çünkü sitenin robots.txt dosyası bunu istemiyor. Tarayıcıdan elle kaydedilecek.
+- **Cevap anahtarının taslağını senin isteğinle yapay zekâ yazdı** (`data/answer_key/*-taslak.md`). Ölçüm yalnızca asıl dosyayı (`master.yaml`) okur; taslak, sen her değeri kaynakla karşılaştırmadan oraya geçmez. Dezavantajı: hazır değere bakarken hatayı gözden kaçırmak kolay. O yüzden taslağı görmeyen ikinci bir yapay zekâ şartları baştan çıkardı; 88 cevabın 85'i aynı çıktı. Son onay yine senin.
+- **Frankfurt yönetmeliğini program indirmiyor**, çünkü sitenin robots.txt dosyası bunu istemiyor. Dosya senin isteğinle Chrome'da bir kez açılıp `data/manual/` altına kaydedildi.
 - **PDF'te üstü çizili metin alınmaz.** Yürürlükten kalkmış kural demek.
 - **30 günden eski kaynakta** "tekrar kontrol et" yazar. Değerin durumu değişmez, yalnızca uyarır.
 - **Kassel (bachelor) ve Saarbrücken (doktora) öneri.** Beğenmezsen `data/sources.csv` satırları ve `config/search.yaml` girişi silinir.

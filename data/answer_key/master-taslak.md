@@ -6,7 +6,9 @@
 2. Doğruysa kutuyu `[x]` yap, yanlışsa değeri düzelt.
 3. Önce **DİKKAT** yazanlara bak: yorum gerektiriyorlar.
 
-80 alanın 78 tanesinde öneri var, 2 tanesi Frankfurt yönetmeliğini bekliyor. Sayfa metinleri 1 Ocak 2027 tarihli.
+Web sayfalarındaki alıntılar 1 Ocak 2027'de Chrome'da canlı sayfalarda da bulundu. Bu taslağı görmeyen ikinci bir yapay zekâ bütün şartları kaynaklardan yeniden çıkardı: 88 cevabın 85'i aynıydı, kalan 3'ü (UTN ve Frankfurt İngilizce, Regensburg Almanca) kaynağa bakılarak çözüldü.
+
+80 alanın 80 tanesinde öneri var. Sayfa metinleri 1 Ocak 2027 tarihli.
 
 ## Künstliche Intelligenz (M.Sc.), Universität Würzburg
 
@@ -108,8 +110,8 @@
 - [ ] **En düşük not** (`min_grade`): `yoruma açık`
   - Not: Not sınırı yok, puan sistemi var.
   - “Eine Abschlussnote schlechter als 3,0 senkt die Punktzahl um zwei Punkte.” ([kaynak](https://www.utn.de/files/2025/02/250220_Eignungssatzung_L2.pdf))
-- [ ] **DİKKAT** **İngilizce** (`english`): `C1; IELTS 6,5; TOEFL 90`
-  - Not: C1 yalnızca Cambridge belgesi için yazıyor.
+- [ ] **DİKKAT** **İngilizce** (`english`): `IELTS 6,5; TOEFL 90`
+  - Not: C1 yazmadım, kaynakta yalnızca Cambridge belgesi için geçiyor.
   - “TOEFL internet-based min. 90 points, TOEFL computer-based min. 233 points, IELTS min. overall score 6.5, Cambridge language assessment C1 advanced.” ([kaynak](https://www.utn.de/en/study/ai-robotics-en/))
 - [ ] **DİKKAT** **Almanca** (`german`): `gerekmiyor`
   - Not: Başvuruda gerekmiyor, tez kaydına kadar A2 gerekiyor.
@@ -139,10 +141,12 @@
 
 ## Informatik (M.Sc.), Goethe-Universität Frankfurt
 
-- [ ] **DİKKAT** **En düşük not** (`min_grade`): `boş`
-  - Not: Yönetmelik PDF'i gerekiyor.
-- [ ] **İngilizce** (`english`): `B1`
+- [ ] **DİKKAT** **En düşük not** (`min_grade`): `kaynakta yok`
+  - Not: Yönetmeliğin şartlar bölümünde (§ 8) not sınırı yok.
+- [ ] **DİKKAT** **İngilizce** (`english`): `B1; IELTS 3,5; TOEFL 57`
+  - Not: IELTS için “3,5 – 4,5” aralığı yazıyor, alt ucunu yazdım.
   - “Sie benötigen Englischkenntnisse (Niveau B1, empfohlen wird B2).” ([kaynak](https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung))
+  - “(TOEFL 57 Punkte oder IELTS Grade 3,5 – 4,5” ([kaynak](https://www.uni-frankfurt.de/143118241/Informatik__MSc__nichtamtliche_Lesefassung.pdf))
 - [ ] **Almanca** (`german`): `DSH-2; TestDaF 4 4 4 4`
   - “Zur Bewerbung ist ein Nachweis über Deutschkenntnisse auf Niveau DSH-2 oder gleichwertig erforderlich” ([kaynak](https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung))
   - “TestDaF: alle Prüfungsergebnisse mit mindestens TDN 4” ([kaynak](https://www.uni-frankfurt.de/de/studium/bewerbung-einschreibung/internationale-studierende/sprachkenntnisse))
@@ -150,8 +154,9 @@
   - Not: Sayfa ikisini de ayrı ayrı istiyor.
 - [ ] **Toplam AKTS** (`total_ects`): `180`
   - “mit einer Regelstudienzeit von mind. 6 Semestern/180 CP.” ([kaynak](https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung))
-- [ ] **DİKKAT** **Alan bazlı AKTS** (`subject_ects`): `boş`
-  - Not: Yönetmelik PDF'i gerekiyor.
+- [ ] **DİKKAT** **Alan bazlı AKTS** (`subject_ects`): `kaynakta yok`
+  - Not: Alan başına AKTS yazmıyor, konuları sayıyor. Eksik dersler için en çok 30 CP ek ders şartıyla kabul edilebiliyor.
+  - “im Umfang von maximal 30 CP erteilt werden” ([kaynak](https://www.uni-frankfurt.de/143118241/Informatik__MSc__nichtamtliche_Lesefassung.pdf))
 - [ ] **DİKKAT** **AB dışı öğrenci ücreti** (`tuition_non_eu`): `kaynakta yok`
   - Not: Yazan yalnızca uni-assist işlem ücreti, öğrenim ücreti değil.
 - [ ] **Başvuru başlangıcı** (`application_start`): `01.04.`
@@ -167,7 +172,7 @@
 ## Artificial Intelligence (M.Sc.), FAU Erlangen-Nürnberg
 
 - [ ] **DİKKAT** **En düşük not** (`min_grade`): `2,5`
-  - Not: 1,5 ve iyisi doğrudan, 1,51-2,5 arası çevrim içi test, 2,51'den itibaren ret.
+  - Not: 1,5 ve iyisi doğrudan, 1,51-2,5 arası çevrim içi test, 2,51'den itibaren ret. Ayrıca AB dışından başvurana GRE ya da GATE sınavı isteniyor; kaynak bir yerde bunu Lizbon Sözleşmesi dışındaki ülkelerle sınırlıyor. Türkiye için FAU'ya sor.
   - “Abschlusses bzw. deren Durchschnitt der bisherigen Leistungen 2,51 oder schlechter” ([kaynak](https://www.fau.de/wp-json/rrze-faubox/v1/download?file=%2Fwebdav%2FL1%2FPO%2FTech%2FArtificial_Intelligence_Master%2Fkonsolidierte_Fassungen%2FFPOMScAI_20240328_idF_20260213.pdf&sig=db7d601e1cd6ce6eeffefa8c2b5b9489c0262b0ecaccd6a8de6b72e2f894536f))
   - “im Sinne des Abs. 1 einschlägigen Abschluss festgestellt, wenn die Gesamtnote des” ([kaynak](https://www.fau.de/wp-json/rrze-faubox/v1/download?file=%2Fwebdav%2FL1%2FPO%2FTech%2FArtificial_Intelligence_Master%2Fkonsolidierte_Fassungen%2FFPOMScAI_20240328_idF_20260213.pdf&sig=db7d601e1cd6ce6eeffefa8c2b5b9489c0262b0ecaccd6a8de6b72e2f894536f))
 - [ ] **İngilizce** (`english`): `B2; TOEFL 80`
@@ -180,13 +185,15 @@
   - Not: Boş kalacak.
 - [ ] **DİKKAT** **Toplam AKTS** (`total_ects`): `kaynakta yok`
   - Not: Toplam AKTS yazmıyor.
-- [ ] **DİKKAT** **Alan bazlı AKTS** (`subject_ects`): `Matematik 20; Teorik bilgisayar bilimi 15; Uygulamalı bilgisayar bilimi 35`
-  - Not: 35 kaynakta yok: programlama 20 + veritabanı 5 + yazılım mühendisliği 10 toplamı. Bu gruplama benim yorumum.
+- [ ] **DİKKAT** **Alan bazlı AKTS** (`subject_ects`): `yoruma açık`
+  - Not: Sayılar açık ama kesin sınır değil: alan başına 5 AKTS'ye kadar eksik, ek dersle kapatılabiliyor. 12 AKTS'lik bitirme tezi de isteniyor.
   - “Courses on Programming and Algorithmics amounting to ≥ 20 ECTS” ([kaynak](https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/))
   - “Theoretical CS and Logic amounting to ≥ 15 ECTS” ([kaynak](https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/))
   - “Databases and Conceptual Modelling amounting to ≥ 5 ECTS” ([kaynak](https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/))
   - “Mathematics of CS (Analysis, Linear Algebra, Stochastics) amounting to ≥ 20 ECTS and” ([kaynak](https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/))
   - “Software Engineering amounting to ≥ 10 ECTS” ([kaynak](https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/))
+  - “können im Umfang von bis zu jeweils 5 ECTS-Punkten” ([kaynak](https://www.fau.de/wp-json/rrze-faubox/v1/download?file=%2Fwebdav%2FL1%2FPO%2FTech%2FArtificial_Intelligence_Master%2Fkonsolidierte_Fassungen%2FFPOMScAI_20240328_idF_20260213.pdf&sig=db7d601e1cd6ce6eeffefa8c2b5b9489c0262b0ecaccd6a8de6b72e2f894536f))
+  - “eine Bachelorarbeit oder vergleichbare wissenschaftliche Arbeit im Umfang von 12” ([kaynak](https://www.fau.de/wp-json/rrze-faubox/v1/download?file=%2Fwebdav%2FL1%2FPO%2FTech%2FArtificial_Intelligence_Master%2Fkonsolidierte_Fassungen%2FFPOMScAI_20240328_idF_20260213.pdf&sig=db7d601e1cd6ce6eeffefa8c2b5b9489c0262b0ecaccd6a8de6b72e2f894536f))
 - [ ] **AB dışı öğrenci ücreti** (`tuition_non_eu`): `4000`
   - “The tuition fees in the MSc AI program will amount to 4000€ per semester.” ([kaynak](https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/))
   - “| Artificial Intelligence* | Master of Science | Yes | 4,000 euros |” ([kaynak](https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/tuition-fees-for-students-from-non-eu-states/))
