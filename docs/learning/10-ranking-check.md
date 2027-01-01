@@ -23,9 +23,11 @@ Dosya adı verilmezse veritabanındaki onaylı değerler kullanılır.
 | | Şartı tutmayan eşleşme | Yanlış "tutuyor" | Açıkça "eksik" ya da "elendi" |
 |---|---|---|---|
 | ÖRNEK programlar | 30 | 0 | 30 |
-| Master, 8 program | 61 | 0 | 61 |
+| Master, 8 program | 61 | 0 | 59 |
 | Bachelor, 1 program | 3 | 0 | 3 |
 | Doktora, 1 program | 2 | 0 | 2 |
+
+Kalan 2 eşleşme "belirsiz": UTN sınav puanı istiyor, profilde ise yalnızca "B2" yazıyor.
 
 Bu sayılar **kuralların** doğru çalıştığını gösterir, şartların doğru çıkarıldığını değil. Kuralları, beklentileri ve şart taslağını aynı yapay zekâ yazdı; aynı yanlış anlama üçünde de olabilir. Bağımsız kontrol senin onayın. Cevap anahtarı onaylanınca ve Gemini çalışınca yeniden ölçülecek.
 

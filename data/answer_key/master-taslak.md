@@ -94,8 +94,10 @@ Web sayfalarındaki alıntılar 1 Ocak 2027'de Chrome'da canlı sayfalarda da bu
   - “at least 60 CP must not be significantly different from the acquired entry-level skills” ([kaynak](https://www.informatik.tu-darmstadt.de/studium_fb20/im_studium/studiengaenge_liste/aim_msc.en.jsp))
 - [ ] **DİKKAT** **AB dışı öğrenci ücreti** (`tuition_non_eu`): `kaynakta yok`
   - Not: Kayıtlı sayfalarda yazmıyor.
-- [ ] **Başvuru başlangıcı** (`application_start`): `01.06.`
+- [ ] **DİKKAT** **Başvuru başlangıcı** (`application_start`): `01.06.`
+  - Not: Olağan tarih. Bazı programlar 1 Mart 2027'den itibaren erken başvuru alacak, liste Şubat'ta çıkıyor. Tarih sayfasındaki 22.01.27 yaz dönemi 2027 içindir, seninle ilgisi yok.
   - “Summer term: 01.12.-15.01. | Winter term: 01.06.-15.07.” ([kaynak](https://www.informatik.tu-darmstadt.de/studium_fb20/im_studium/studiengaenge_liste/aim_msc.en.jsp))
+  - “starting March 1, 2027” ([kaynak](https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp))
 - [ ] **Son başvuru tarihi** (`application_deadline`): `15.07.`
   - “for applicants for a winter semester until July 15th of the year (cut-off deadline)” ([kaynak](https://www.informatik.tu-darmstadt.de/media/informatik/fb20_studium/formulare_und_dokumente/ordnungen/ordnungen_aiml/pruefungsordnung_aim_2023/ordnung_des_studiengangs_m_sc_artificial_intelligence_and_machine_learning_po_2023_14045082.en.pdf))
 - [ ] **DİKKAT** **uni-assist / VPD** (`uni_assist`): `doğrudan`
