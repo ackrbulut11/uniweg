@@ -53,7 +53,9 @@ Doldurulacak alanlar:
 
 ## Bilinen sınırlar
 
-- Gemini ile henüz çalıştırılmadı. Sonuç ancak anahtar girilince görülecek.
+- **İlk ölçüm (2 Ocak 2027):** 70 şartın 51'i anahtarla aynı, 7 programda. Frankfurt, Google'ın 503 hatası yüzünden okunamadı. Ölçüm veritabanının kopyasında yapıldı, uygulamadaki değerler değişmedi.
+- **En tehlikeli hata:** Kaynak "İngilizce veya Almanca" derken model iki dile de "şart değil" yazdı (iki Würzburg programı, 4 değer). Onaysız değer karar veremediği için kimse yanlış "tutuyor" görmez, ama düzeltilmesi gerekiyor.
+- **Diğer hatalar:** 5 değer doğru ama gereksiz yere "yoruma açık", 4 belge listesi farklı, 6 tanesi eksik ya da reddedilmiş.
 - `gemini-3.8-flash` `temperature` ayarını yok sayıyor. Aynı sayfa iki çalıştırmada farklı cevap verebilir.
 - Sayıyı yazıyla veren cümle ("zwölf ECTS") reddedilir. Böyle bir değeri onay ekranından elle girersin.
 

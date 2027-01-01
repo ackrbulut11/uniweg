@@ -38,7 +38,7 @@ Kaynaklar farklı söylüyor olabilir:
 
 - Sayı kontrolü cümlenin **anlamını** kontrol etmez. Kaynakta "180 ECTS" varken model "180 AKTS gerekmez" derse yakalanmaz. Bunu B8'deki faithfulness ölçümü gösterecek.
 - Çelişki kontrolü altı konuya bakar: ücret, başvuru tarihleri, not, İngilizce, Almanca, toplam AKTS. Konunun adını söylemeyen cümleyi kaçırır. Her farklı sayıda uyarmak yerine bunu seçtik; yoksa uyarılar okunmaz hale gelir.
-- Gemini ile henüz denenmedi, çünkü API anahtarı yok. Testler sabit cevap veren sahte modelle çalışıyor.
+- Cevapların kalitesi Gemini ile henüz ölçülmedi. Testler sabit cevap veren sahte modelle çalışıyor.
 
 ## LangChain'in payı
 
