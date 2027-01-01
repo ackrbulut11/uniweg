@@ -8,6 +8,7 @@ from app import queries
 from app.api.dependencies import Db, require_local
 from app.domain.notation import HINTS
 from app.domain.ranking import value_text
+from app.domain.rules import Quote
 from app.requirements import RejectedValue, correct_requirement, to_requirement
 
 router = APIRouter(prefix="/review", dependencies=[Depends(require_local)])
@@ -25,6 +26,7 @@ class ReviewItem(BaseModel):
     value_text: str
     quote: str | None
     url: str | None
+    more_evidence: list[Quote]
     checked_at: date
     note: str | None
     alternatives: list[str]  # labels of the other members of the OR group
@@ -38,6 +40,7 @@ class Decision(BaseModel):
 class Correction(BaseModel):
     value: str
     quote: str | None = None
+    separate: bool = False  # not an alternative to another requirement
 
 
 @router.get("")
@@ -78,6 +81,8 @@ def decide(requirement_id: int, decision: Decision, conn: Db) -> None:
 @router.post("/{program_id}/{field}/correction", status_code=204)
 def correct(program_id: str, field: str, correction: Correction, conn: Db) -> None:
     try:
-        correct_requirement(conn, program_id, field, correction.value, correction.quote)
+        correct_requirement(
+            conn, program_id, field, correction.value, correction.quote, correction.separate
+        )
     except RejectedValue as error:
         raise HTTPException(422, str(error)) from error

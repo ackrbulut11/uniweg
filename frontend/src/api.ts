@@ -20,10 +20,14 @@ export interface Catalog {
   }[];
 }
 
-export interface Evidence {
+export interface Quote {
   quote: string;
   url: string;
+}
+
+export interface Evidence extends Quote {
   checked_at: string;
+  more: Quote[];
 }
 
 export interface Check {
@@ -105,6 +109,7 @@ export interface ReviewItem {
   value_text: string;
   quote: string | null;
   url: string | null;
+  more_evidence: Quote[];
   checked_at: string;
   note: string | null;
   alternatives: string[];
@@ -175,6 +180,6 @@ export const api = {
   review: () => request<ReviewItem[]>("/review"),
   decide: (id: number, review_status: ReviewStatus) =>
     request<void>(`/review/${id}`, { review_status }),
-  correct: (item: ReviewItem, value: string, quote: string) =>
-    request<void>(`/review/${item.program_id}/${item.field}/correction`, { value, quote }),
+  correct: (item: ReviewItem, value: string, quote: string, separate: boolean) =>
+    request<void>(`/review/${item.program_id}/${item.field}/correction`, { value, quote, separate }),
 };

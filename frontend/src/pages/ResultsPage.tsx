@@ -153,11 +153,9 @@ function ProgramDetail({ program }: { program: ProgramResult }) {
             {check.evidence && (
               <details>
                 <summary>Kaynağı göster</summary>
-                <Source
-                  quote={check.evidence.quote}
-                  url={check.evidence.url}
-                  date={check.evidence.checked_at}
-                />
+                {[check.evidence, ...check.evidence.more].map(({ quote, url }) => (
+                  <Source key={quote} quote={quote} url={url} date={check.evidence!.checked_at} />
+                ))}
               </details>
             )}
           </li>

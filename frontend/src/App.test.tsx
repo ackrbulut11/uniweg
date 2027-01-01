@@ -25,7 +25,12 @@ const program: ProgramResult = {
       note: "Ek dersle tamamlanabilir.",
       review_status: "pending",
       alternative_group: null,
-      evidence: { quote: "180 ECTS", url: "https://example.org/x", checked_at: "2027-01-01" },
+      evidence: {
+        quote: "180 ECTS",
+        url: "https://example.org/x",
+        checked_at: "2027-01-01",
+        more: [{ quote: "mind. 6 Semester", url: "https://example.org/y" }],
+      },
     },
   ],
 };
@@ -42,6 +47,7 @@ const item: ReviewItem = {
   value_text: "DSH-2",
   quote: "DSH-2",
   url: "https://example.org/x",
+  more_evidence: [],
   checked_at: "2027-01-01",
   note: null,
   alternatives: ["İngilizce"],
@@ -75,10 +81,11 @@ test("results show the status in words, the estimate and the evidence", async ()
   expect(main.getByText("ÖRNEK")).toBeTruthy();
   expect(main.getByText(/Son kararı üniversite verir/)).toBeTruthy();
   expect(main.getByText("“180 ECTS”")).toBeTruthy();
+  expect(main.getByText("“mind. 6 Semester”")).toBeTruthy();
   expect(main.getByRole("link", { name: "example.org/x" }).getAttribute("href")).toBe(
     "https://example.org/x",
   );
-  expect(main.getByText(/Kontrol tarihi: 1 Ocak 2027/)).toBeTruthy();
+  expect(main.getAllByText(/Kontrol tarihi: 1 Ocak 2027/)).toHaveLength(2);
   expect(main.getByText("Not: Ek dersle tamamlanabilir.")).toBeTruthy();
 });
 
@@ -229,7 +236,7 @@ test("a wrong value can be corrected with a new quote", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Kaydet ve onayla" }));
   expect(sent).toContainEqual([
     "/api/review/p/german/correction",
-    { value: "DSH-3", quote: "Niveau DSH-3" },
+    { value: "DSH-3", quote: "Niveau DSH-3", separate: false },
   ]);
   // The list is loaded again, because the corrected value is a new record.
   expect(sent.filter(([url]) => url === "/api/review")).toHaveLength(2);

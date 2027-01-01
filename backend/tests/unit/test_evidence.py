@@ -58,6 +58,9 @@ def dated(day, **extra):
             dated("2027-01-23", year_stated=False),
             "23.1.-15.3. (WS)/ end of Aug.-31.10. (SS)",
         ),
+        ("deadline", dated("2027-07-15"), "1. bis 15. Juli 2027"),
+        ("deadline", dated("2027-07-15"), "by 15th of July 2027"),
+        ("deadline", dated("2027-07-15"), "Wintersemester 2026/27, bis 15.07."),
         ("deadline", {"type": "rolling"}, "jederzeit"),
         ("early_application", {"allowed": True, "min_ects": 150}, "mindestens 150 ECTS"),
     ],
@@ -99,10 +102,16 @@ def test_value_that_is_in_the_quote(kind, value, quote):
             "TestDaF mindestens TDN 4",
             ["3"],
         ),
-        ("deadline", dated("2027-07-15"), "bis zum 15. Mai 2027", ["Temmuz"]),
+        ("deadline", dated("2027-07-15"), "bis zum 15. Mai 2027", ["15 Temmuz"]),
         ("deadline", dated("2027-07-15"), "bis zum 15. Juli", ["2027"]),
-        ("deadline", dated("2027-07-15", year_stated=False), "15. Mai, Abschnitt 7", ["Temmuz"]),
-        ("deadline", dated("2027-07-15"), "bis Juli 2027", ["15"]),
+        ("deadline", dated("2027-07-15", year_stated=False), "15. Mai, Abschnitt 7", ["15 Temmuz"]),
+        ("deadline", dated("2027-07-15"), "bis Juli 2027", ["15 Temmuz"]),
+        # The day of one date and the month of another are not a date of the source.
+        ("deadline", dated("2027-06-15"), "01.06.2027 - 15.07.2027", ["15 Haziran"]),
+        ("deadline", dated("2027-04-01"), "March 1 through April 30, 2027", ["1 Nisan"]),
+        ("deadline", dated("2027-07-27"), "bis 27. Juli", ["2027"]),
+        # 1.500 is money in the thousands, never one and a half.
+        ("tuition", {"charged": True, "eur_per_semester": "1.5"}, "1.500 €", ["1,5"]),
     ],
 )
 def test_value_that_is_not_in_the_quote(kind, value, quote, expected):

@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { api, type Answer } from "../api";
-import { ExampleTag, Page, Source, Warning } from "../ui";
+import { ExampleTag, Page, showDetail, Source, Warning } from "../ui";
 
 const EXAMPLE_QUESTIONS = [
   "UTN AI & Robotics için IELTS en az kaç olmalı?",
@@ -22,6 +22,7 @@ export function AskPage() {
     setError(null);
     setAnswer(null);
     setAsked(question);
+    showDetail();
     try {
       setAnswer(await api.ask(question));
     } catch (e) {

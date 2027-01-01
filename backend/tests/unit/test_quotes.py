@@ -50,3 +50,12 @@ def test_sentence_number_of_a_regulation_may_stand_right_before_the_quote():
     assert not quote_in_source("kenntnisse sind", source)
     assert not quote_in_source("5 ECTS", "mindestens 15 ECTS")
     assert not quote_in_source("5 oder besser", "Note 2,5 oder besser")
+
+
+@pytest.mark.parametrize("quote", ["der Note 2,", "Gebühr 1."])
+def test_quote_must_not_end_inside_a_number(quote):
+    assert not quote_in_source(quote, "der Note 2,5 oder besser, Gebühr 1.500 €")
+
+
+def test_quote_may_end_with_the_full_stop_of_a_date():
+    assert quote_in_source("bis zum 15.07.", "bis zum 15.07. möglich")

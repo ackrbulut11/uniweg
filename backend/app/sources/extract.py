@@ -15,6 +15,7 @@ from psycopg import Connection
 from psycopg.rows import dict_row
 
 from app import queries
+from app.requirements import withdraw_outdated
 from app.settings import get_settings
 from app.sources.fetch import RAW_DIR
 from app.sources.html_text import html_to_text
@@ -84,6 +85,8 @@ def main() -> None:
                 print(f"         {line[:160]}")
             if len(result.diff) > MAX_DIFF_LINES:
                 print(f"         ... {len(result.diff) - MAX_DIFF_LINES} satır daha")
+        for name in withdraw_outdated(conn):
+            print(f"{name}: alıntı sayfada artık yok, onay kaldırıldı. Yeniden kontrol et.")
 
 
 if __name__ == "__main__":

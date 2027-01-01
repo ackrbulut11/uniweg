@@ -309,7 +309,7 @@ frankfurt-informatik:
   # Diploma çıkmadan başvuru. Örnek: evet | evet 140 (en az AKTS) | hayır
   # https://www.uni-frankfurt.de/de/studium/studiengaenge/informatik-master/bewerbung-zulassung
   # https://www.uni-frankfurt.de/143118241/Informatik__MSc__nichtamtliche_Lesefassung.pdf
-  early_application: evet
+  early_application: yoruma açık
 
 # ======================================================================
 # Artificial Intelligence (M.Sc.), FAU Erlangen-Nürnberg

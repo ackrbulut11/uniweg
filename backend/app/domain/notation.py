@@ -135,6 +135,8 @@ def _subject_ects(text, _target):
 
 def _tuition(text, _target):
     fixed = _choice(text, {"ücretsiz": {"charged": False}, "ücretli": {"charged": True}})
+    if re.fullmatch(r"\d{1,3}[.,]\d{3}", plain(text)):  # 1.500 is how Turkish writes 1500
+        text = re.sub(r"[.,]", "", text)
     return fixed or {"charged": True, "eur_per_semester": _decimal(text)}
 
 

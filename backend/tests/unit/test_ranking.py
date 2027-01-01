@@ -152,3 +152,12 @@ def test_deadline_without_a_year_in_the_source_is_an_estimate():
 def test_note_of_a_requirement_is_passed_on():
     [result] = run(master(total_ects=240), program(ects(180, note="Ek dersle tamamlanabilir.")))
     assert result.checks[0].note == "Ek dersle tamamlanabilir."
+
+
+def test_a_language_that_is_not_needed_does_not_replace_the_other_one():
+    no_english = requirement(
+        "english", "language", {"required": False}, alternative_group="language"
+    )
+    german = language("german", GERMAN, alternative_group="language")
+    [result] = run(master(), program(no_english, german))
+    assert [c.status for c in result.checks] == ["met", "missing"]

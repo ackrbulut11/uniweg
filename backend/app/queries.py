@@ -177,6 +177,7 @@ def insert_requirement(
     value: dict | None,
     quote: str | None,
     source_version_id: int | None,
+    more_evidence: list[dict],
     checked_at: date,
     ambiguous: bool,
     note: str | None,
@@ -186,9 +187,9 @@ def insert_requirement(
 ) -> int:
     row = conn.execute(
         """INSERT INTO requirements
-               (program_id, field, value, quote, source_version_id, checked_at,
+               (program_id, field, value, quote, source_version_id, more_evidence, checked_at,
                 ambiguous, note, alternative_group, origin, superseded_at)
-           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, CASE WHEN %s THEN now() END)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, CASE WHEN %s THEN now() END)
            RETURNING requirement_id""",
         (
             program_id,
@@ -196,6 +197,7 @@ def insert_requirement(
             None if value is None else Jsonb(value),
             quote,
             source_version_id,
+            Jsonb(more_evidence),
             checked_at,
             ambiguous,
             note,
@@ -208,16 +210,11 @@ def insert_requirement(
 
 
 def get_current_requirement(conn: Connection, program_id: str, field: str) -> dict | None:
-    """With the text its source has now, which may differ from the one it was read from."""
     return conn.execute(
-        """SELECT r.requirement_id, r.value, r.quote, r.ambiguous, r.review_status,
-                  r.alternative_group, coalesce(now_used.content, '') AS current_content
-           FROM requirements r
-           LEFT JOIN source_versions v USING (source_version_id)
-           LEFT JOIN sources s ON s.source_id = v.source_id AND s.active
-           LEFT JOIN source_versions now_used
-               ON now_used.source_version_id = s.current_version_id
-           WHERE r.program_id = %s AND r.field = %s AND r.superseded_at IS NULL""",
+        """SELECT requirement_id, value, quote, more_evidence, ambiguous, review_status,
+                  alternative_group
+           FROM requirements
+           WHERE program_id = %s AND field = %s AND superseded_at IS NULL""",
         (program_id, field),
     ).fetchone()
 
@@ -312,6 +309,7 @@ def list_shown_programs(conn: Connection, degree_level: str) -> list[dict]:
 def list_current_requirements(conn: Connection, degree_level: str | None = None) -> list[dict]:
     return conn.execute(
         """SELECT r.requirement_id, r.program_id, r.field, r.value, r.quote, r.checked_at,
+                  r.more_evidence,
                   r.ambiguous, r.note, r.alternative_group, r.review_status,
                   s.url
            FROM requirements r

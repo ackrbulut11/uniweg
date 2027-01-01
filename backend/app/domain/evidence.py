@@ -26,6 +26,21 @@ MONTH_NAMES = [
 
 _NUMBER = r"\d+(?:[.,]\d+)*"
 
+_MONTHS_BY_NAME = {
+    name: month
+    for month, names in enumerate(MONTH_NAMES, start=1)
+    for name in (*names, text.MONTHS[month - 1].lower())
+}
+_MONTH = rf"({'|'.join(sorted(_MONTHS_BY_NAME, key=len, reverse=True))})\b"
+_DAY = r"(?<![\d.,])(\d{1,2})"
+_DAY_MONTH = re.compile(  # "15. Juli", "15th of July", and both days of "1. bis 15. Juli"
+    rf"(?:{_DAY}\.?\s*(?:-|–|bis|to|and|und)\s*)?{_DAY}(?:\.|st|nd|rd|th)?\s*(?:of\s+)?{_MONTH}", re.I
+)
+_MONTH_DAY = re.compile(  # "July 15", but not the 15 of "1. Mai 15. Juli"
+    rf"\b{_MONTH}\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?(?![\d]|\.\s?\w)", re.I
+)
+_FIGURES = re.compile(r"(?<![\d.,])(\d{1,2})\.\s?(\d{1,2})(?:\.|(?!\d))")
+
 
 def missing_from_quote(value, quote: str) -> list[str]:
     """The parts of the value that the quote does not contain. Empty means it fits."""
@@ -63,31 +78,41 @@ def _claimed_numbers(value) -> list:
 
 
 def numbers_in(quote: str) -> set[Decimal]:
-    """Every reading of the numbers in a text: 4.000 is four, and four thousand."""
+    """The numbers in a text. 4.000 and 4,000 are four thousand, 2.5 and 2,5 are two and a half."""
     found = set()
     for token in re.findall(_NUMBER, quote):
         parts = re.split(r"[.,]", token)
-        if len(parts) <= 2:
-            found.add(Decimal(".".join(parts)))
         if len(parts) > 1 and all(len(part) == 3 for part in parts[1:]):
-            found.add(Decimal("".join(parts)))  # 4.000 and 4,000 are four thousand
+            found.add(Decimal("".join(parts)))
+        elif len(parts) <= 2:
+            found.add(Decimal(".".join(parts)))
     return found
 
 
+def dates_in(quote: str) -> set[tuple[int, int]]:
+    """(day, month) of every date in a text, in figures or words."""
+    found = {(int(day), int(month)) for day, month in _FIGURES.findall(quote)}
+    lower = quote.replace("İ", "i").lower()
+    for first, day, name in _DAY_MONTH.findall(lower):
+        found |= {(int(d), _MONTHS_BY_NAME[name]) for d in (first, day) if d}
+    found |= {(int(day), _MONTHS_BY_NAME[name]) for name, day in _MONTH_DAY.findall(lower)}
+    return found
+
+
+def years_in(quote: str) -> set[int]:
+    """Two digits are a year only in "2026/27" and "15.07.27"."""
+    short = re.findall(r"20\d\d\s?/\s?(\d\d)(?!\d)|\d\.\d{1,2}\.(\d\d)(?!\d)", quote)
+    years = {int(year) for year in re.findall(r"(?<!\d)20\d\d(?!\d)", quote)}
+    return years | {2000 + int(a or b) for a, b in short}
+
+
 def _missing_dates(value: DateValue, quote: str) -> list[str]:
-    numbers = {int(n) for n in re.findall(r"\d+", quote)}
-    words = set(re.findall(r"[^\W\d_]+", quote.lower()))
-    names_a_month = any(words.intersection(names) for names in MONTH_NAMES)
+    dates, years = dates_in(quote), years_in(quote)
     missing = []
     for entry in value.entries:
         day, month, year = entry.date.day, entry.date.month, entry.date.year
-        if day not in numbers:
-            missing.append(str(day))
-        in_words = bool(words.intersection(MONTH_NAMES[month - 1]))
-        # A table row may write one date as "23.1." and the next as "31 Aug".
-        in_figures = re.search(rf"(?<!\d)0?{day}\.\s?0?{month}(?!\d)", quote)
-        if not (in_figures or (in_words if names_a_month else month in numbers)):
-            missing.append(text.MONTHS[month - 1])
-        if value.year_stated and not {year, year % 100} & numbers:
+        if (day, month) not in dates:
+            missing.append(f"{day} {text.MONTHS[month - 1]}")
+        if value.year_stated and year not in years:
             missing.append(str(year))
     return list(dict.fromkeys(missing))

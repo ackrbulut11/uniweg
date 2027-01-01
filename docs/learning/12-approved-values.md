@@ -2,7 +2,7 @@
 
 ## Ne yapıldı
 
-8 master, 1 bachelor ve 1 doktora programının 97 şartı ve 2 ek sınav bilgisi, alıntısı ve linkiyle sonuç sayfasında görünüyor. Gemini hiç çalışmadı; değerler cevap anahtarından geldi.
+8 master, 1 bachelor ve 1 doktora programının 97 şartı ve 4 ek sınav bilgisi, alıntısı ve linkiyle sonuç sayfasında görünüyor. Gemini hiç çalışmadı; değerler cevap anahtarından geldi.
 
 Yol: `<derece>.yaml` (değer) + `<derece>-evidence.yaml` (alıntı ve not) → `app.approved` → veritabanı.
 

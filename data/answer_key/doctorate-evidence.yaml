@@ -5,11 +5,13 @@ saarbruecken-cs-doctorate:
   min_grade:
     quote:
     - you should refrain from applying if you do not belong to the top 10% or so of your class
-    note: 'Sayı yazmıyor: “çok iyi” not ve sınıfının yaklaşık ilk %10''unda olmak isteniyor.'
+    note: Okul, sınıfının yaklaşık ilk %10'unda olmanı bekliyor. Yalnızca lisansın varsa yönetmelik 1,5
+      veya daha iyi not istiyor, komisyon istisna yapabilir.
   supervisor:
     quote:
     - The preparatory phase prepares you for the dissertation research phase and helps you to find an
       advisor
+    note: Fakültenin doktora listesine girerken en az bir danışmanın yazılı kabulü gerekiyor.
   research_proposal:
     quote:
     - a brief statement explaining your motivation for pursuing a doctorate in computer science at Saarland
@@ -18,6 +20,8 @@ saarbruecken-cs-doctorate:
   application_route:
     quote:
     - Applications must be submitted via our Online Application Platform (new).
+    note: Referans mektuplarını hocalar kurumsal e-posta adresinden kendileri gönderiyor. Not dökümü eksikse
+      başvuru doğrudan reddediliyor.
   funding:
     quote:
     - a scholarship amounting to 992 euros monthly for up to 18 months
@@ -25,7 +29,8 @@ saarbruecken-cs-doctorate:
   english:
     quote:
     - must provide a proof of advanced proficiency in English (level C1 of the Common European Framework
-    note: SSS sayfası, sınav belgesi olmadan kişisel değerlendirmeyi de kabul ediyor.
+    note: Başvuru sayfası herkesten C1 belgesi istiyor. SSS'ye göre belgen yoksa kişisel değerlendirme
+      yazabilirsin, okul ikna olmazsa sınav belgesi gerekir.
   german:
     quote:
     - No, German language skills are not required since the entire program is in English.

@@ -118,3 +118,14 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 - **30 günden eski kaynakta** "tekrar kontrol et" yazar. Değerin durumu değişmez, yalnızca uyarır.
 - **Kassel (bachelor) ve Saarbrücken (doktora) öneri.** Beğenmezsen `data/sources.csv` satırları ve `config/search.yaml` girişi silinir.
 - **Kassel için "C2" yazılmadı.** Sayfada C2 yalnızca Goethe için geçerli; yazılsaydı telc C1 Hochschule belgesi olan birine yanlışlıkla "eksik" denirdi.
+- **Frankfurt'ta diploma çıkmadan başvuru "yoruma açık".** AKTS'nin %80'i ve kayıtlı bir bitirme tezi isteniyor. "Evet" yazınca uygulama "tutuyor" diyordu.
+
+## Denetimden sonra (1 Ocak 2027)
+
+- **Alıntısı kaynaktan kaybolan değerin onayı düşer** ve tekrar "kontrol edilmedi" görünür.
+- **Bir değerin birden çok alıntısı olabilir.** Her biri ayrı kontrol edilir.
+- **Onay sayfasında "tek başına zorunlu" kutusu var.** Dil şartının yerine öteki dil geçmiyorsa işaretlenir.
+- Ayrıntı: `docs/learning/13-review-and-audit.md`.
+- **Üniversite seçildikten sonra üniversite ve program adı aranmaz.** Hit@5 21/32'den 26/32'ye çıktı; %90 hedefi tutmadı. İki soruluk sözlük eklemesi alınmadı, çünkü soruya bakılarak yazılmıştı.
+- **Yarım kalan LLM cevabı hata sayılır**, kaydedilmez.
+- **İsteğe bağlı alan** ("Programın durumu"), yokluğu onaylanınca listeden kalkar.

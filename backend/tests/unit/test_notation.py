@@ -52,6 +52,7 @@ TARGET = "2027-winter"
         ("tuition", "ücretsiz", {"charged": False}),
         ("tuition", "ücretli", {"charged": True}),
         ("tuition", "1500", {"charged": True, "eur_per_semester": "1500"}),
+        ("tuition", "1.500", {"charged": True, "eur_per_semester": "1500"}),
         ("deadline", "sürekli", {"type": "rolling"}),
         (
             "deadline",

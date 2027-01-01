@@ -30,10 +30,14 @@ SEVERITY = {
 }
 
 
-class Evidence(BaseModel):
+class Quote(BaseModel):
     quote: str
     url: str
+
+
+class Evidence(Quote):
     checked_at: date
+    more: list[Quote] = []  # a few values need a second sentence
 
 
 class Requirement(BaseModel):

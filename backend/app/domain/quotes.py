@@ -32,4 +32,6 @@ def quote_in_source(quote: str, source: str) -> bool:
         pattern = r"(?<![^\W\d_²³¹⁰⁴-⁹])" + pattern
     if needle[-1].isalnum():
         pattern += r"(?!\w)(?![.,]\d)"
+    elif re.search(r"\d[.,]$", needle):
+        pattern += r"(?!\d)"  # "Note 2," is not a quote of "Note 2,5"
     return re.search(pattern, normalize(source)) is not None

@@ -5,9 +5,10 @@ kassel-informatik-bachelor:
   school_diploma:
     quote:
     - Ihr Abschluss muss lediglich mit einer deutschen Qualifikation vergleichbar sein
-    note: Türkiye'ye özel bir kural yazmıyor, kaynak anabin'e yönlendiriyor.
+    note: Türkiye'ye özel kural yazmıyor, kaynak anabin'e yönlendiriyor. Kassel'in kendi Studienkolleg'i
+      yok, başka üniversiteninkine başvuruluyor.
   entrance_exam:
-    note: YKS hakkında bir şey yazmıyor.
+    note: YKS hakkında bir şey yazmıyor. Kaynak, uni-assist'in ülke notlarına bakmanı söylüyor.
   admission_limit:
     quote:
     - 'Zulassungsbeschränkung (NC): Nein'
@@ -15,7 +16,8 @@ kassel-informatik-bachelor:
     quote:
     - Für die Aufnahme des Studiums ist die DSH-2 erforderlich.
     - 'TestDaf: Niveau 4 in allen Teilprüfungen'
-    note: TestDaF'ta her bölümden 4 gerekiyor. Goethe C2 ve telc C1 Hochschule da geçerli.
+    note: TestDaF'ta her bölümden 4 gerekiyor, Goethe C2 ve telc C1 Hochschule da geçerli. B1 ve 600 ders
+      saatin varsa koşullu kabulle DSH hazırlık kursuna başvurabilirsin.
   tuition_non_eu:
     note: Dönem katkı payı var. Öğrenim ücreti olmadığını açıkça yazan resmi sayfa bulunamadı.
   application_start:

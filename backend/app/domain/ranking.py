@@ -83,7 +83,9 @@ def _apply_alternatives(
     """
     groups: dict[str, list[Requirement]] = {}
     for req in requirements:
-        if req.alternative_group and req.review_status == "approved":
+        # A language that is not needed cannot stand in for one that is.
+        needed = getattr(req.value, "required", True)
+        if req.alternative_group and req.review_status == "approved" and needed:
             groups.setdefault(req.alternative_group, []).append(req)
 
     result = dict(outcomes)

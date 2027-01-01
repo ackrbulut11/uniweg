@@ -4,14 +4,17 @@ import { ExampleTag, Page, REVIEW_LABELS, Row, showDetail, Source } from "../ui"
 
 function Correction({ item, onSaved }: { item: ReviewItem; onSaved: () => Promise<void> }) {
   const [value, setValue] = useState("");
-  const [quote, setQuote] = useState(item.quote ?? "");
+  const [quote, setQuote] = useState(
+    [item.quote, ...item.more_evidence.map((more) => more.quote)].filter(Boolean).join("\n\n"),
+  );
+  const [separate, setSeparate] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function save(event: FormEvent) {
     event.preventDefault();
     setError(null);
     try {
-      await api.correct(item, value, quote);
+      await api.correct(item, value, quote, separate);
       await onSaved();
     } catch (e) {
       setError((e as Error).message);
@@ -30,8 +33,18 @@ function Correction({ item, onSaved }: { item: ReviewItem; onSaved: () => Promis
         <label className="field">
           <span>Alıntı</span>
           <textarea rows={4} value={quote} onChange={(e) => setQuote(e.target.value)} />
-          <small>Kaynaktan harfi harfine. “kaynakta yok” yazdıysan boş kalabilir.</small>
+          <small>Kaynaktan harfi harfine. İki alıntı gerekiyorsa araya boş satır koy. “kaynakta yok” yazdıysan boş kalabilir.</small>
         </label>
+        {item.alternatives.length > 0 && (
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={separate}
+              onChange={(e) => setSeparate(e.target.checked)}
+            />
+            Bu şart tek başına zorunlu, yerine başkası geçmez
+          </label>
+        )}
         {error && <p role="alert">{error}</p>}
         <button className="button">Kaydet ve onayla</button>
       </form>
@@ -146,7 +159,9 @@ export function ReviewPage() {
           )}
           {selected.note && <p>{selected.note}</p>}
           {selected.quote && selected.url ? (
-            <Source quote={selected.quote} url={selected.url} date={selected.checked_at} />
+            [{ quote: selected.quote, url: selected.url }, ...selected.more_evidence].map((proof) => (
+              <Source key={proof.quote} {...proof} date={selected.checked_at} />
+            ))
           ) : (
             selected.value_text === "Kaynakta yok" && <p>Bu şart için kaynakta bir ifade bulunmadı. Onaylarsan “kaynakta yok” kesinleşir.</p>
           )}

@@ -6,7 +6,7 @@ cannot be compared. Numbers, dates and language levels can.
 
 import re
 
-from app.domain.evidence import MONTH_NAMES, numbers_in
+from app.domain.evidence import MONTH_NAMES, dates_in, numbers_in, years_in
 from app.domain.text import MONTHS
 
 _DATE = re.compile(r"(?<![\d.,])(\d{1,2})\.(\d{1,2})\.(\d{4})?(?!\d)")
@@ -44,16 +44,14 @@ def unsupported(claim: str, source: str) -> list[str]:
         return bool(words & names) or any(month == m for _, m in dates)
 
     def has_number(token: str) -> bool:
-        readings = numbers_in(token)
         # 2027 is also in "2026/27".
-        readings |= {n % 100 for n in readings if 2000 <= n < 2100}
-        return bool(readings & numbers)
+        return bool(numbers_in(token) & (numbers | years_in(source)))
 
+    source_dates = dates_in(source)
     missing = []
     for found in _DATE.finditer(claim):
         day, month, year = int(found[1]), int(found[2]), found[3]
-        in_source = 1 <= month <= 12 and day in numbers and has_month(month)
-        if not in_source or (year and not has_number(year)):
+        if (day, month) not in source_dates or (year and not has_number(year)):
             missing.append(found[0])
     rest = _DATE.sub(" ", claim)
     levels = set(_LEVEL.findall(source))
@@ -63,4 +61,9 @@ def unsupported(claim: str, source: str) -> list[str]:
     for month, name in enumerate(MONTHS, start=1):
         if re.search(rf"\d\s+{name}\b|\b{name}\s+\d", rest) and not has_month(month):
             missing.append(name)
+    for day, month in sorted(dates_in(rest) - source_dates):
+        date = f"{day} {MONTHS[month - 1]}"
+        # Said once is enough: the day or the month alone may be missing already.
+        if not {str(day), MONTHS[month - 1]} & set(missing):
+            missing.append(date)
     return list(dict.fromkeys(missing))

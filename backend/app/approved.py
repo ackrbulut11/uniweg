@@ -5,7 +5,8 @@
 The values come from data/answer_key/<degree>.yaml, their quotes and notes from
 data/answer_key/<degree>-evidence.yaml. Each value passes the same quote check as the
 ones a model extracts. A value that is already approved in the app is left alone; only
-its note is brought up to date, as long as the key has the same value.
+its note is brought up to date, as long as the key has the same value. A value that
+was rejected in the app is not approved again.
 """
 
 import sys
@@ -17,11 +18,9 @@ from psycopg.rows import dict_row
 
 from app import queries
 from app.catalog import load_catalog
-from app.domain.evidence import missing_from_quote
 from app.domain.notation import NotationError, read
-from app.domain.quotes import quote_in_source
 from app.evaluation.answer_key import ANSWER_KEY_DIR, AnswerKeyError, Expected, read_answer_key
-from app.requirements import RejectedValue, record_requirement
+from app.requirements import RejectedValue, prove, prove_absent, record_requirement
 from app.settings import get_settings
 
 
@@ -46,6 +45,12 @@ def load_approved(
                     if note and _same_value(current, answer):
                         queries.set_note(conn, current["requirement_id"], note)
                     continue
+                if (
+                    current
+                    and current["review_status"] == "rejected"
+                    and _same_value(current, answer)
+                ):
+                    continue  # a person said no to exactly this value
                 _store(conn, program_id, field, answer, given.get(field) or {}, texts)
                 stored.append(f"{program_id}/{field}")
     return stored
@@ -82,25 +87,19 @@ def _own_value(program_id: str, field: str, given: dict) -> Expected:
 def _store(
     conn: Connection, program_id: str, field: str, answer: Expected, given: dict, texts: list[dict]
 ) -> None:
-    quotes = [] if answer.state == "absent" else given.get("quote") or []
-    sources = [
-        next((t for t in texts if quote_in_source(quote, t["content"])), None) for quote in quotes
-    ]
-    if None in sources or (not quotes and answer.state != "absent"):
-        raise RejectedValue(f"{program_id}/{field}: alıntı kaynakta yok")
-    # A few values need two pages, for example the level on one and the score on the other.
-    missing = answer.value and missing_from_quote(answer.value, "\n".join(quotes))
-    if missing:
-        raise RejectedValue(f"{program_id}/{field}: alıntıda geçmiyor: {', '.join(missing)}")
-    source = sources[0] if sources else None
+    try:
+        if answer.state == "absent":
+            proof = prove_absent(texts)
+        else:
+            proof = prove(answer.value, given.get("quote") or [], texts)
+    except RejectedValue as error:
+        raise RejectedValue(f"{program_id}/{field}: {error}") from error
     requirement_id = record_requirement(
         conn,
         program_id=program_id,
         field=field,
         value=answer.value and answer.value.model_dump(mode="json"),
-        quote=quotes[0] if quotes else None,
-        source_version_id=source and source["source_version_id"],
-        checked_at=source["checked_at"] if source else min(t["checked_at"] for t in texts),
+        **proof,
         ambiguous=answer.state == "ambiguous",
         note=given.get("note"),
         alternative_group="language" if answer.has_alternative else None,

@@ -2,9 +2,11 @@
 returns a prepared answer, so these tests show what happens around the model."""
 
 import hashlib
+import json
 import re
 
 import pytest
+from langchain_core.messages import AIMessage
 from langchain_core.runnables import RunnableLambda
 
 from app import queries
@@ -12,6 +14,7 @@ from app.domain.notation import parse
 from app.evaluation.answer_key import Expected
 from app.evaluation.extraction import compare
 from app.extraction.run import extract_program
+from app.rag.llm import UnusableReply
 from app.requirements import correct_requirement, load_programs
 from app.sources.fetch import sync_sources
 from app.sources.source_list import Source
@@ -28,13 +31,16 @@ FEES = "# Costs\n\nThere are no tuition fees at Uni A."
 class FakeModel:
     """Takes the place of the chat model. The schema still validates the answer."""
 
-    def __init__(self, **answers):
-        self.answers, self.prompt = answers, None
+    def __init__(self, finish="stop", **answers):
+        self.finish, self.answers, self.prompt = finish, answers, None
 
     def with_structured_output(self, schema, **_kwargs):
         def reply(prompt):
             self.prompt = prompt.to_string()
-            return schema.model_validate(self.answers)
+            metadata = {"normalized_finish_reason": self.finish}
+            raw = AIMessage(json.dumps(self.answers), response_metadata=metadata)
+            parsed = schema.model_validate(self.answers)
+            return {"raw": raw, "parsed": parsed, "parsing_error": None}
 
         return RunnableLambda(reply)
 
@@ -43,6 +49,7 @@ def found(quote, source=1, **data):
     return {"found": True, "source": source, "quote": quote} | data
 
 
+NOT_FOUND = {"found": False}
 ECTS = found("Bachelor mit 180 ECTS-Punkten", min_ects=180)
 
 
@@ -124,10 +131,41 @@ def test_unproven_value_is_rejected_and_never_shown_as_a_value(setup, answer, re
 
 
 def test_field_that_was_not_found_is_stored_as_absent(setup):
-    results = setup.extract()
+    results = setup.extract(german=NOT_FOUND, availability=NOT_FOUND)
     assert results["german"].outcome == "absent"
     assert setup.stored("german").review_status == "pending"
     assert "availability" not in results  # optional fields are not mentioned
+
+
+def test_field_the_model_did_not_answer_is_not_absent(setup):
+    setup.extract(total_ects=ECTS)
+    results = setup.extract()
+    assert (results["total_ects"].outcome, results["total_ects"].note) == (
+        "unanswered",
+        "model cevap vermedi",
+    )
+    assert setup.stored("total_ects").value.min_ects == 180  # the old value stays
+    assert setup.stored("german").review_status == "absent"  # nothing was stored
+
+
+@pytest.mark.parametrize("finish", ["length", "refusal", "other"])
+def test_nothing_is_stored_from_an_answer_that_was_cut_off(setup, finish):
+    with pytest.raises(UnusableReply):
+        setup.extract(finish=finish, total_ects=ECTS, german=NOT_FOUND)
+    assert queries.list_current_requirements(setup.conn) == []
+
+
+def test_approved_optional_value_goes_when_its_sentence_is_gone(setup):
+    closed = "Der Studiengang wurde geschlossen."
+    setup.set_text("a-ki-application_page", f"{PAGE}\n\n{closed}")
+    setup.extract(availability=found(closed, open=False))
+    setup.approve("availability")
+    assert setup.extract(availability=NOT_FOUND)["availability"].outcome == "kept"
+
+    setup.set_text("a-ki-application_page", PAGE)
+    assert setup.extract(availability=NOT_FOUND)["availability"].outcome == "absent"
+    row = setup.stored("availability")
+    assert (row.value, row.review_status) == (None, "pending")
 
 
 def test_either_language_forms_a_group(setup):
@@ -145,6 +183,22 @@ def test_either_language_forms_a_group(setup):
     assert group and setup.stored("german").alternative_group == group
 
 
+def test_language_that_is_not_required_is_no_option_of_a_group(setup):
+    quote = "Englische (Niveau B2) oder deutsche (DSH-2) Sprachkenntnisse"
+    setup.extract(
+        english=found(quote, required=False, alternative_to="german"),
+        german=found(
+            quote,
+            required=True,
+            certificates=[{"test": "dsh", "score": 2}],
+            alternative_to="english",
+        ),
+    )
+    for field in ("english", "german"):
+        row = setup.stored(field)
+        assert (row.alternative_group, row.ambiguous) == (None, False)
+
+
 def test_half_of_an_either_or_pair_is_ambiguous(setup):
     setup.extract(
         english=found(
@@ -160,7 +214,7 @@ def test_half_of_an_either_or_pair_is_ambiguous(setup):
 def test_approved_value_survives_a_new_run_while_its_quote_stands(setup):
     setup.extract(total_ects=ECTS)
     setup.approve("total_ects")
-    assert setup.extract()["total_ects"].outcome == "kept"
+    assert setup.extract(total_ects=NOT_FOUND)["total_ects"].outcome == "kept"
     assert setup.stored("total_ects").review_status == "approved"
 
 
@@ -214,7 +268,9 @@ def score(setup, **key):
 
 def test_comparison_counts_right_wrong_and_absent(setup):
     setup.extract(
-        total_ects=ECTS, min_grade=found("der Note 2,5 oder besser", max_grade=2.5)
+        total_ects=ECTS,
+        min_grade=found("der Note 2,5 oder besser", max_grade=2.5),
+        german=NOT_FOUND,
     )
     assert score(
         setup,

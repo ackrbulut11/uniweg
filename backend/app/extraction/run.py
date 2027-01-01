@@ -25,17 +25,23 @@ from app.domain.quotes import quote_in_source
 from app.domain.values import parse_value
 from app.extraction.prompt import PROMPT, prompt_input
 from app.extraction.schema import Answer, LanguageAnswer, build_schema, to_value
-from app.rag.llm import load_chat_model
-from app.requirements import record_requirement
+from app.rag.llm import load_chat_model, structured_output, wait_for_quota
+from app.requirements import quotes_stand, record_requirement
 from app.settings import get_settings
 
-LABELS = {"stored": "ALINDI", "absent": "YOK", "rejected": "REDDEDİLDİ", "kept": "KORUNDU"}
+LABELS = {
+    "stored": "ALINDI",
+    "absent": "YOK",
+    "rejected": "REDDEDİLDİ",
+    "kept": "KORUNDU",
+    "unanswered": "CEVAPSIZ",
+}
 
 
 @dataclass(frozen=True)
 class Result:
     field: str
-    outcome: Literal["stored", "absent", "rejected", "kept"]
+    outcome: Literal["stored", "absent", "rejected", "kept", "unanswered"]
     note: str
 
 
@@ -89,6 +95,10 @@ def _judge(spec: FieldSpec, answer: Answer | None, texts: list[dict]) -> Candida
     )
 
 
+def _not_required(candidate: Candidate) -> bool:
+    return candidate.value is not None and not candidate.value["required"]
+
+
 def _link_alternatives(
     candidates: dict[str, Candidate], answers: dict[str, Answer | None]
 ) -> dict[str, Candidate]:
@@ -100,6 +110,9 @@ def _link_alternatives(
         if not isinstance(answer, LanguageAnswer) or not other or other == field:
             continue
         if other not in candidates or candidates[field].rejected:
+            continue
+        # In a group, "gerekmiyor" would count as met and waive the other language too.
+        if _not_required(candidates[field]) or _not_required(candidates[other]):
             continue
         if candidates[field].value and candidates[other].value:
             for name in (field, other):
@@ -119,7 +132,7 @@ def _keeps_current(conn: Connection, program_id: str, field: str, new: Candidate
     if current["quote"] is None:
         stands = new.quote is None and not new.rejected and not current["ambiguous"]
     else:
-        stands = quote_in_source(current["quote"], current["current_content"])
+        stands = quotes_stand(current, queries.list_program_texts(conn, program_id))
     if not stands or current["review_status"] == "pending":
         return False
     return current["review_status"] == "approved" or (
@@ -134,8 +147,8 @@ def extract_program(conn: Connection, program_id: str, model: BaseChatModel) -> 
     if not texts:
         raise ValueError(f"{program_id} için metin yok; önce app.sources.fetch ve extract")
     schema = build_schema(program["degree_level"])
-    chain = PROMPT | model.with_structured_output(schema, method="json_schema")
-    reply = chain.invoke(prompt_input(program, texts))
+    chain = PROMPT | structured_output(model, schema)
+    reply = wait_for_quota(chain.invoke, prompt_input(program, texts))
 
     specs = {s.key: s for s in load_catalog().degrees[program["degree_level"]].fields}
     answers = {key: getattr(reply, key) for key in specs}
@@ -143,8 +156,12 @@ def extract_program(conn: Connection, program_id: str, model: BaseChatModel) -> 
     results = []
     with conn.transaction():
         for field, new in _link_alternatives(candidates, answers).items():
+            if answers[field] is None:  # not the same as found=false
+                results.append(Result(field, "unanswered", "model cevap vermedi"))
+                continue
             absent = new.quote is None and not new.rejected
-            if absent and specs[field].optional:
+            is_new = queries.get_current_requirement(conn, program_id, field) is None
+            if absent and specs[field].optional and is_new:
                 continue
             keeps = _keeps_current(conn, program_id, field, new)
             requirement_id = record_requirement(
@@ -177,6 +194,34 @@ def _chosen_programs(conn: Connection, prefixes: list[str]) -> list[dict]:
     return [p for p in programs if not prefixes or p["program_id"].startswith(tuple(prefixes))]
 
 
+def extract_all(
+    conn: Connection, program_ids: list[str], model: BaseChatModel
+) -> dict[str, str]:
+    """Each program is stored on its own. Returns the incomplete ones with the reason."""
+    incomplete = {}
+    for program_id in program_ids:
+        print(f"\n{program_id}")
+        try:
+            results = extract_program(conn, program_id, model)
+        except Exception as error:  # a failed call must not stop the other programs
+            incomplete[program_id] = f"{type(error).__name__}: {str(error)[:300]}"
+            print(f"  HATA  {incomplete[program_id]}")
+            continue
+        for result in results:
+            print(f"  {LABELS[result.outcome]:<11} {result.field:<21} {result.note}")
+        unanswered = [result.field for result in results if result.outcome == "unanswered"]
+        if unanswered:
+            incomplete[program_id] = f"model cevap vermedi: {', '.join(unanswered)}"
+
+    print(f"\n{len(program_ids) - len(incomplete)}/{len(program_ids)} program tamam.")
+    if incomplete:
+        print("Eksik kalanlar (öncekiler kaydedildi, eski değerler duruyor):")
+        for program_id, reason in incomplete.items():
+            print(f"  {program_id}: {reason}")
+        print(f"Yeniden dene: uv run python -m app.extraction.run {' '.join(incomplete)}")
+    return incomplete
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     prefixes = [arg for arg in sys.argv[1:] if not arg.startswith("--")]
@@ -193,18 +238,8 @@ def main() -> None:
         chat = load_chat_model(settings, timeout=180)
         if chat.is_fake:
             sys.exit("LLM_API_KEY boş. Sahte modelin cevabı gerçek programlara yazılmaz.")
-        failed = False
-        for program in programs:
-            print(f"\n{program['program_id']}")
-            try:
-                results = extract_program(conn, program["program_id"], chat.model)
-            except Exception as error:  # a failed call must not stop the other programs
-                print(f"  HATA  {type(error).__name__}: {str(error)[:300]}")
-                failed = True
-                continue
-            for result in results:
-                print(f"  {LABELS[result.outcome]:<11} {result.field:<21} {result.note}")
-    sys.exit(failed)
+        incomplete = extract_all(conn, [p["program_id"] for p in programs], chat.model)
+    sys.exit(bool(incomplete))
 
 
 if __name__ == "__main__":
