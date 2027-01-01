@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { Catalog, ProgramResult } from "../api";
 import {
@@ -439,6 +439,8 @@ function Sieve(
     <section className="sieve" aria-label={slider.name}>
       <div className="control">
         <SliderInput slider={slider} trial={trial} setTrial={setTrial} scale={props.scale} />
+      </div>
+      <Stopped programs={props.stopped} near={gain} catalog={props.catalog}>
         {next !== null && gain.length > 0 ? (
           <button
             type="button"
@@ -448,7 +450,7 @@ function Sieve(
             <span>{stepText(slider, next, props.scale)}</span> <b>+{gain.length}</b>
           </button>
         ) : (
-          <p className="muted small">
+          <p className="muted small hint">
             {next !== null
               ? props.onlyUnclear > 0
                 ? t("{label} ile {count} program yalnızca belirsiz olur.", {
@@ -463,8 +465,7 @@ function Sieve(
                 : t("Daha yükseği yok.")}
           </p>
         )}
-      </div>
-      <Stopped programs={props.stopped} near={gain} catalog={props.catalog} />
+      </Stopped>
     </section>
   );
 }
@@ -488,13 +489,19 @@ function stepText({ key, options }: Slider, position: number, scale: Scale): str
   return t("{label} alırsan", { label });
 }
 
-function Stopped(props: { programs: ProgramResult[]; near: string[]; catalog: Catalog }) {
+function Stopped(props: {
+  programs: ProgramResult[];
+  near: string[];
+  catalog: Catalog;
+  children?: ReactNode; // what one step more would change
+}) {
   return (
     <div className="stopped">
       <p>
         <Sentence text={t("*{count}* takıldı", { count: props.programs.length })} part={bold} />
       </p>
-      <Plates {...props} />
+      <Plates programs={props.programs} near={props.near} catalog={props.catalog} />
+      {props.children}
     </div>
   );
 }

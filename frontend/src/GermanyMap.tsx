@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { outlinePath, placeSigns, townPoint, type Town } from "./map";
 
 export interface TownSign extends Town {
@@ -13,23 +13,28 @@ interface Props {
   onSelect: (town: string) => void;
 }
 
-/** The width of an element, also after the window changes. */
-function useWidth(fallback: number) {
+/** The width of an element, also after it changes. */
+function useWidth(initial: number) {
   const ref = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(fallback);
+  const [width, setWidth] = useState(initial);
   useLayoutEffect(() => {
-    const measure = () => setWidth(ref.current?.clientWidth || fallback);
+    // 0 while the map is hidden: the last width stays.
+    const measure = () => setWidth((last) => ref.current?.clientWidth || last);
     measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [fallback]);
+    if (!window.ResizeObserver) return; // missing in the tests
+    const observer = new ResizeObserver(measure);
+    observer.observe(ref.current!);
+    return () => observer.disconnect();
+  }, []);
   return [ref, width] as const;
 }
 
 export function GermanyMap({ signs, others, selected, onSelect }: Props) {
   const [ref, width] = useWidth(480);
   const fontSize = width < 400 ? 15 : width < 600 ? 17 : 21;
-  const { boxes, height } = placeSigns(signs, width, fontSize);
+  // Only the names and the width decide the places. A slider draws the map again at every step.
+  const names = signs.map(({ name }) => name).join();
+  const { boxes, height } = useMemo(() => placeSigns(signs, width, fontSize), [names, width]);
   return (
     <div ref={ref} className="map" style={{ height, fontSize }}>
       <svg width={width} height={height} aria-hidden="true">

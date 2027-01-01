@@ -43,7 +43,7 @@ Her dilde sınav seçilir: TestDaF, DSH, telc/Goethe/ÖSD; IELTS, TOEFL (iki öl
 
 ## Tabelalar neden üst üste binmiyor
 
-`frontend/src/map.ts`: enlem ve boylam piksele çevrilir. Çakışan iki tabela, kısa yönde birbirinden itilir; çakışma kalmayana kadar tekrarlanır. Çizgi, kayan tabelayı şehrin yerine bağlar.
+`frontend/src/map.ts`: enlem ve boylam piksele çevrilir. Her tabela için şehrin çevresindeki yerler denenir ve puanlanır: şehre yakın olan, başka tabelaya ve şehir noktasına değmeyen yer kazanır. İkinci turda tabelalar boş kalan yerlere biraz daha yaklaşır. İlk sürüm çakışan tabelaları birbirinden itiyordu; o da komşu şehirlerin noktalarını kapatıyordu. Çizgi, tabelayı şehrin yerine bağlar.
 
 ## Öğretici hata
 
