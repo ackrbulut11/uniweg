@@ -77,6 +77,22 @@ test("results show the status in words, the estimate and the evidence", async ()
   expect(main.getByText(/Kontrol tarihi: 1 Ocak 2027/)).toBeTruthy();
 });
 
+test.each([
+  ["Henüz girilmedi", "absent", /Son başvuru: henüz girilmedi/],
+  ["Sürekli başvuru", "approved", /Son başvuru: sürekli başvuru/],
+] as const)("a missing deadline is explained: %s", async (value_text, review_status, expected) => {
+  const check = {
+    ...program.checks[0],
+    field: "application_deadline",
+    value_text,
+    review_status,
+    evidence: null,
+  };
+  const programs = [{ ...program, deadline: null, checks: [check] }];
+  open("/sonuclar", { "/api/rank": { german_grade: null, programs } });
+  expect((await screen.findAllByText(expected)).length).toBeGreaterThan(0);
+});
+
 test("a degree without programs says so", async () => {
   localStorage.setItem("uniweg.profile", JSON.stringify({ degree: "doctorate" }));
   open("/sonuclar", { "/api/rank": { german_grade: null, programs: [] } });

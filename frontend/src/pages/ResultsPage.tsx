@@ -16,7 +16,11 @@ import {
 import { ScoreInputs } from "./ProfilePage";
 
 function deadlineText(program: ProgramResult): string {
-  if (!program.deadline) return "Kesin son tarih yok";
+  if (!program.deadline) {
+    // Not entered yet, not in the source, or rolling admission: say which.
+    const check = program.checks.find((c) => c.field === "application_deadline");
+    return `Son başvuru: ${(check?.value_text ?? "Henüz girilmedi").toLocaleLowerCase("tr")}`;
+  }
   const date = formatDate(program.deadline.date);
   return program.deadline.is_estimate ? `Son başvuru ${date} (tahmini)` : `Son başvuru ${date}`;
 }
