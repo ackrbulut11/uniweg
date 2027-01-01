@@ -5,7 +5,8 @@ Kod: `backend/app/evaluation/answers.py` · Sorular: `data/eval/questions.yaml`
 ```powershell
 uv run python -m app.evaluation.answers           # 38 soru, günlük kullanım
 uv run python -m app.evaluation.answers --final   # 50 sorunun hepsi, yalnızca en sonda
-uv run python -m app.evaluation.answers --resume  # kota dolup yarıda kalan ölçüme devam
+uv run python -m app.evaluation.answers --resume  # kota dolup yarıda kalan ya da cevaplanamayan sorulara devam
+uv run python -m app.evaluation.answers --new     # yarım kalan ölçümü silip baştan başla
 uv run python -m app.evaluation.answers --human   # senin puanların ile LLM hakemi karşılaştır
 ```
 
@@ -80,6 +81,18 @@ Aynı parçalar, aynı 32 soru.
 Ek süre soru başına ortalama 6 saniye (bilgisayar başka iş de yaparken).
 
 **Karar: şimdilik eklenmedi.** En iyi sonuç 3 soruluk bir fark; 32 soruda bu tesadüf olabilir. "Birlikte" seçeneğini de sonuçlara bakarak seçmiş oluruz. Gemini çalışınca asıl soru ölçülecek: cevabın doğruluğu artıyor mu? Artıyorsa 6 saniyeye değer.
+
+## Deney 3: modelsiz iyileştirme
+
+Üniversite ve program adlarını aramadan çıkarmak, Türkçe ekleri atmak, kelime sırasını iki kat saymak ve bir kaynağın listeyi doldurmasını önlemek: **21/32'den 26/32'ye (%81)**. Ek süre yok. İki reranker'dan da iyi, üstelik bedava. Sayı iyimser, sebebi `07-retrieval.md` içinde.
+
+**Karar: eklendi.**
+
+## Yarım ya da boş cevap
+
+Model cevabı keserse LangChain bunu normal metin gibi verir. Yarım kalmış bir "2.5" JSON'da "2" olarak okunabilir. Artık modelin "bitti" işareti yoksa cevap hata sayılır, hiçbir şey kaydedilmez. Ölçümde böyle bir soru yanlış değil "ölçülemedi" diye sayılır ve sayısı raporda yazar.
+
+Kota dolarsa komutlar sunucunun istediği süre kadar bekler, en çok 3 kez dener. Soru sorma sayfası beklemez, hemen söyler.
 
 ## Ölçerken bulunan hata
 

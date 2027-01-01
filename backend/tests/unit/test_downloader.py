@@ -169,6 +169,29 @@ def test_redirect_away_from_the_university_or_https_fails(to):
     assert len(fake.requests) == 2
 
 
+BROKEN_REDIRECTS = [
+    httpx.Response(302),
+    httpx.Response(300, text="choices"),
+    redirect("https://[www.uni.de/"),
+    redirect("https://www.uni.de:99999999/"),
+]
+
+
+@pytest.mark.parametrize("answer", BROKEN_REDIRECTS)
+def test_redirect_to_nowhere_is_a_failure(answer):
+    with pytest.raises(Failed):
+        web(page=answer).get()
+
+
+@pytest.mark.parametrize("answer", BROKEN_REDIRECTS)
+def test_robots_redirect_to_nowhere_is_a_failure(answer):
+    fake = web()
+    fake.pages["https://www.uni.de/robots.txt"] = answer
+    with pytest.raises(Failed):
+        fake.get()
+    assert "https://www.uni.de/page" not in [url for _, url in fake.requests]
+
+
 def test_endless_redirects_fail():
     with pytest.raises(Failed):
         web(page=redirect("/page")).get()

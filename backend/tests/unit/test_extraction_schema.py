@@ -24,8 +24,10 @@ def test_schema_has_one_entry_per_field_of_the_degree():
     assert "supervisor" in build_schema("doctorate").model_fields
 
 
-def test_field_the_model_left_out_counts_as_not_found():
-    assert build_schema("master").model_validate({}).min_grade is None
+def test_model_has_to_answer_every_field_but_a_missing_one_is_noticed():
+    schema = build_schema("master")
+    assert set(schema.model_json_schema()["required"]) == set(schema.model_fields)
+    assert schema.model_validate({}).min_grade is None
 
 
 def test_numbers_keep_their_decimals():

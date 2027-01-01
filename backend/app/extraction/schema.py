@@ -10,7 +10,7 @@ from decimal import Decimal
 from functools import cache
 from typing import Literal
 
-from pydantic import BaseModel, Field, create_model
+from pydantic import BaseModel, ConfigDict, Field, create_model
 
 from app.catalog import load_catalog
 from app.domain.intakes import Season, resolve
@@ -134,11 +134,18 @@ def _answer_model(kind: str) -> type[Answer]:
     }[kind]
 
 
+def _require_every_field(schema: dict) -> None:
+    schema["required"] = list(schema["properties"])
+
+
 @cache
 def build_schema(degree_level: str) -> type[BaseModel]:
+    """The model is told to answer every field. If it still leaves one out, that field is
+    None here and the other answers stay usable."""
     fields = load_catalog().degrees[degree_level].fields
     return create_model(
         "Requirements",
+        __config__=ConfigDict(json_schema_extra=_require_every_field),
         **{
             spec.key: (_answer_model(spec.kind) | None, Field(None, description=spec.label))
             for spec in fields

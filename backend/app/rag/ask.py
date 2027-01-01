@@ -17,7 +17,7 @@ from pydantic import BaseModel
 
 from app.domain.claims import unsupported
 from app.rag.facts import find_conflicts
-from app.rag.llm import ChatModel
+from app.rag.llm import ChatModel, complete_reply
 from app.rag.source_block import source_block, without_tags
 
 NOT_FOUND = "BULUNAMADI"
@@ -138,7 +138,7 @@ def ask(
     documents = facts + pages
     claims, removed = [], 0
     if documents:
-        chain = PROMPT | chat.model | StrOutputParser()
+        chain = PROMPT | chat.model | complete_reply | StrOutputParser()
         text = chain.invoke(
             {
                 "not_found": NOT_FOUND,

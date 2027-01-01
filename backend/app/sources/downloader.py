@@ -53,6 +53,15 @@ def _site(url: str) -> str:
     return ".".join((urlsplit(url).hostname or "").split(".")[-2:])
 
 
+def _redirect_target(url: str, response: httpx.Response) -> str:
+    try:
+        target = urljoin(url, response.headers["location"])
+        urlsplit(target).port  # noqa: B018  reading it raises if the port is impossible
+    except (KeyError, ValueError) as error:
+        raise Failed("Sunucu geçersiz bir adrese yönlendirdi") from error
+    return target
+
+
 class Downloader:
     def __init__(
         self,
@@ -73,7 +82,7 @@ class Downloader:
             delay = self._check_robots(url)
             response = self._request(url, delay)
             if response.is_redirect:
-                url = urljoin(url, response.headers["location"])
+                url = _redirect_target(url, response)
                 if urlsplit(url).scheme != "https" or _site(url) != _site(start):
                     raise Failed(f"Üniversite sitesinin dışına yönlendirdi: {url}")
                 continue
@@ -102,7 +111,7 @@ class Downloader:
             response = self._request(url, MIN_DELAY_SECONDS)
             if not response.is_redirect:
                 break
-            url = urljoin(url, response.headers["location"])
+            url = _redirect_target(url, response)
             if _site(url) != _site(origin):
                 raise Failed("robots.txt başka bir siteye yönlendiriyor")
         status = response.status_code

@@ -57,7 +57,8 @@ uni_assist:
 early_application:
   ask: >-
     Bachelor diploması henüz çıkmadan başvurulabiliyor mu ve bunun için en az kaç ECTS
-    gerekiyor? Kaynak yalnızca yüzde veriyorsa min_ects boş kalsın, note'ta yaz.
+    gerekiyor? Kaynak sayı yerine yalnızca yüzde ya da başka bir koşul yazıyorsa min_ects
+    boş kalsın, ambiguous=true yaz ve koşulu note'ta açıkla.
   sources: [application_page, regulations, admission_rules, faq, international_application]
 
 extra_exam:

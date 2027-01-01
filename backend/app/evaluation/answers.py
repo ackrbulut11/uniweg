@@ -2,13 +2,13 @@
 
     uv run python -m app.evaluation.answers              38 questions, for everyday use
     uv run python -m app.evaluation.answers --final      all 50, with the 12 held out ones
-    uv run python -m app.evaluation.answers --resume     continues a run that was cut off
+    uv run python -m app.evaluation.answers --resume     asks what is missing or failed
+    uv run python -m app.evaluation.answers --new        gives up an unfinished run
     uv run python -m app.evaluation.answers --human      compares your scores with the judge's
 
 Without an API key only the search is measured. Nothing is made up for the rest.
 """
 
-import json
 import random
 import sys
 import time
@@ -33,6 +33,7 @@ from app.evaluation.retrieval import (
 )
 from app.rag.ask import Answer, ask
 from app.rag.facts import approved_facts
+from app.rag.llm import structured_output, wait_for_quota
 from app.rag.source_block import without_tags
 from app.settings import ROOT, get_settings
 
@@ -73,6 +74,15 @@ class Record(BaseModel):
     unsupported: list[int]  # numbers of the lines the judge did not find in the sources
     removed: int
     sources: str
+
+
+class Run(BaseModel):
+    """The content of answers.json. A question that failed has no record, so it is
+    neither right nor wrong."""
+
+    questions: list[str]
+    records: list[Record] = []
+    failed: dict[str, str] = {}  # id -> reason
 
 
 class Numbers(NamedTuple):
@@ -121,7 +131,7 @@ JUDGE_PROMPT = ChatPromptTemplate.from_messages(
 
 
 def judge(model: BaseChatModel, lines: list[str], sources: str) -> list[int]:
-    chain = JUDGE_PROMPT | model.with_structured_output(Verdict, method="json_schema")
+    chain = JUDGE_PROMPT | structured_output(model, Verdict)
     numbered = "\n".join(f"{number}. {line}" for number, line in enumerate(lines, start=1))
     verdict = chain.invoke({"sources": without_tags(sources), "lines": numbered})
     return sorted({number for number in verdict.unsupported if 1 <= number <= len(lines)})
@@ -227,24 +237,42 @@ def _compare_with_person() -> None:
     if not ANSWERS.exists() or not HUMAN_SHEET.exists():
         sys.exit("Önce cevapları ölç: uv run python -m app.evaluation.answers")
     sheet = yaml.safe_load(HUMAN_SHEET.read_text(encoding="utf-8"))
-    supported, agreed, scored = agreement(sheet, _read_records())
+    supported, agreed, scored = agreement(sheet, _read_run().records)
     if not scored:
         sys.exit(f"{HUMAN_SHEET} içinde henüz puan yok. supported alanına true ya da false yaz.")
     print(f"Senin puanınla faithfulness   {_share(supported, scored)}")
     print(f"LLM hakemle aynı karar        {_share(agreed, scored)}")
 
 
-def _read_records() -> list[Record]:
-    return [Record.model_validate(item) for item in json.loads(ANSWERS.read_text(encoding="utf-8"))]
+def _read_run() -> Run:
+    return Run.model_validate_json(ANSWERS.read_text(encoding="utf-8"))
 
 
-def _write_records(records: list[Record]) -> None:
+def _write_run(run: Run) -> None:
     RESULTS.mkdir(exist_ok=True)
-    data = [record.model_dump() for record in records]
-    ANSWERS.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    ANSWERS.write_text(run.model_dump_json(indent=1), encoding="utf-8")
 
 
-def _run(questions: list[EvalQuestion], *, resume: bool) -> None:
+def _start_run(wanted: list[str], *, resume: bool, new: bool) -> Run:
+    """An empty run or the saved one. Saved answers cost quota, so none is lost unasked."""
+    saved = _read_run() if ANSWERS.exists() else Run(questions=[])
+    if resume:
+        if set(saved.questions) - set(wanted):
+            sys.exit(
+                f"{ANSWERS} bu ölçümde olmayan sorular da içeriyor. --final ile başladıysa"
+                " --final --resume ile devam et, baştan başlamak için --new yaz."
+            )
+        return Run(questions=wanted, records=saved.records)
+    refuse_to_replace_scored_answers()
+    if len(saved.records) < len(saved.questions) and not new:
+        sys.exit(
+            f"Önceki ölçüm yarım: {len(saved.records)}/{len(saved.questions)} soru."
+            " Devam etmek için --resume, silip baştan başlamak için --new yaz."
+        )
+    return Run(questions=wanted)
+
+
+def _run(questions: list[EvalQuestion], *, resume: bool, new: bool) -> None:
     from app.rag.embeddings import load_embeddings
     from app.rag.llm import load_chat_model
     from app.rag.retriever import HybridRetriever
@@ -269,8 +297,7 @@ def _run(questions: list[EvalQuestion], *, resume: bool) -> None:
             print("\nCevaplar ölçülmedi: .env içinde LLM_API_KEY yok.")
             return
 
-        if not resume:
-            refuse_to_replace_scored_answers()
+        run = _start_run([q.id for q in questions], resume=resume, new=new)
 
         def find_facts(question: str):
             with pool.connection() as conn:
@@ -278,29 +305,35 @@ def _run(questions: list[EvalQuestion], *, resume: bool) -> None:
 
         def judge_lines(lines: list[str], sources: str) -> list[int]:
             time.sleep(PAUSE_SECONDS)
-            return judge(chat.model, lines, sources)
+            return wait_for_quota(judge, chat.model, lines, sources)
 
-        wanted = {question.id for question in questions}
-        records = [r for r in _read_records() if r.id in wanted] if resume and ANSWERS.exists() else []
-        done = {record.id for record in records}
+        done = {record.id for record in run.records}
         for question in questions:
             if question.id in done:
                 continue
-            answer = ask(question.question, retriever, chat, find_facts)
-            records.append(measure(question, answer, ranks.get(question.id), judge_lines))
-            _write_records(records)  # after each one, so that a full quota loses nothing
-            print(f"{question.id}: {len(records)}/{len(questions)}")
+            try:
+                answer = wait_for_quota(ask, question.question, retriever, chat, find_facts)
+                run.records.append(measure(question, answer, ranks.get(question.id), judge_lines))
+                print(f"{question.id}: {len(run.records)}/{len(questions)}")
+            except Exception as error:  # one failed question must not stop the others
+                run.failed[question.id] = f"{type(error).__name__}: {str(error)[:200]}"
+                print(f"{question.id}: ölçülemedi, {run.failed[question.id]}")
+            _write_run(run)  # after each one, so that a full quota loses nothing
             time.sleep(PAUSE_SECONDS)
     print()
-    _print_report(records)
-    write_human_sheet(records)
+    _print_report(run.records)
+    if run.failed:
+        print(f"Ölçülemeyen soru: {len(run.failed)}/{len(questions)} ({', '.join(run.failed)})")
+        print("Bunlar yukarıdaki sayılara katılmadı. Yeniden denemek için: --resume")
+    write_human_sheet(run.records)
     print(f"\nPuanlaman için {HUMAN_SAMPLE} cevap: {HUMAN_SHEET}")
 
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     options = set(sys.argv[1:])
-    if options - {"--final", "--resume", "--human"}:
+    known = {"--final", "--resume", "--new", "--human"}
+    if options - known or {"--resume", "--new"} <= options:
         sys.exit(__doc__)
     if "--human" in options:
         return _compare_with_person()
@@ -314,7 +347,7 @@ def main() -> None:
         questions = [question for question in questions if not question.held_out]
     drafts = sum(not question.approved for question in questions)
     print(f"{len(questions)} soru, {drafts} tanesi taslak (henüz elle onaylanmadı)\n")
-    _run(questions, resume="--resume" in options)
+    _run(questions, resume="--resume" in options, new="--new" in options)
 
 
 if __name__ == "__main__":
