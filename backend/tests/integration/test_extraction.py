@@ -225,6 +225,19 @@ def test_comparison_counts_right_wrong_and_absent(setup):
     ) == {"total_ects": True, "min_grade": False, "german": True, "english": False}
 
 
+def test_two_free_texts_are_left_for_a_person_to_compare():
+    def text_score(answer, value, ambiguous=False):
+        row = {"program_id": "k", "field": "admission_limit", "value": value, "quote": "NC: Nein",
+               "ambiguous": ambiguous, "note": None, "alternative_group": None}  # fmt: skip
+        return compare({"k": {"admission_limit": answer}}, [row])[0].correct
+
+    no_limit = expected("text", "NC yok")
+    assert text_score(no_limit, {"text": "Kontenjan sınırı bulunmuyor."}) is None
+    assert text_score(no_limit, None) is False
+    assert text_score(Expected("absent"), {"text": "NC var."}) is False
+    assert text_score(Expected("absent"), None) is True
+
+
 def test_corrections_and_rejected_values_do_not_count_as_extracted(setup):
     setup.extract(total_ects=found("Bachelor mit 180 ECTS-Punkten", min_ects=210))
     correct_requirement(setup.conn, "a-ki", "total_ects", "180", "180 ECTS-Punkten")

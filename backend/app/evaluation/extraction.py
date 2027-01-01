@@ -30,7 +30,7 @@ from app.settings import get_settings
 class FieldScore:
     program_id: str
     field: str
-    correct: bool
+    correct: bool | None  # None: two free texts, only a person can compare them
     expected: str
     extracted: str
 
@@ -50,7 +50,7 @@ def _normalized(value) -> dict:
     return _comparable(value.model_dump())
 
 
-def _is_correct(expected: Expected, row: dict | None, kind: str) -> bool:
+def _is_correct(expected: Expected, row: dict | None, kind: str) -> bool | None:
     if row is None:
         return False
     failed_checks = row["ambiguous"] and row["quote"] is None
@@ -62,6 +62,8 @@ def _is_correct(expected: Expected, row: dict | None, kind: str) -> bool:
         return False
     if expected.state == "absent":
         return row["value"] is None
+    if kind == "text" and row["value"] is not None:
+        return None
     return (
         row["value"] is not None
         and _normalized(parse_value(kind, row["value"])) == _normalized(expected.value)
@@ -117,10 +119,14 @@ def _report(conn: Connection, degree_level: str) -> None:
     scores = compare(key, rows)
     for score in scores:
         if not score.correct:
-            print(f"  YANLIŞ {score.program_id}/{score.field}")
+            verdict = "YANLIŞ" if score.correct is False else "SEN KARŞILAŞTIR"
+            print(f"  {verdict} {score.program_id}/{score.field}")
             print(f"         beklenen: {score.expected}")
             print(f"         çıkarılan: {score.extracted}")
-    print(f"Doğru: {sum(s.correct for s in scores)}/{len(scores)}")
+    judged = [score.correct for score in scores if score.correct is not None]
+    print(f"Doğru: {sum(judged)}/{len(judged)}")
+    if len(judged) < len(scores):
+        print(f"Yazıyla anlatılan, elle karşılaştırılacak: {len(scores) - len(judged)}")
     with_value = [r for r in rows if r["program_id"] in key and r["value"] is not None]
     proven = sum(quote_in_source(r["quote"], r["content"]) for r in with_value)
     print(f"Alıntısı kaynakta olan değer: {proven}/{len(with_value)}")

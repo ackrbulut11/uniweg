@@ -7,7 +7,7 @@ import re
 from decimal import Decimal
 
 from app.domain import text
-from app.domain.values import DateValue
+from app.domain.values import DateValue, TextValue
 
 MONTH_NAMES = [
     ("januar", "january", "jan"),
@@ -24,11 +24,16 @@ MONTH_NAMES = [
     ("dezember", "december", "dez", "dec"),
 ]
 
+_NUMBER = r"\d+(?:[.,]\d+)*"
+
 
 def missing_from_quote(value, quote: str) -> list[str]:
     """The parts of the value that the quote does not contain. Empty means it fits."""
     if isinstance(value, DateValue):
         return _missing_dates(value, quote)
+    if isinstance(value, TextValue):
+        tokens = re.findall(_NUMBER, value.text)
+        return [t for t in dict.fromkeys(tokens) if not numbers_in(t) & numbers_in(quote)]
     numbers, words = numbers_in(quote), set(re.findall(r"\w+", quote.upper()))
     missing = [text.number(n) for n in _claimed_numbers(value) if Decimal(n) not in numbers]
     missing += [
@@ -60,7 +65,7 @@ def _claimed_numbers(value) -> list:
 def numbers_in(quote: str) -> set[Decimal]:
     """Every reading of the numbers in a text: 4.000 is four, and four thousand."""
     found = set()
-    for token in re.findall(r"\d+(?:[.,]\d+)*", quote):
+    for token in re.findall(_NUMBER, quote):
         parts = re.split(r"[.,]", token)
         if len(parts) <= 2:
             found.add(Decimal(".".join(parts)))

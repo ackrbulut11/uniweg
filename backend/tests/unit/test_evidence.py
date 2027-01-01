@@ -100,3 +100,9 @@ def test_value_that_is_in_the_quote(kind, value, quote):
 )
 def test_value_that_is_not_in_the_quote(kind, value, quote, expected):
     assert missing(kind, value, quote) == expected
+
+
+def test_numbers_in_a_free_text_summary_must_be_in_the_quote():
+    summary = parse_value("text", {"text": "Ayda 992 €, en çok 18 ay."})
+    assert missing_from_quote(summary, "a scholarship of 992 euros for up to 18 months") == []
+    assert missing_from_quote(summary, "a scholarship of 992 euros monthly") == ["18"]
