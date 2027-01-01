@@ -4,6 +4,7 @@ from app import queries
 from app.api.dependencies import Db
 from app.catalog import load_catalog
 from app.domain import text
+from app.language import t
 
 router = APIRouter()
 
@@ -16,12 +17,12 @@ def catalog(conn: Db) -> dict:
     return {
         "intake_label": text.intake(data.target_intake),
         "degrees": [
-            {"key": key, "label": spec.label, "program_count": counts.get(key, 0)}
+            {"key": key, "label": t(spec.label), "program_count": counts.get(key, 0)}
             for key, spec in data.degrees.items()
         ],
-        "subject_areas": data.subject_areas,
-        "study_fields": data.study_fields,
-        "grade_systems": data.grade_systems,
+        "subject_areas": {key: t(label) for key, label in data.subject_areas.items()},
+        "study_fields": {key: t(label) for key, label in data.study_fields.items()},
+        "grade_systems": [s.model_copy(update={"label": t(s.label)}) for s in data.grade_systems],
         "home_universities": data.home_universities,
         "cities": data.cities,
         "university_cities": data.university_cities,

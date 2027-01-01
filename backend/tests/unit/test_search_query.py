@@ -157,3 +157,159 @@ def test_every_listed_university_and_program_exists():
 def test_master_is_not_mistaken_for_bachelor():
     assert "Bachelor" not in terms("yüksek lisans başvurusu")
     assert "Bachelor" in terms("lisans notum")
+
+
+WUE, FAU, UTN = "Universität Würzburg", "FAU Erlangen-Nürnberg", "UTN Nürnberg"
+DARMSTADT, FRANKFURT = "TU Darmstadt", "Goethe-Universität Frankfurt"
+KASSEL, SAARLAND = "Universität Kassel", "Universität des Saarlandes"
+ALL = {"min_grade", "english", "german", "total_ects", "subject_ects"}
+ECTS = {"total_ects", "subject_ects"}
+WHEN = {"application_start", "application_deadline"}
+
+
+@pytest.mark.parametrize(
+    ("question", "expected", "fields"),
+    [
+        ("Welche Note brauche ich für Würzburg?", [WUE], {"min_grade"}),
+        ("Welchen Notendurchschnitt verlangt die FAU?", [FAU], {"min_grade"}),
+        ("Was ist die schlechteste deutsche Note, die reicht?", [], {"min_grade"}),
+        ("Reicht IELTS 6,5 für die TU Darmstadt?", [DARMSTADT], {"english"}),
+        ("Welche Abschlussnote wird verlangt?", [], {"min_grade"}),
+        ("Wird der TOEFL akzeptiert?", [], {"english"}),
+        ("Welches Deutschzertifikat brauche ich in Frankfurt?", [FRANKFURT], {"german"}),
+        ("Welche Sprachnachweise verlangt die Uni Kassel?", [KASSEL], {"english", "german"}),
+        ("Bis wann muss ich mich in Kassel bewerben?", [KASSEL], {"application_deadline"}),
+        ("Wann muss ich mich an der FAU spätestens bewerben?", [FAU], {"application_deadline"}),
+        ("Wann endet die Bewerbungsfrist?", [], {"application_deadline"}),
+        ("Ab wann kann ich mich an der UTN bewerben?", [UTN], WHEN),
+        ("Wie hoch sind die Studiengebühren in Würzburg?", [WUE], {"tuition_non_eu"}),
+        ("Was kostet das Studium für Nicht-EU-Bürger an der FAU?", [FAU], {"tuition_non_eu"}),
+        ("Wie hoch ist der Semesterbeitrag?", [], set()),
+        ("Brauche ich eine VPD für Nürnberg?", [UTN, FAU], {"uni_assist"}),
+        ("Ist die VPD in Würzburg nötig oder nicht notwendig?", [WUE], {"uni_assist"}),
+        ("Kann ich mich ohne Abschluss in Würzburg bewerben?", [WUE], {"early_application"}),
+        ("Kann ich mich vor dem Abschluss bewerben?", [], {"early_application"}),
+        ("Ich bin noch nicht fertig mit dem Bachelor, was nun?", [], {"early_application"}),
+        ("Wie viele ECTS in Mathematik verlangt Darmstadt?", [DARMSTADT], ECTS),
+        ("Welche Voraussetzungen gibt es in Darmstadt?", [DARMSTADT], ALL),
+        ("Welche Unterlagen muss ich in Frankfurt einreichen?", [FRANKFURT], set()),
+        ("Muss ein Notar die Kopien beglaubigen?", [], set()),
+        ("Reicht ein Notenspiegel?", [], set()),
+        ("Braucht man für Kassel ein Motivationsschreiben?", [KASSEL], set()),
+        ("In welcher Sprache wird in Saarbrücken unterrichtet?", [SAARLAND], set()),
+        ("Wie lange dauert der Master in Kassel?", [KASSEL], set()),
+        ("Gibt es in Deutschland Stipendien?", [], set()),
+        ("Kann ich mich in Kassel jetzt noch bewerben oder ist es geschlossen?", [KASSEL], {"availability"}),
+    ],
+)
+def test_german_question(question, expected, fields):
+    understood = understand(question)
+    assert [target.university for target in understood.targets] == expected
+    assert understood.fields == fields
+
+
+@pytest.mark.parametrize(
+    ("question", "expected", "fields"),
+    [
+        ("What grade do I need for Würzburg?", [WUE], {"min_grade"}),
+        ("Is a GPA of 2.7 enough for FAU?", [FAU], {"min_grade"}),
+        ("Is IELTS 6.5 enough for TU Darmstadt?", [DARMSTADT], {"english"}),
+        ("Do they accept TOEFL?", [], {"english"}),
+        ("Which German certificate do I need in Frankfurt?", [FRANKFURT], {"german"}),
+        ("What are the language requirements in Kassel?", [KASSEL], {"english", "german"}),
+        ("What is the application deadline in Kassel?", [KASSEL], {"application_deadline"}),
+        ("When do I have to apply to FAU at the latest?", [FAU], {"application_deadline"}),
+        ("When can I apply to UTN?", [UTN], WHEN),
+        ("How high are the tuition fees in Würzburg?", [WUE], {"tuition_non_eu"}),
+        ("What does it cost for non-EU students at FAU?", [FAU], {"tuition_non_eu"}),
+        ("Which universities in Germany are free?", [], {"tuition_non_eu"}),
+        ("How high is the semester contribution?", [], set()),
+        ("Do I need a VPD for Nuremberg?", [UTN, FAU], {"uni_assist"}),
+        ("I'm not sure whether I need uni-assist.", [], {"uni_assist"}),
+        ("Can I apply to Würzburg before graduation?", [WUE], {"early_application"}),
+        ("I haven't graduated yet, is that a problem?", [], {"early_application"}),
+        ("I'm not an EU citizen", [], set()),
+        ("Is the winter semester fine, for example?", [], set()),
+        ("Is there an application fee?", [], set()),
+        ("I have not graduated yet. Can I apply to FAU?", [FAU], {"early_application"}),
+        ("Can I apply without my degree certificate?", [], {"early_application"}),
+        ("How many ECTS in mathematics does Darmstadt require?", [DARMSTADT], ECTS),
+        ("How many credits do I need?", [], ECTS),
+        ("What are the admission requirements in Darmstadt?", [DARMSTADT], ALL),
+        ("Which documents do I have to submit to Goethe University?", [FRANKFURT], set()),
+        ("Do I need notarised copies, or not?", [], set()),
+        ("Is a motivation letter needed for Kassel?", [KASSEL], set()),
+        ("In which language is the programme at Saarland University taught?", [SAARLAND], set()),
+        ("How long does the master's in Kassel take?", [KASSEL], set()),
+        ("Please note that I am not an EU citizen. Is there a scholarship?", [], set()),
+        ("Are applications to Kassel still open?", [KASSEL], {"availability"}),
+    ],
+)
+def test_english_question(question, expected, fields):
+    understood = understand(question)
+    assert [target.university for target in understood.targets] == expected
+    assert understood.fields == fields
+
+
+@pytest.mark.parametrize(
+    ("question", "fields"),
+    [
+        # These words have another meaning in German or English.
+        ("Minimum not kaç?", {"min_grade"}),
+        ("Bachelor of Science için not şartı ne?", {"min_grade"}),
+        ("Würzburg Üniversitesi minimum not kaç?", {"min_grade"}),
+        ("Universität Kassel için minimum not kaç?", {"min_grade"}),
+        ("Hangi universite en dusuk not istiyor?", {"min_grade"}),
+        ("Süre ne kadar?", set()),
+        ("Katkı payı ne kadar?", set()),
+        ("Noter onayı gerekli mi?", set()),
+    ],
+)
+def test_turkish_words_keep_their_meaning(question, fields):
+    assert understand(question).fields == fields
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ("Wie lange dauert der Master?", "Regelstudienzeit"),
+        ("How long is the programme?", "Regelstudienzeit"),
+        ("Süre ne kadar?", "Regelstudienzeit"),
+        ("Welche Unterlagen brauche ich?", "documents"),
+        ("Which documents are needed?", "Unterlagen"),
+        ("Brauche ich ein Motivationsschreiben?", "motivation"),
+        ("Do I need a motivation letter?", "Motivationsschreiben"),
+        ("In welcher Sprache wird unterrichtet?", "language of instruction"),
+        ("In which language is it taught?", "Unterrichtssprache"),
+        ("Muss ich die Kopien beglaubigen lassen?", "certified"),
+    ],
+)
+def test_german_and_english_words_find_pages_in_the_other_language(question, expected):
+    assert expected in terms(question)
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Was ist die VPD und wie kann ich sie bekommen?",
+        "What is the VPD and how do I get it?",
+        "Do I need the VPD or not? I am not sure.",
+    ],
+)
+def test_empty_words_of_german_and_english_are_not_searched(question):
+    found = {term.lower() for term in terms(question)}
+    assert found <= {"vpd", "sie", "bekommen", "get"}
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Is a bachelor in computer science enough for Würzburg?",
+        "How many ECTS in computer science does Würzburg require?",
+        "Reicht mein Bachelorabschluss in Informatik für Würzburg?",
+        "Wie viele ECTS in Informatik verlangt Würzburg?",
+    ],
+)
+def test_subject_of_the_applicant_is_not_the_program(question):
+    assert understand(question).targets == [Target(WUE)]
+    assert understand("Master in Informatik, Würzburg").targets == [Target(WUE, ("wuerzburg-ki",))]

@@ -8,6 +8,8 @@ from zoneinfo import ZoneInfo
 from fastapi import Depends, HTTPException, Request
 from psycopg import Connection
 
+from app.language import t
+
 
 def get_connection(request: Request) -> Iterator[Connection]:
     with request.app.state.pool.connection() as conn:
@@ -55,4 +57,4 @@ def require_local(request: Request) -> None:
         and (origin is None or _is_local_host(origin))
     )
     if not allowed:
-        raise HTTPException(403, "Onay ekranı yalnızca bu bilgisayarda açılır.")
+        raise HTTPException(403, t("Onay ekranı yalnızca bu bilgisayarda açılır."))

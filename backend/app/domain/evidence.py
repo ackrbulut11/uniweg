@@ -43,7 +43,9 @@ _FIGURES = re.compile(r"(?<![\d.,])(\d{1,2})\.\s?(\d{1,2})(?:\.|(?!\d))")
 
 
 def missing_from_quote(value, quote: str) -> list[str]:
-    """The parts of the value that the quote does not contain. Empty means it fits."""
+    """The parts of the value that the quote does not contain. Empty means it fits.
+
+    Only the wording of the parts depends on the language of the request."""
     if isinstance(value, DateValue):
         return _missing_dates(value, quote)
     if isinstance(value, TextValue):
@@ -112,7 +114,7 @@ def _missing_dates(value: DateValue, quote: str) -> list[str]:
     for entry in value.entries:
         day, month, year = entry.date.day, entry.date.month, entry.date.year
         if (day, month) not in dates:
-            missing.append(f"{day} {text.MONTHS[month - 1]}")
+            missing.append(text.day_of_year(entry.date))
         if value.year_stated and year not in years:
             missing.append(str(year))
     return list(dict.fromkeys(missing))

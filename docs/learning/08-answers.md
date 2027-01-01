@@ -55,3 +55,11 @@ Kaynaklar farklı söylüyor olabilir:
 - **Neden modele "emin değilsen söyleme" demek yetmiyor?** Prompt bir ricadır, garanti değildir. Python kontrolü her cevapta aynı şekilde çalışır.
 - **Çelişkide neden birini seçmiyorsun?** Onaylı değer eskimiş, sayfa yeni olabilir; tersi de mümkün. Yanlış seçim başvuruyu kaçırtır.
 - **Prompt injection'a karşı ne var?** Sayfa metni `<source>` etiketleri içinde, metin bu etiketi kapatamaz. Model yine de kanarsa kaynaksız satırlar silinir, modelin çağırabileceği bir araç da yok.
+
+## Üç dilde cevap (2 Ocak 2027)
+
+Prompt'ta yalnızca son kural değişir: cevap ekranın dilinde yazılır. Türkçe prompt harfi harfine aynı kaldı, bunu bir test kontrol ediyor.
+
+Sayı kontrolü de üç dilde çalışır: "15. Juli 2027", "July 15, 2027", "2.5" ve "2,5". Bunu yaparken iki hata çıktı: İngilizce "2.5" 2 Mayıs sanılıyordu, "may" fiili de Mayıs ayı. İkisi de doğru satırları sildirirdi.
+
+Almanca ve İngilizce cevapların kalitesi henüz ölçülmedi.

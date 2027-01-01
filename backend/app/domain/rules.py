@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict
 from app.domain import text
 from app.domain.grades import GradeCheck, check_max_grade
 from app.domain.values import DateValue
+from app.language import t
 
 
 class Status(StrEnum):
@@ -94,21 +95,24 @@ def rounded_grade(grade: Decimal) -> Decimal:
 
 def _grade(value, profile, _ctx) -> Outcome:
     if value.max_grade is None:
-        return _met("Not sınırı yok.")
+        return _met(t("Not sınırı yok."))
     if profile.grade is None:
-        return _unclear("Profilinde not ortalaması yok.")
+        return _unclear(t("Profilinde not ortalaması yok."))
     german = profile.grade.to_german()
-    shown = text.number(rounded_grade(german))
-    limit = text.number(value.max_grade)
+    shown = {"grade": text.number(rounded_grade(german)), "limit": text.number(value.max_grade)}
     match check_max_grade(german, value.max_grade):
         case GradeCheck.MET:
-            return _met(f"Tahmini Alman notun {shown}, sınır {limit}.")
+            return _met(t("Tahmini Alman notun {grade}, sınır {limit}.", **shown))
         case GradeCheck.DEPENDS_ON_ROUNDING:
             return _unclear(
-                f"Tahmini Alman notun {shown}, sınır {limit}; sonuç üniversitenin yuvarlamasına bağlı."
+                t(
+                    "Tahmini Alman notun {grade}, sınır {limit}; "
+                    "sonuç üniversitenin yuvarlamasına bağlı.",
+                    **shown,
+                )
             )
         case GradeCheck.NOT_MET:
-            return _missing(f"Tahmini Alman notun {shown}, sınır {limit}.")
+            return _missing(t("Tahmini Alman notun {grade}, sınır {limit}.", **shown))
 
 
 _CEFR_ORDER = ["A1", "A2", "B1", "B2", "C1", "C2"]
@@ -135,54 +139,70 @@ def _covers(own, needed) -> bool:
 
 def _language(value, own) -> Outcome:
     if not value.required:
-        return _met("Bu dil için belge istenmiyor.")
+        return _met(t("Bu dil için belge istenmiyor."))
     needed = text.describe("language", value)
     if own is None:
-        return _missing(f"Belgen yok; istenen: {needed}.")
+        return _missing(t("Belgen yok; istenen: {needed}.", needed=needed))
     comparable = [cert for cert in value.accepted if cert.test == own.test]
     mine = text.certificate(own)
     if not comparable:
         return _unclear(
-            f"{mine} kaynakta geçmiyor ve resmi denkliği kayıtlı değil; istenen: {needed}."
+            t(
+                "{mine} kaynakta geçmiyor ve resmi denkliği kayıtlı değil; istenen: {needed}.",
+                mine=mine,
+                needed=needed,
+            )
         )
     if any(_covers(own, cert) for cert in comparable):
-        return _met(f"{mine} yeterli.")
-    return _missing(f"{mine} yetmiyor; istenen: {needed}.")
+        return _met(t("{mine} yeterli.", mine=mine))
+    return _missing(t("{mine} yetmiyor; istenen: {needed}.", mine=mine, needed=needed))
 
 
 def _ects(value, profile, _ctx) -> Outcome:
     own = getattr(profile, "total_ects", None)
     if own is None:
-        return _unclear("Profilinde toplam AKTS yok.")
-    reason = f"{own} AKTS'n var, en az {value.min_ects} isteniyor."
+        return _unclear(t("Profilinde toplam AKTS yok."))
+    reason = t("{own} AKTS'n var, en az {needed} isteniyor.", own=own, needed=value.min_ects)
     return _met(reason) if own >= value.min_ects else _missing(reason)
 
 
 def _subject_ects(value, profile, _ctx) -> Outcome:
     if not value.areas:
-        return _met("Alan bazlı alt sınır yok.")
+        return _met(t("Alan bazlı alt sınır yok."))
     own = getattr(profile, "subject_ects", {})
     short = [a for a in value.areas if a.area in own and own[a.area] < a.min_ects]
     if short:
         parts = [f"{text.subject_area(a.area)} {own[a.area]}/{a.min_ects}" for a in short]
-        return _missing(f"Alan AKTS'si yetmiyor: {', '.join(parts)}.")
+        return _missing(t("Alan AKTS'si yetmiyor: {areas}.", areas=", ".join(parts)))
     unknown = [text.subject_area(a.area) for a in value.areas if a.area not in own]
     if unknown:
-        return _unclear(f"Profilinde şu alanların AKTS'si yok: {', '.join(unknown)}.")
-    return _met("Alan AKTS'lerinin hepsi yeterli.")
+        return _unclear(t("Profilinde şu alanların AKTS'si yok: {areas}.", areas=", ".join(unknown)))
+    return _met(t("Alan AKTS'lerinin hepsi yeterli."))
 
 
 def _tuition(value, profile, _ctx) -> Outcome:
     if not value.charged:
-        return _met("AB dışı öğrenciden ücret alınmıyor.")
+        return _met(t("AB dışı öğrenciden ücret alınmıyor."))
     if profile.is_eu_citizen:
-        return _met("Ücret yalnızca AB dışı öğrenciler için.")
+        return _met(t("Ücret yalnızca AB dışı öğrenciler için."))
     amount = text.describe("tuition", value)
-    if not profile.only_free:
-        return _met(f"AB dışı öğrenciye ücretli: {amount}.")
+    fee, limit = value.eur_per_semester, profile.max_tuition
+    if limit is None or (fee is not None and fee <= limit):
+        return _met(t("AB dışı öğrenciye ücretli: {amount}.", amount=amount))
     if profile.is_eu_citizen is None:
-        return _unclear("AB dışı öğrenciye ücretli; profilinde vatandaşlık bilgisi yok.")
-    return _eliminated(f"AB dışı öğrenciye ücretli ({amount}), sen yalnızca ücretsiz istedin.")
+        return _unclear(t("AB dışı öğrenciye ücretli; profilinde vatandaşlık bilgisi yok."))
+    if limit == 0:
+        return _eliminated(
+            t("AB dışı öğrenciye ücretli ({amount}), sen yalnızca ücretsiz istedin.", amount=amount)
+        )
+    shown = text.euros(limit)
+    if fee is None:
+        return _unclear(
+            t("AB dışı öğrenciye ücretli. Kaynakta tutar yazmıyor, sınırın {limit}.", limit=shown)
+        )
+    return _eliminated(
+        t("AB dışı öğrenciye ücretli ({amount}), sınırın {limit}.", amount=amount, limit=shown)
+    )
 
 
 def applicable_dates(value: DateValue, is_eu_citizen: bool | None) -> set[date]:
@@ -197,27 +217,29 @@ def applicable_dates(value: DateValue, is_eu_citizen: bool | None) -> set[date]:
 
 def _dated(value: DateValue, profile, ctx: Context, decide: Callable[[date], Outcome]) -> Outcome:
     if value.type == "rolling":
-        return _met("Sürekli başvuru alıyor.")
+        return _met(t("Sürekli başvuru alıyor."))
     if value.intake != ctx.intake:
         return _unclear(
-            f"Tarih {text.intake(value.intake)} için; "
-            f"{text.intake(ctx.intake)} tarihi henüz belli değil, bu yüzden tahmini."
+            t(
+                "Tarih {stated} için; {wanted} tarihi henüz belli değil, bu yüzden tahmini.",
+                stated=text.intake(value.intake),
+                wanted=text.intake(ctx.intake),
+            )
         )
     if profile.is_eu_citizen is None and any(e.audience != "all" for e in value.entries):
-        return _unclear("Tarih vatandaşlığa göre değişiyor; profilinde vatandaşlık bilgisi yok.")
+        return _unclear(t("Tarih vatandaşlığa göre değişiyor; profilinde vatandaşlık bilgisi yok."))
     dates = applicable_dates(value, profile.is_eu_citizen)
     if len(dates) != 1:
-        return _unclear("Kaynakta senin başvuru grubun için tarih yok.")
+        return _unclear(t("Kaynakta senin başvuru grubun için tarih yok."))
     return decide(dates.pop())
 
 
 def _deadline(value, profile, ctx) -> Outcome:
-    year_note = text.year_note(value)
-
     def decide(last_day: date) -> Outcome:
+        day = text.day(last_day) + text.year_note(value)
         if last_day < ctx.today:
-            return _eliminated(f"Son başvuru tarihi geçti: {text.day(last_day)}{year_note}.")
-        return _met(f"Son başvuru {text.day(last_day)}{year_note}.")
+            return _eliminated(t("Son başvuru tarihi geçti: {day}.", day=day))
+        return _met(t("Son başvuru {day}.", day=day))
 
     return _dated(value, profile, ctx, decide)
 
@@ -225,43 +247,50 @@ def _deadline(value, profile, ctx) -> Outcome:
 def _start_date(value, profile, ctx) -> Outcome:
     def decide(first_day: date) -> Outcome:
         if first_day > ctx.today:
-            return _met(f"Başvuru {text.day(first_day)} tarihinde açılıyor.")
-        return _met(f"Başvuru {text.day(first_day)} tarihinde açıldı.")
+            return _met(t("Başvuru {day} tarihinde açılıyor.", day=text.day(first_day)))
+        return _met(t("Başvuru {day} tarihinde açıldı.", day=text.day(first_day)))
 
     return _dated(value, profile, ctx, decide)
 
 
 def _uni_assist(value, _profile, _ctx) -> Outcome:
-    return _met(f"Başvuru yolu: {text.describe('uni_assist', value)}.")
+    return _met(t("Başvuru yolu: {route}.", route=text.describe("uni_assist", value)))
 
 
 def _early_application(value, profile, _ctx) -> Outcome:
     completed = getattr(profile, "degree_completed", None)
     if completed:
-        return _met("Diploman var.")
+        return _met(t("Diploman var."))
     if not value.allowed:
         if completed is None:
-            return _unclear("Başvuruda diploma isteniyor; profilinde mezuniyet bilgisi yok.")
-        return _missing("Başvuruda diploma isteniyor, henüz mezun değilsin.")
+            return _unclear(t("Başvuruda diploma isteniyor; profilinde mezuniyet bilgisi yok."))
+        return _missing(t("Başvuruda diploma isteniyor, henüz mezun değilsin."))
     if value.min_ects is None:
-        return _met("Diploma çıkmadan başvurabilirsin.")
+        return _met(t("Diploma çıkmadan başvurabilirsin."))
     own = getattr(profile, "current_ects", None)
     if own is None:
         return _unclear(
-            f"Diploma çıkmadan en az {value.min_ects} AKTS isteniyor; profilinde şu anki AKTS yok."
+            t(
+                "Diploma çıkmadan en az {needed} AKTS isteniyor; profilinde şu anki AKTS yok.",
+                needed=value.min_ects,
+            )
         )
-    reason = f"Diploma çıkmadan en az {value.min_ects} AKTS isteniyor, şu an {own} AKTS'n var."
+    reason = t(
+        "Diploma çıkmadan en az {needed} AKTS isteniyor, şu an {own} AKTS'n var.",
+        needed=value.min_ects,
+        own=own,
+    )
     return _met(reason) if own >= value.min_ects else _missing(reason)
 
 
 def _availability(value, _profile, _ctx) -> Outcome:
     if value.open:
-        return _met("Program başvuruya açık.")
-    return _eliminated("Program kapandı.")
+        return _met(t("Program başvuruya açık."))
+    return _eliminated(t("Program kapandı."))
 
 
 def _text(_value, _profile, _ctx) -> Outcome:
-    return _unclear("Bu şart otomatik karşılaştırılmıyor, kaynağı kendin kontrol et.")
+    return _unclear(t("Bu şart otomatik karşılaştırılmıyor, kaynağı kendin kontrol et."))
 
 
 _RULES = {
@@ -281,15 +310,15 @@ _RULES = {
 def evaluate(req: Requirement, profile, today: date, intake: str) -> Outcome:
     # These checks come first, so an unapproved value can never decide anything.
     if req.review_status == "absent":
-        return _unclear("Bu şart henüz girilmedi.")
+        return _unclear(t("Bu şart henüz girilmedi."))
     if req.review_status == "rejected":
-        return _unclear("Çıkarılan değer reddedildi, doğru değer henüz girilmedi.")
+        return _unclear(t("Çıkarılan değer reddedildi, doğru değer henüz girilmedi."))
     if req.review_status == "pending":
-        return _unclear("Değer onaylanmadığı için hesaba katılmadı.")
+        return _unclear(t("Değer onaylanmadığı için hesaba katılmadı."))
     if req.ambiguous:
-        return _unclear(req.note or "Kaynaktaki ifade yoruma açık.")
+        return _unclear(t(req.note) if req.note else t("Kaynaktaki ifade yoruma açık."))
     if req.value is None:
-        return _unclear("Kaynak bu şart hakkında bir şey yazmıyor.")
+        return _unclear(t("Kaynak bu şart hakkında bir şey yazmıyor."))
     if req.kind == "language":
         return _language(req.value, getattr(profile, req.field))
     return _RULES[req.kind](req.value, profile, Context(today, intake))

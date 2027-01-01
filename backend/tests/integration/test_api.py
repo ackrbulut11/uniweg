@@ -15,7 +15,7 @@ TAU_MASTER = {
     "english": {"test": "toefl_ibt_120", "total": 80},
     "german": {"test": "testdaf", "reading": 4, "listening": 3, "writing": 4, "speaking": 3},
     "is_eu_citizen": False,
-    "only_free": True,
+    "max_tuition": 0,
     "study_areas": ["computer_engineering"],
 }
 ALL_FOURS = {"test": "testdaf", "reading": 4, "listening": 4, "writing": 4, "speaking": 4}
@@ -63,7 +63,7 @@ def test_withdrawing_an_approval_removes_the_match(api):
 
 
 def test_testdaf_goal_opens_the_program_with_a_german_requirement(api):
-    profile = TAU_MASTER | {"only_free": False, "degree_completed": True, "english": None}
+    profile = TAU_MASTER | {"max_tuition": None, "degree_completed": True, "english": None}
     body = {"profile": profile, "testdaf": ALL_FOURS}
     changes = api.post("/api/rank/testdaf", json=body).json()["changes"]
     # B still has a past deadline and unapproved values, so it becomes unclear, not met.
@@ -97,6 +97,11 @@ def test_profile_is_neither_logged_nor_stored(api, conn, caplog):
         "programs", "sources", "source_versions", "requirements", "chunks", "schema_migrations",
         "snapshots",
     }  # fmt: skip
+
+
+def test_a_negative_fee_limit_is_refused(api):
+    response = api.post("/api/rank", json={"profile": TAU_MASTER | {"max_tuition": -1}})
+    assert response.status_code == 422
 
 
 # --- Review screen
@@ -225,6 +230,18 @@ def test_correction_from_the_review_page(api):
     [item] = [i for i in items if (i["program_id"], i["field"]) == ("ornek-a-ki", "total_ects")]
     assert (item["value_text"], item["review_status"]) == ("En az 180 AKTS", "approved")
     assert item["hint"]
+
+
+@pytest.mark.parametrize(
+    ("value", "absent"), [("kaynakta yok", True), ("yoruma açık", False), ("180", False)]
+)
+def test_review_says_whether_the_source_is_silent(api, value, absent):
+    """Its own field: the text of the value depends on the language."""
+    body = {"value": value, "quote": "mit mindestens 180 ECTS-Punkten"}
+    assert api.post(CORRECTION, json=body).status_code == 204
+    items = api.get("/api/review", headers={"Accept-Language": "de"}).json()
+    [item] = [i for i in items if (i["program_id"], i["field"]) == ("ornek-a-ki", "total_ects")]
+    assert item["is_absent"] is absent
 
 
 @pytest.mark.parametrize(

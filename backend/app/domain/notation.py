@@ -12,6 +12,7 @@ from pydantic import ValidationError
 from app.catalog import load_catalog
 from app.domain.intakes import resolve
 from app.domain.values import Strict, parse_value
+from app.language import t
 
 HINTS = {
     "grade": "2,5 | sınır yok",
@@ -47,7 +48,8 @@ def parse(kind: str, text: str, target_intake: str) -> Strict:
         raw = _PARSERS[kind](text.strip(), target_intake)
         return parse_value(kind, raw)
     except (ValueError, ValidationError) as error:
-        raise NotationError(f"“{text}” anlaşılmadı. Örnek: {HINTS[kind]}") from error
+        message = t("“{typed}” anlaşılmadı. Örnek: {example}", typed=text, example=HINTS[kind])
+        raise NotationError(message) from error
 
 
 def read(kind: str, text: str, target_intake: str) -> Reading:

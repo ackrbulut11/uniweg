@@ -11,6 +11,7 @@ from app.catalog import load_catalog
 from app.domain import text
 from app.domain.contradictions import differing_sentence
 from app.domain.values import parse_value
+from app.language import t
 from app.rag.query import understand
 
 
@@ -32,7 +33,7 @@ def _is_usable(row: dict) -> bool:
 
 
 def _label(row: dict) -> str:
-    return load_catalog().field(row["degree_level"], row["field"]).label
+    return t(load_catalog().field(row["degree_level"], row["field"]).label)
 
 
 def _value(row: dict):
@@ -43,14 +44,16 @@ def _value(row: dict):
 def _alternatives(row: dict, rows: list[dict]) -> str:
     """The other side of an OR requirement. Without it the value would look mandatory."""
     others = [
-        f"{_label(other)}: {text.describe(*_value(other)) if _is_usable(other) else 'kontrol edilmedi'}"
+        f"{_label(other)}: {text.describe(*_value(other)) if _is_usable(other) else t('kontrol edilmedi')}"
         for other in rows
         if row["alternative_group"]
         and other["program_id"] == row["program_id"]
         and other["alternative_group"] == row["alternative_group"]
         and other["field"] != row["field"]
     ]
-    return f" (bunun yerine şu da yeter: {', '.join(others)})" if others else ""
+    if not others:
+        return ""
+    return " " + t("(bunun yerine şu da yeter: {others})", others=", ".join(others))
 
 
 def _document(row: dict, alternatives: str) -> Document:

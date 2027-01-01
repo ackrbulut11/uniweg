@@ -29,7 +29,7 @@
       writing: 4
       speaking: 3
     is_eu_citizen: false
-    only_free: true
+    max_tuition: 0
     current_ects: 200
   expect:
     ornek-ingilizce: met
@@ -64,7 +64,7 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: true
+    max_tuition: 0
     current_ects: 200
   expect:
     ornek-ingilizce: met
@@ -98,7 +98,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: met
     ornek-iki-yol: met
@@ -129,7 +128,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
     current_ects: 200
   expect:
     ornek-ingilizce: met
@@ -161,7 +159,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: met
     ornek-iki-yol: met
@@ -192,7 +189,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: unclear
     ornek-iki-yol: met
@@ -223,7 +219,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: missing
     ornek-iki-yol: met
@@ -255,7 +250,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: missing
     ornek-iki-yol: unclear
@@ -287,7 +281,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: missing
     ornek-iki-yol: missing
@@ -310,7 +303,6 @@
       computer_science: 98
     degree_completed: true
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: missing
     ornek-iki-yol: missing
@@ -349,7 +341,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: missing
     ornek-iki-yol: met
@@ -380,7 +371,6 @@
       test: dsh
       level: 2
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: met
     ornek-iki-yol: met
@@ -410,7 +400,6 @@
       test: dsh
       level: 1
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: met
     ornek-iki-yol: met
@@ -442,7 +431,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: missing
     ornek-iki-yol: met
@@ -472,7 +460,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: unclear
     ornek-iki-yol: met
@@ -497,7 +484,7 @@
       test: cefr
       level: B2
     is_eu_citizen: false
-    only_free: true
+    max_tuition: 0
   expect:
     ornek-ingilizce: met
     ornek-iki-yol: eliminated
@@ -529,7 +516,6 @@
       test: cefr
       level: C1
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: unclear
     ornek-iki-yol: met
@@ -557,7 +543,6 @@
       test: cefr
       level: C1
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: missing
     ornek-iki-yol: unclear
@@ -589,7 +574,7 @@
       test: cefr
       level: B2
     is_eu_citizen: true
-    only_free: true
+    max_tuition: 0
   expect:
     ornek-ingilizce: met
     ornek-iki-yol: met
@@ -618,7 +603,7 @@
       test: cefr
       level: B2
     is_eu_citizen: true
-    only_free: true
+    max_tuition: 0
   expect:
     ornek-ingilizce: missing
     ornek-iki-yol: missing
@@ -654,7 +639,7 @@
       listening: 4
       writing: 4
       speaking: 4
-    only_free: true
+    max_tuition: 0
   expect:
     ornek-ingilizce: met
     ornek-iki-yol: unclear
@@ -684,7 +669,6 @@
       listening: 4
       writing: 4
       speaking: 4
-    only_free: false
   expect:
     ornek-ingilizce: met
     ornek-iki-yol: unclear
@@ -715,7 +699,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
     current_ects: 139
   expect:
     ornek-ingilizce: missing
@@ -750,7 +733,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
     current_ects: 140
   expect:
     ornek-ingilizce: met
@@ -783,7 +765,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: unclear
     ornek-iki-yol: unclear
@@ -810,7 +791,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: unclear
     ornek-iki-yol: unclear
@@ -859,7 +839,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: unclear
     ornek-iki-yol: unclear
@@ -890,7 +869,6 @@
       writing: 4
       speaking: 4
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: unclear
     ornek-iki-yol: met
@@ -918,7 +896,6 @@
       test: cefr
       level: B2
     is_eu_citizen: false
-    only_free: false
   expect:
     ornek-ingilizce: missing
     ornek-iki-yol: unclear
@@ -936,7 +913,6 @@
   profile:
     degree_level: bachelor
     is_eu_citizen: false
-    only_free: false
     german:
       test: testdaf
       reading: 4
@@ -952,7 +928,6 @@
   profile:
     degree_level: bachelor
     is_eu_citizen: false
-    only_free: false
     german:
       test: testdaf
       reading: 4
@@ -969,7 +944,7 @@
   profile:
     degree_level: bachelor
     is_eu_citizen: false
-    only_free: true
+    max_tuition: 0
     english:
       test: ielts
       overall: '7.0'
@@ -983,7 +958,6 @@
   profile:
     degree_level: bachelor
     is_eu_citizen: false
-    only_free: false
     german:
       test: dsh
       level: 1
@@ -1000,7 +974,7 @@
       test: dsh
       level: 2
     is_eu_citizen: true
-    only_free: true
+    max_tuition: 0
   expect: {}
   fails: []
 
@@ -1010,7 +984,6 @@
   profile:
     degree_level: doctorate
     is_eu_citizen: false
-    only_free: false
     english:
       test: cefr
       level: C1
@@ -1027,7 +1000,6 @@
   profile:
     degree_level: doctorate
     is_eu_citizen: false
-    only_free: false
     english:
       test: cefr
       level: B2
@@ -1045,7 +1017,7 @@
   profile:
     degree_level: doctorate
     is_eu_citizen: false
-    only_free: true
+    max_tuition: 0
     english:
       test: ielts
       overall: '7.5'
@@ -1062,7 +1034,6 @@
   profile:
     degree_level: doctorate
     is_eu_citizen: false
-    only_free: false
     german:
       test: testdaf
       reading: 4

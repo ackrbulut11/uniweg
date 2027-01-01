@@ -124,3 +124,11 @@ Süreler 1297 parçayla ölçüldü, bütün sorgu veritabanında yaklaşık 4 m
 - **Ayar setinde 22, kontrolde 17. Hangisini söylersin?** 17. Ayar setine bakarak karar verdik, yani o sayı kendi sorularımıza uydu.
 - **HNSW neden yok?** Yaklaşık arama hız için doğruluktan verir. 3 ms'lik sorguda kazanacak bir şey yok.
 - **Sözlük genişledikçe ne olur?** Elle bakım ister ve iki anlamlı kelimeler yanlış eşleşebilir ("not" hem puan hem İngilizce bir kelime).
+
+## Almanca ve İngilizce sorular (2 Ocak 2027)
+
+`config/search.yaml` içindeki sözlük artık üç dilde. Ayrı listeler yapmadım, çünkü site Almanca açılıyor ve Almanca ekranda Türkçe soru yazan da olacak.
+
+Zor olan ortak kelimelerdi: "not" Türkçede puan, İngilizcede "değil". Böyle kelimeler yalnızca soruda açıkça yabancı bir kelime ("the", "ich") varsa yok sayılır. "noter" ise artık "not" sanılmıyor; iki kelime aynı başlıyorsa uzun olan geçerli.
+
+24'er soruluk iki kontrol setinde Hit@5 değişmedi (23/24 ve 22/24). Almanca ve İngilizce için 62 soruluk test yalnızca konunun ve üniversitenin doğru anlaşıldığına bakıyor; bu dillerde Hit@5 ölçülmedi.

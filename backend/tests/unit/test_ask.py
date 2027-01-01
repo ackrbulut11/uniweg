@@ -1,8 +1,21 @@
+import hashlib
+
 import pytest
 from langchain_core.documents import Document
+from langchain_core.messages import AIMessage
+from langchain_core.runnables import RunnableLambda
 
-from app.rag.ask import PROMPT, checked_claims, cited_numbers, format_sources, hide_personal_data
-from app.rag.llm import load_chat_model
+from app.language import use_language
+from app.rag.ask import (
+    PROMPT,
+    ask,
+    checked_claims,
+    cited_numbers,
+    format_sources,
+    hide_personal_data,
+)
+from app.rag.facts import approved_facts
+from app.rag.llm import ChatModel, load_chat_model
 from app.settings import Settings
 
 
@@ -42,7 +55,9 @@ def test_hidden_characters_do_not_help_a_closing_tag(gap):
 
 def test_braces_in_a_page_do_not_break_the_prompt():
     sources = format_sources([page("{not_a_variable} {{x}}")])
-    messages = PROMPT.format_messages(not_found="YOK", sources=sources, question="?")
+    messages = PROMPT.format_messages(
+        not_found="YOK", answer_language="Türkçe", sources=sources, question="?"
+    )
     assert "{not_a_variable} {{x}}" in messages[1].content
 
 
@@ -90,9 +105,81 @@ def test_fake_model_without_a_key_says_that_it_is_fake():
     chat = load_chat_model(_settings(llm_api_key=""))
     assert chat.is_fake
     assert "sahte model" in chat.model.invoke("?").content
+    with use_language("en"):
+        assert "fake model" in chat.model.invoke("?").content
 
 
 def test_model_name_comes_from_the_configuration():
     chat = load_chat_model(_settings(llm_api_key="test", llm_model="gemini-x"))
     assert not chat.is_fake
     assert "gemini-x" in chat.model.model
+
+
+def _system_prompt(language):
+    """The rules the model gets for a question in this language."""
+    seen = []
+
+    def reply(prompt):
+        seen.extend(prompt.to_messages())
+        return AIMessage("BULUNAMADI")
+
+    with use_language(language):
+        chat = ChatModel(RunnableLambda(reply), is_fake=True)
+        ask("VPD?", RunnableLambda(lambda _: []), chat, lambda _: [PASSAGE])
+    return seen[0].content
+
+
+PASSAGE = Document(
+    "Kein VPD.",
+    metadata={
+        "university": "Uni A", "program": "KI", "heading": "", "page": None, "url": "https://x.de",
+        "is_example": False, "fetched_at": "2027-01-01T00:00:00Z", "value_text": "", "field": "text",
+        "value": ("text", None),
+    },
+)
+TURKISH_PROMPT_SHA256 = "f8f83d0dfb1c88989b41d9cbb1d9083ff0620b9a792310184c827940c32fe3fd"
+
+
+def test_turkish_prompt_is_the_one_that_was_measured():
+    prompt = _system_prompt("tr")
+    assert prompt.endswith("\n- Kısa ve Türkçe cevap ver.")
+    assert hashlib.sha256(prompt.encode()).hexdigest() == TURKISH_PROMPT_SHA256
+
+
+@pytest.mark.parametrize(("language", "name"), [("de", "Almanca"), ("en", "İngilizce")])
+def test_answer_is_written_in_the_language_of_the_request(language, name):
+    turkish, other = _system_prompt("tr"), _system_prompt(language)
+    # Only this word differs. The model answers the same token if it finds nothing.
+    assert other == turkish.replace("Kısa ve Türkçe cevap", f"Kısa ve {name} cevap")
+    assert "BULUNAMADI" in other
+
+
+def _requirement(field, value, **other):
+    return {
+        "program_id": "a", "university": "Uni A", "program": "KI", "degree_level": "master",
+        "field": field, "value": value, "ambiguous": False, "review_status": "approved",
+        "alternative_group": "sprache", "quote": "Deutsch B2 oder Englisch", "url": "https://x.de",
+        "is_example": False, "checked_at": "2027-01-01T00:00:00Z",
+    } | other  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("language", "label", "other"),
+    [
+        ("tr", "Almanca", " (bunun yerine şu da yeter: İngilizce: kontrol edilmedi)"),
+        ("de", "Deutsch", " (oder stattdessen: Englisch: nicht geprüft)"),
+        ("en", "German", " (or instead: English: not checked)"),
+    ],
+)
+def test_approved_value_is_worded_in_the_language_of_the_request(monkeypatch, language, label, other):
+    rows = [
+        _requirement("german", {"required": True, "accepted": [{"test": "dsh", "level": 2}]}),
+        _requirement("english", None, review_status="open"),
+    ]
+    monkeypatch.setattr("app.rag.facts.queries.list_shown_requirements", lambda conn: rows)
+    with use_language(language):
+        [fact] = approved_facts(None, "DSH?")
+        assert "ONAYLI TABLO" in format_sources([fact])  # the rules of the prompt name it
+    assert fact.metadata["heading"] == label
+    assert fact.metadata["value_text"] == f"DSH-2{other}"
+    assert fact.page_content.startswith(f"{label}: DSH-2{other}\n")

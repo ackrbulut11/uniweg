@@ -13,12 +13,8 @@ from langchain_core.messages import AIMessage
 from langchain_core.runnables import Runnable
 from pydantic import BaseModel
 
+from app.language import t
 from app.settings import Settings
-
-FAKE_ANSWER = (
-    "ÖRNEK CEVAP: API anahtarı olmadığı için bu cümleyi sahte model yazdı. "
-    "Sorunla en yakın kaynak parçası bu. [1]"
-)
 
 MAX_TRIES = 3
 DEFAULT_WAIT_SECONDS = 60
@@ -35,10 +31,22 @@ class ChatModel:
     is_fake: bool
 
 
+class _FakeModel(FakeListChatModel):
+    """Says in the language of the request that there is no real model."""
+
+    responses: list[str] = []
+
+    def _call(self, *_args, **_kwargs) -> str:
+        return t(
+            "ÖRNEK CEVAP: API anahtarı olmadığı için bu cümleyi sahte model yazdı. "
+            "Sorunla en yakın kaynak parçası bu. [1]"
+        )
+
+
 def load_chat_model(settings: Settings, timeout: int = 30) -> ChatModel:
     key = settings.llm_api_key.get_secret_value()
     if not key:
-        return ChatModel(FakeListChatModel(responses=[FAKE_ANSWER]), is_fake=True)
+        return ChatModel(_FakeModel(), is_fake=True)
     model = init_chat_model(
         settings.llm_model,
         model_provider=settings.llm_provider,
@@ -73,6 +81,23 @@ def structured_output(model: BaseChatModel, schema: type[BaseModel]) -> Runnable
     return model.with_structured_output(schema, method="json_schema", include_raw=True) | checked
 
 
+@dataclass(frozen=True)
+class Quota:
+    """What a refused request says about the quota that is used up."""
+
+    seconds: int | None  # until the next try, if the error names it
+    is_daily: bool  # does not come back while we wait
+
+
+def read_quota(error: ModelRateLimitError) -> Quota:
+    """Google names the quota and the delay only inside the error text:
+    'quotaId': 'GenerateRequestsPerDay...', 'retryDelay': '37s'"""
+    delay = re.search(r"retryDelay\W+(\d+(?:\.\d+)?)s", str(error))
+    seconds = math.ceil(float(delay[1])) if delay else None
+    is_long = seconds is not None and seconds > MAX_WAIT_SECONDS
+    return Quota(seconds, is_daily="PerDay" in str(error) or is_long)
+
+
 def wait_for_quota[T](call: Callable[..., T], *args) -> T:
     """Calls again when the quota of the minute is used up. Only for commands: a web
     request must fail at once instead."""
@@ -80,16 +105,9 @@ def wait_for_quota[T](call: Callable[..., T], *args) -> T:
         try:
             return call(*args)
         except ModelRateLimitError as error:
-            seconds = _retry_delay(str(error))
-            # The quota of a day does not come back while we wait.
-            used_up = "PerDay" in str(error) or seconds > MAX_WAIT_SECONDS
-            if used_up or attempt == MAX_TRIES:
+            quota = read_quota(error)
+            if quota.is_daily or attempt == MAX_TRIES:
                 raise
+            seconds = DEFAULT_WAIT_SECONDS if quota.seconds is None else quota.seconds
             print(f"  Kota doldu, {seconds} saniye bekleniyor ({attempt}/{MAX_TRIES})", flush=True)
             sleep(seconds)
-
-
-def _retry_delay(message: str) -> int:
-    """Google names the delay only inside the error text: 'retryDelay': '37s'"""
-    delay = re.search(r"retryDelay\W+(\d+(?:\.\d+)?)s", message)
-    return math.ceil(float(delay[1])) if delay else DEFAULT_WAIT_SECONDS
