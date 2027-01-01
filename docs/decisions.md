@@ -64,3 +64,16 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 - **Tablo çıkarma bir kelime bile kaybettirirse** o sayfanın düz metni kullanılır. Würzburg Informatik yönetmeliğinin üç sayfasında oldu.
 - **300 karakterden kısa sayfa hata sayılır** (giriş ya da çerez ekranı olabilir), eski metin kalır.
 - **Güncel metin `sources.current_version_id` ile işaretli.** Sayfa eski haline dönebilir, yani "en yeni satır" her zaman doğru değildir.
+
+## B3 ve B4: Cevap anahtarı ve çıkarma (1 Ocak 2027)
+
+- **Kontrol soruları kalktı.** Senin isteğinle; soru ve cevaplar öğrenme notlarında.
+- **Cevap anahtarı YAML**, CSV değil. Excel "6.5" ya da "15.07" yazısını tarihe veya sayıya çevirebilir.
+- **İki kaynak eklendi:** Würzburg'un ücret sayfası ve TU Darmstadt'ın uluslararası başvuru sayfası. Bu bilgiler listedeki sayfalarda geçmiyordu.
+- **TU Darmstadt ve Frankfurt için AB dışı ücretini açıkça yazan merkezi bir resmi sayfa bulamadım.** Kaynak eklenmezse bu alan "kaynakta yok" olur ve iki program en iyi ihtimalle "belirsiz" çıkar.
+- **Yılı yazmayan tarih** ("bis 15. Juli") hedef dönemin yılına yazılır ve yanında "(kaynakta yıl yazmıyor)" görünür. Onaylarsan şart tutuyor sayılır, son başvuru listede "tahmini" kalır.
+- **Kış dönemi tarihleri** bir önceki Kasım'dan Ekim'e, yaz dönemi tarihleri bir önceki Haziran'dan Mayıs'a kadar o dönemin sayılır.
+- **Listede olmayan alan AKTS'si** (örneğin veritabanı) şartı "yoruma açık" yapar ve notta yazar; sessizce atlanmaz.
+- **"İngilizce veya Almanca"nın bir yarısı okunamazsa** öteki yarı da "yoruma açık" olur. Yoksa tek başına zorunlu şart gibi görünürdü.
+- **Elle düzeltilen değer hemen onaylı sayılır**, çünkü kontrol eden sensin. Alıntı yine kaynakta geçmek zorunda.
+- **Program başına tek LLM çağrısı.** En uzun prompt yaklaşık 133 bin karakter (Würzburg Informatik).

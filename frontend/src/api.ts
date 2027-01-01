@@ -87,7 +87,9 @@ export interface ReviewItem {
   university: string;
   program: string;
   is_example: boolean;
+  field: string;
   label: string;
+  hint: string;
   value_text: string;
   quote: string | null;
   url: string | null;
@@ -161,4 +163,6 @@ export const api = {
   review: () => request<ReviewItem[]>("/review"),
   decide: (id: number, review_status: ReviewStatus) =>
     request<void>(`/review/${id}`, { review_status }),
+  correct: (item: ReviewItem, value: string, quote: string) =>
+    request<void>(`/review/${item.program_id}/${item.field}/correction`, { value, quote }),
 };

@@ -7,6 +7,7 @@ from psycopg import Connection
 
 from app import queries
 from app.catalog import load_catalog
+from app.domain.notation import NotationError, read
 from app.domain.quotes import quote_in_source
 from app.domain.ranking import Program
 from app.domain.rules import Evidence, Requirement
@@ -26,13 +27,16 @@ def record_requirement(
     quote: str | None,
     source_version_id: int | None,
     checked_at: date,
+    origin: str,
     ambiguous: bool = False,
     note: str | None = None,
     alternative_group: str | None = None,
+    history_only: bool = False,
 ) -> int:
     """Stores a value as 'pending' and replaces the previous one for this field.
 
-    value=None means the source does not state the requirement.
+    value=None means the source does not state the requirement. history_only keeps
+    the previous value in use and stores this one next to it, for the evaluation.
     """
     degree = queries.get_program_degree(conn, program_id)
     if degree is None:
@@ -51,7 +55,8 @@ def record_requirement(
             raise RejectedValue(f"{program_id}/{field}: the quote is not in the source text")
 
     with conn.transaction():
-        queries.supersede_requirement(conn, program_id, field)
+        if not history_only:
+            queries.supersede_requirement(conn, program_id, field)
         return queries.insert_requirement(
             conn,
             program_id=program_id,
@@ -63,7 +68,49 @@ def record_requirement(
             ambiguous=ambiguous,
             note=note,
             alternative_group=alternative_group,
+            origin=origin,
+            history_only=history_only,
         )
+
+
+def correct_requirement(
+    conn: Connection, program_id: str, field: str, text: str, quote: str | None
+) -> None:
+    """Stores a value a person typed. It needs a real quote like any other value, and
+    it is approved at once, because the person is the reviewer."""
+    degree = queries.get_program_degree(conn, program_id)
+    try:
+        spec = load_catalog().field(degree, field)
+    except KeyError as error:
+        raise RejectedValue("Böyle bir program ya da alan yok.") from error
+    try:
+        reading = read(spec.kind, text, load_catalog().target_intake)
+    except NotationError as error:
+        raise RejectedValue(str(error)) from error
+
+    texts = queries.list_program_texts(conn, program_id)
+    source = None
+    if reading.state == "absent":
+        quote = None
+    else:
+        source = next((t for t in texts if quote and quote_in_source(quote, t["content"])), None)
+        if source is None:
+            raise RejectedValue("Alıntı bu programın kaynaklarında harfi harfine geçmiyor.")
+    current = queries.get_current_requirement(conn, program_id, field)
+    with conn.transaction():
+        requirement_id = record_requirement(
+            conn,
+            program_id=program_id,
+            field=field,
+            value=reading.value and reading.value.model_dump(mode="json"),
+            quote=quote,
+            source_version_id=source and source["source_version_id"],
+            checked_at=source["checked_at"] if source else min(t["checked_at"] for t in texts),
+            ambiguous=reading.state == "ambiguous",
+            alternative_group=current and current["alternative_group"],
+            origin="manual",
+        )
+        queries.set_review_status(conn, requirement_id, "approved")
 
 
 def to_requirement(row: dict, degree_level: str) -> Requirement:

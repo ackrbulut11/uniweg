@@ -42,6 +42,7 @@ def _seed_file(conn: Connection, path: Path) -> bool:
             program_id=program["program_id"],
             source_version_id=version_id,
             checked_at=EXAMPLES_WRITTEN_ON,
+            origin="example",
             **{"quote": None} | item,
         )
         queries.set_review_status(conn, requirement_id, review_status)

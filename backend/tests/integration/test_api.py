@@ -158,3 +158,34 @@ def test_failing_model_gives_a_clear_error_without_the_question(make_client, cap
     response = make_client().post("/api/ask", json={"question": "gizli soru"})
     assert response.status_code == 503
     assert "gizli soru" not in caplog.text + response.text
+
+
+CORRECTION = "/api/review/ornek-a-ki/total_ects/correction"
+
+
+def test_correction_from_the_review_page(api):
+    body = {"value": "180", "quote": "mit mindestens 180 ECTS-Punkten"}
+    assert api.post(CORRECTION, json=body).status_code == 204
+    items = api.get("/api/review").json()
+    [item] = [i for i in items if (i["program_id"], i["field"]) == ("ornek-a-ki", "total_ects")]
+    assert (item["value_text"], item["review_status"]) == ("En az 180 AKTS", "approved")
+    assert item["hint"]
+
+
+@pytest.mark.parametrize(
+    ("body", "message"),
+    [
+        ({"value": "çok", "quote": "mit mindestens 180 ECTS-Punkten"}, "anlaşılmadı"),
+        ({"value": "180", "quote": "180 Punkte sind nötig"}, "harfi harfine"),
+        ({"value": "180", "quote": None}, "harfi harfine"),
+    ],
+)
+def test_correction_without_proof_is_refused(api, body, message):
+    response = api.post(CORRECTION, json=body)
+    assert response.status_code == 422
+    assert message in response.json()["detail"]
+
+
+def test_correction_is_refused_from_elsewhere(make_client):
+    client = make_client(client=("192.168.1.5", 50000))
+    assert client.post(CORRECTION, json={"value": "180", "quote": "x"}).status_code == 403

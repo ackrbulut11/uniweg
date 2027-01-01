@@ -2,7 +2,7 @@
 
 Almanya'daki bachelor, master ve doktora programlarının başvuru şartlarını resmi kaynaktan alıntısıyla gösteren, profilini bu şartlarla karşılaştırıp programları sıralayan ve soruları kaynak göstererek cevaplayan web uygulaması.
 
-**Durum:** B2 (metin çıkarma). Gerçek programların sayfaları indiriliyor ve metne çevriliyor ama şartları henüz girilmedi. Şartları dolu görünen iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
+**Durum:** B4 (şart çıkarma). Kod hazır, ama Gemini ile henüz çalıştırılmadı ve cevap anahtarı boş. Gerçek programların şartları bu yüzden henüz girilmedi. Şartları dolu görünen iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
 
 ## Kurulum (Windows, PowerShell)
 
@@ -52,6 +52,24 @@ Ardından dosyaları metne çevir. Bu adım internete çıkmaz; metin değiştiy
 uv run python -m app.sources.extract
 ```
 
+## Şartları çıkarmak
+
+`.env` içinde `LLM_API_KEY` dolu olmalı (aşağıda "Gemini kullanmak").
+
+```powershell
+cd backend
+uv run python -m app.extraction.run
+```
+
+Her değer kaynaktaki alıntısıyla gelir ve Onay sayfasında kontrolünü bekler. Giden prompt'u görmek için: `uv run python -m app.extraction.run --show-prompt wuerzburg-ki`.
+
+Doğruluk, elle doldurulan `data/answer_key/master.yaml` ile ölçülür. İlk komut anahtarın ne kadarının dolu olduğunu, ikincisi sonucu gösterir:
+
+```powershell
+uv run python -m app.evaluation.answer_key
+uv run python -m app.evaluation.extraction
+```
+
 ## Testler
 
 Veritabanı açık olmalı. Testler ayrı bir `uniweg_test` veritabanı kullanır ve internete çıkmaz; embedding modeli kurulumdaki `app.rag.index` adımında inmiş olmalı.
@@ -66,9 +84,9 @@ cd frontend
 npm.cmd test
 ```
 
-## Gemini kullanmak (isteğe bağlı)
+## Gemini kullanmak
 
-[Google AI Studio](https://aistudio.google.com/apikey)'dan anahtar al, `.env` içinde `LLM_API_KEY=` satırına yaz ve backend'i yeniden başlat. Anahtar yoksa sahte model devreye girer ve arayüz bunu yazar. Ücretsiz katmanda Google, gönderilen soruları ürünlerini geliştirmek için kullanabilir; kişisel bilgi yazma.
+[Google AI Studio](https://aistudio.google.com/apikey)'dan anahtar al, `.env` içinde `LLM_API_KEY=` satırına yaz ve backend'i yeniden başlat. Anahtar yoksa soru-cevapta sahte model devreye girer ve arayüz bunu yazar; şart çıkarma ise çalışmaz. Ücretsiz katmanda Google, gönderilen soruları ürünlerini geliştirmek için kullanabilir; kişisel bilgi yazma.
 
 ## Klasörler
 
@@ -76,11 +94,14 @@ npm.cmd test
 |---|---|
 | `backend/app/domain/` | Sıralama kuralları, not formülü, alıntı kontrolü. Düz Python |
 | `backend/app/queries.py` | Uygulamanın bütün SQL sorguları |
+| `backend/app/extraction/` | LLM ile şart çıkarma ve kontrolleri |
+| `backend/app/evaluation/` | Cevap anahtarı ve doğruluk ölçümü |
 | `backend/app/rag/` | LangChain ile soru-cevap |
 | `backend/app/api/` | HTTP endpoint'leri |
 | `backend/migrations/` | Numaralı `.sql` dosyaları |
 | `config/` | Derecelerin alan listesi, not sistemleri, TAÜ bilgileri |
 | `data/sources.csv` | Resmi sayfaların listesi |
+| `data/answer_key/` | Elle doldurulan cevap anahtarı |
 | `data/examples/` | ÖRNEK programlar |
 | `backend/app/sources/` | Sayfaları indirme ve metne çevirme |
 | `frontend/src/` | React arayüzü |

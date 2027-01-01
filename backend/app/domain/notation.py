@@ -5,6 +5,7 @@ fit exactly is an error; nothing is guessed.
 """
 
 import re
+from typing import Literal, NamedTuple
 
 from pydantic import ValidationError
 
@@ -31,6 +32,11 @@ class NotationError(ValueError):
     pass
 
 
+class Reading(NamedTuple):
+    state: Literal["value", "absent", "ambiguous"]
+    value: Strict | None = None
+
+
 def plain(text: str) -> str:
     """Lower case, without the Turkish difference between ı and i."""
     return re.sub(r"\s+", " ", text.replace("İ", "i").lower().replace("ı", "i")).strip()
@@ -42,6 +48,16 @@ def parse(kind: str, text: str, target_intake: str) -> Strict:
         return parse_value(kind, raw)
     except (ValueError, ValidationError) as error:
         raise NotationError(f"“{text}” anlaşılmadı. Örnek: {HINTS[kind]}") from error
+
+
+def read(kind: str, text: str, target_intake: str) -> Reading:
+    """Like parse, but also understands that there is no value to write down."""
+    match plain(text):
+        case "kaynakta yok":
+            return Reading("absent")
+        case "yoruma açik":
+            return Reading("ambiguous")
+    return Reading("value", parse(kind, text, target_intake))
 
 
 def _parts(text: str) -> list[str]:

@@ -1,6 +1,43 @@
-import { useEffect, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { api, type ReviewItem, type ReviewStatus } from "../api";
 import { ExampleTag, Page, REVIEW_LABELS, Row, showDetail, Source } from "../ui";
+
+function Correction({ item, onSaved }: { item: ReviewItem; onSaved: () => Promise<void> }) {
+  const [value, setValue] = useState("");
+  const [quote, setQuote] = useState(item.quote ?? "");
+  const [error, setError] = useState<string | null>(null);
+
+  async function save(event: FormEvent) {
+    event.preventDefault();
+    setError(null);
+    try {
+      await api.correct(item, value, quote);
+      await onSaved();
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
+  return (
+    <details className="correction">
+      <summary>Değeri düzelt</summary>
+      <form onSubmit={save}>
+        <label className="field">
+          <span>Doğru değer</span>
+          <input value={value} onChange={(e) => setValue(e.target.value)} required />
+          <small>Yazım: {item.hint}</small>
+        </label>
+        <label className="field">
+          <span>Alıntı</span>
+          <textarea rows={4} value={quote} onChange={(e) => setQuote(e.target.value)} />
+          <small>Kaynaktan harfi harfine. “kaynakta yok” yazdıysan boş kalabilir.</small>
+        </label>
+        {error && <p role="alert">{error}</p>}
+        <button className="button primary">Kaydet ve onayla</button>
+      </form>
+    </details>
+  );
+}
 
 export function ReviewPage() {
   const [items, setItems] = useState<ReviewItem[]>([]);
@@ -14,6 +51,15 @@ export function ReviewPage() {
   const pending = items.filter((i) => i.review_status === "pending");
   const selected = items.find((i) => i.requirement_id === selectedId) ?? pending[0] ?? items[0];
   const programs = [...new Set(items.map((i) => i.program_id))];
+
+  async function reload(corrected: ReviewItem) {
+    const fresh = await api.review();
+    setItems(fresh);
+    const same = fresh.find(
+      (i) => i.program_id === corrected.program_id && i.field === corrected.field,
+    );
+    setSelectedId(same?.requirement_id ?? null);
+  }
 
   async function decide(item: ReviewItem, review_status: ReviewStatus) {
     setError(null);
@@ -82,7 +128,7 @@ export function ReviewPage() {
           {selected.quote && selected.url ? (
             <Source quote={selected.quote} url={selected.url} date={selected.checked_at} />
           ) : (
-            <p>Bu şart için kaynakta bir ifade bulunmadı. Onaylarsan “kaynakta yok” kesinleşir.</p>
+            selected.value_text === "Kaynakta yok" && <p>Bu şart için kaynakta bir ifade bulunmadı. Onaylarsan “kaynakta yok” kesinleşir.</p>
           )}
           <p role="status">
             Durumu: <strong>{REVIEW_LABELS[selected.review_status]}</strong>
@@ -113,6 +159,11 @@ export function ReviewPage() {
               Kararı geri al
             </button>
           </div>
+          <Correction
+            key={selected.requirement_id}
+            item={selected}
+            onSaved={() => reload(selected)}
+          />
         </>
       )}
     </Page>

@@ -34,7 +34,9 @@ const item: ReviewItem = {
   university: "ÖRNEK Üniversitesi",
   program: "Informatik",
   is_example: true,
+  field: "german",
   label: "Almanca",
+  hint: "DSH-2 | gerekmiyor",
   value_text: "DSH-2",
   quote: "DSH-2",
   url: "https://example.org/x",
@@ -114,6 +116,36 @@ test("approving sends the decision and shows the new status", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Onayla" }));
   expect(sent).toContainEqual(["/api/review/7", { review_status: "approved" }]);
   expect((await screen.findByRole("status")).textContent).toContain("Onaylandı");
+});
+
+test("a wrong value can be corrected with a new quote", async () => {
+  const sent = open("/onay", { "/api/review": [item] });
+  await userEvent.click(await screen.findByText("Değeri düzelt"));
+  await userEvent.type(screen.getByLabelText(/Doğru değer/), "DSH-3");
+  const quote = screen.getByLabelText(/Alıntı/);
+  await userEvent.clear(quote);
+  await userEvent.type(quote, "Niveau DSH-3");
+  await userEvent.click(screen.getByRole("button", { name: "Kaydet ve onayla" }));
+  expect(sent).toContainEqual([
+    "/api/review/p/german/correction",
+    { value: "DSH-3", quote: "Niveau DSH-3" },
+  ]);
+  // The list is loaded again, because the corrected value is a new record.
+  expect(sent.filter(([url]) => url === "/api/review")).toHaveLength(2);
+});
+
+test("a value that failed the checks is not described as absent", async () => {
+  const failed = {
+    ...item,
+    quote: null,
+    url: null,
+    value_text: "Yoruma açık",
+    note: "Değer alınmadı: alıntı kaynak metinde yok.",
+    review_status: "rejected",
+  };
+  open("/onay", { "/api/review": [failed] });
+  expect(await screen.findByText(/Değer alınmadı/)).toBeTruthy();
+  expect(screen.queryByText(/“kaynakta yok” kesinleşir/)).toBeNull();
 });
 
 test("the profile survives a reload", async () => {

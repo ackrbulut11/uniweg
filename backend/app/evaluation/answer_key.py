@@ -15,7 +15,7 @@ from typing import Literal
 import yaml
 
 from app.catalog import FieldSpec, load_catalog
-from app.domain.notation import HINTS, NotationError, parse, plain
+from app.domain.notation import HINTS, NotationError, plain, read
 from app.domain.values import Strict
 from app.settings import ROOT
 from app.sources.source_list import Source, load_sources
@@ -108,14 +108,9 @@ def add_missing_programs(path: Path, degree_level: str, sources: list[Source]) -
 
 
 def _expected(spec: FieldSpec, answer: str) -> Expected | None:
-    match plain(answer):
-        case "":
-            return None
-        case "kaynakta yok":
-            return Expected("absent")
-        case "yoruma açik":
-            return Expected("ambiguous")
-    return Expected("value", parse(spec.kind, answer, load_catalog().target_intake))
+    if not answer.strip():
+        return None
+    return Expected(*read(spec.kind, answer, load_catalog().target_intake))
 
 
 def _needs_certificate(expected: Expected | None) -> bool:

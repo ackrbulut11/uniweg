@@ -6,8 +6,9 @@ from pydantic import BaseModel
 
 from app import queries
 from app.api.dependencies import Db, require_local
+from app.domain.notation import HINTS
 from app.domain.ranking import value_text
-from app.requirements import to_requirement
+from app.requirements import RejectedValue, correct_requirement, to_requirement
 
 router = APIRouter(prefix="/review", dependencies=[Depends(require_local)])
 
@@ -18,7 +19,9 @@ class ReviewItem(BaseModel):
     university: str
     program: str
     is_example: bool
+    field: str
     label: str
+    hint: str  # how to type a value of this kind
     value_text: str
     quote: str | None
     url: str | None
@@ -30,6 +33,11 @@ class ReviewItem(BaseModel):
 
 class Decision(BaseModel):
     review_status: Literal["pending", "approved", "rejected"]
+
+
+class Correction(BaseModel):
+    value: str
+    quote: str | None = None
 
 
 @router.get("")
@@ -53,6 +61,7 @@ def list_items(conn: Db) -> list[ReviewItem]:
                 **{k: row[k] for k in ReviewItem.model_fields.keys() & row.keys()},
                 **{k: program[k] for k in ("university", "program", "is_example")},
                 label=req.label,
+                hint=f"{HINTS[req.kind]} | kaynakta yok | yoruma açık",
                 value_text=value_text(req),
                 alternatives=alternatives,
             )
@@ -64,3 +73,11 @@ def list_items(conn: Db) -> list[ReviewItem]:
 def decide(requirement_id: int, decision: Decision, conn: Db) -> None:
     if not queries.set_review_status(conn, requirement_id, decision.review_status):
         raise HTTPException(404, "Bu kayıt yok ya da yerine yenisi geldi. Sayfayı yenile.")
+
+
+@router.post("/{program_id}/{field}/correction", status_code=204)
+def correct(program_id: str, field: str, correction: Correction, conn: Db) -> None:
+    try:
+        correct_requirement(conn, program_id, field, correction.value, correction.quote)
+    except RejectedValue as error:
+        raise HTTPException(422, str(error)) from error

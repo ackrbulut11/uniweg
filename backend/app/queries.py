@@ -169,12 +169,14 @@ def insert_requirement(
     ambiguous: bool,
     note: str | None,
     alternative_group: str | None,
+    origin: str,
+    history_only: bool,
 ) -> int:
     row = conn.execute(
         """INSERT INTO requirements
                (program_id, field, value, quote, source_version_id, checked_at,
-                ambiguous, note, alternative_group)
-           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ambiguous, note, alternative_group, origin, superseded_at)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, CASE WHEN %s THEN now() END)
            RETURNING requirement_id""",
         (
             program_id,
@@ -186,9 +188,75 @@ def insert_requirement(
             ambiguous,
             note,
             alternative_group,
+            origin,
+            history_only,
         ),
     ).fetchone()
     return row["requirement_id"]
+
+
+def get_current_requirement(conn: Connection, program_id: str, field: str) -> dict | None:
+    """With the text its source has now, which may differ from the one it was read from."""
+    return conn.execute(
+        """SELECT r.requirement_id, r.value, r.quote, r.ambiguous, r.review_status,
+                  r.alternative_group, coalesce(now_used.content, '') AS current_content
+           FROM requirements r
+           LEFT JOIN source_versions v USING (source_version_id)
+           LEFT JOIN sources s ON s.source_id = v.source_id AND s.active
+           LEFT JOIN source_versions now_used
+               ON now_used.source_version_id = s.current_version_id
+           WHERE r.program_id = %s AND r.field = %s AND r.superseded_at IS NULL""",
+        (program_id, field),
+    ).fetchone()
+
+
+# When a page was last seen unchanged, in German time.
+_CHECKED_AT = """(coalesce((SELECT max(n.seen_at) FROM snapshots n
+                             WHERE n.source_id = s.source_id), v.fetched_at)
+                   AT TIME ZONE 'Europe/Berlin')::date"""
+
+
+def refresh_current_requirement(conn: Connection, program_id: str, field: str) -> None:
+    """Moves a value that still stands to the current text and check date of its source."""
+    conn.execute(
+        f"""UPDATE requirements r
+            SET source_version_id = v.source_version_id, checked_at = {_CHECKED_AT}
+            FROM source_versions old
+            JOIN sources s USING (source_id)
+            JOIN source_versions v ON v.source_version_id = s.current_version_id
+            WHERE old.source_version_id = r.source_version_id
+              AND r.program_id = %s AND r.field = %s AND r.superseded_at IS NULL""",
+        (program_id, field),
+    )
+
+
+def list_program_texts(conn: Connection, program_id: str) -> list[dict]:
+    """Current texts of a program and the university-wide pages of its university."""
+    return conn.execute(
+        f"""SELECT v.source_version_id, v.content, s.program_id, s.type, s.url,
+                   {_CHECKED_AT} AS checked_at
+            FROM programs p
+            JOIN sources s ON s.program_id = p.program_id
+                OR (s.program_id IS NULL AND s.university = p.university
+                    AND s.degree_level IN (p.degree_level, 'all'))
+            JOIN source_versions v ON v.source_version_id = s.current_version_id
+            WHERE p.program_id = %s AND s.active
+            ORDER BY s.program_id NULLS LAST, s.source_id""",
+        (program_id,),
+    ).fetchall()
+
+
+def list_extracted(conn: Connection) -> list[dict]:
+    """The newest answer of the model for each field, whatever a person decided later."""
+    return conn.execute(
+        """SELECT DISTINCT ON (r.program_id, r.field)
+                  r.program_id, r.field, r.value, r.quote, r.ambiguous, r.note,
+                  r.alternative_group, v.content
+           FROM requirements r
+           LEFT JOIN source_versions v USING (source_version_id)
+           WHERE r.origin = 'llm'
+           ORDER BY r.program_id, r.field, r.requirement_id DESC"""
+    ).fetchall()
 
 
 def set_review_status(conn: Connection, requirement_id: int, status: str) -> bool:

@@ -15,6 +15,7 @@ from langchain_core.retrievers import BaseRetriever
 from pydantic import BaseModel
 
 from app.rag.llm import ChatModel
+from app.rag.source_block import source_block, without_tags
 
 NOT_FOUND = "BULUNAMADI"
 
@@ -65,18 +66,13 @@ def hide_personal_data(question: str) -> str:
     return re.sub(r"\d{7,}", "[gizlendi]", question)
 
 
-def _without_tags(text: str) -> str:
-    # Keeps a page from closing its own <source> block and posing as the prompt.
-    return re.sub(r"<(?=/?\s*(?:source|question)\b)", "‹", text, flags=re.IGNORECASE)
-
-
 def _origin(doc: Document) -> str:
     return f"{doc.metadata['university']}, {doc.metadata['program'] or 'okul geneli'}"
 
 
 def format_sources(documents: list[Document]) -> str:
     return "\n\n".join(
-        f'<source id="{number}">\n{_origin(doc)}\n{_without_tags(doc.page_content)}\n</source>'
+        source_block(number, _origin(doc), doc.page_content)
         for number, doc in enumerate(documents, start=1)
     )
 
@@ -99,7 +95,7 @@ def ask(question: str, retriever: BaseRetriever, chat: ChatModel) -> Answer:
             {
                 "not_found": NOT_FOUND,
                 "sources": format_sources(documents),
-                "question": _without_tags(question),
+                "question": without_tags(question),
             }
         ).strip()
         if NOT_FOUND not in text:

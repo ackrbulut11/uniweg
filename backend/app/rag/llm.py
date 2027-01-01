@@ -19,7 +19,7 @@ class ChatModel:
     is_fake: bool
 
 
-def load_chat_model(settings: Settings) -> ChatModel:
+def load_chat_model(settings: Settings, timeout: int = 30) -> ChatModel:
     key = settings.llm_api_key.get_secret_value()
     if not key:
         return ChatModel(FakeListChatModel(responses=[FAKE_ANSWER]), is_fake=True)
@@ -28,7 +28,7 @@ def load_chat_model(settings: Settings) -> ChatModel:
         model_provider=settings.llm_provider,
         api_key=key,
         temperature=0,
-        timeout=30,
+        timeout=timeout,
         max_retries=2,
     )
     return ChatModel(model, is_fake=False)

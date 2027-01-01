@@ -21,6 +21,7 @@ def record(conn, **overrides):
         "quote": "mit mindestens 180 ECTS-Punkten",
         "source_version_id": version["id"],
         "checked_at": date(2027, 1, 2),
+        "origin": "manual",
     }
     return record_requirement(conn, **(data | overrides))
 
