@@ -6,7 +6,7 @@
 2. Doğruysa kutuyu `[x]` yap, yanlışsa değeri düzelt.
 3. Önce **DİKKAT** yazanlara bak: yorum gerektiriyorlar.
 
-60 alanın 58 tanesinde öneri var, 2 tanesi Frankfurt yönetmeliğini bekliyor. Sayfa metinleri 1 Ocak 2027 tarihli.
+80 alanın 78 tanesinde öneri var, 2 tanesi Frankfurt yönetmeliğini bekliyor. Sayfa metinleri 1 Ocak 2027 tarihli.
 
 ## Künstliche Intelligenz (M.Sc.), Universität Würzburg
 
@@ -199,3 +199,71 @@
 - [ ] **Diploma çıkmadan başvuru** (`early_application`): `evet`
   - Not: AB dışı diplomada tam diploma kayıt günü elinde olmalı.
   - “In case you do not have your Bachelor’s certificate at the time of applying to FAU we need a confirmation of your university that you will receive it soon.” ([kaynak](https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/))
+
+## Informatik (M.Sc.), OTH Regensburg
+
+- [ ] **DİKKAT** **En düşük not** (`min_grade`): `yoruma açık`
+  - Not: “gut” (2,5) ya da kendi üniversitende en iyi %60. İkinci yol olduğu için tek sınır yazılamıyor.
+  - “Nachweis der besonderen Qualifikation durch eine Gesamtprüfungsleistung „gut“ oder besser” ([kaynak](https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min))
+  - “in die Gruppe der 60%-Besten fällt” ([kaynak](https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min))
+  - “Das Abschlusszeugnis mit mindestens Note 2,5” ([kaynak](https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min))
+- [ ] **İngilizce** (`english`): `kaynakta yok`
+  - Not: İngilizce belgesi istendiği yazmıyor.
+  - “UnterrichtsspracheDeutsch, teilweise Englisch” ([kaynak](https://www.oth-regensburg.de/studiengang/informatik-studieren-master))
+- [ ] **Almanca** (`german`): `DSH-1; TestDaF 3 3 3 3; C1`
+  - Not: Belge başvuruda ya da kayıtta yüklenebiliyor.
+  - “Sie benötigen Deutschkenntnisse auf dem Niveau DSH 1.” ([kaynak](https://www.oth-regensburg.de/studiengang/informatik-studieren-master))
+  - “TestDaF: TDN 3 in allen Prüfungsteilen” ([kaynak](https://www.oth-regensburg.de/studiengang/informatik-studieren-master))
+  - “Goethe-Zertifikat: C1” ([kaynak](https://www.oth-regensburg.de/studiengang/informatik-studieren-master))
+- [ ] **İngilizce veya Almanca, biri yeter mi?** (`english_or_german`): `boş`
+  - Not: Boş kalacak.
+- [ ] **Toplam AKTS** (`total_ects`): `180`
+  - Not: 210'dan azsa eksik AKTS sonradan tamamlanıyor.
+  - “Umfang in der Regel 210 ECTS-Credits2, mindestens jedoch 180 Credits umfasst” ([kaynak](https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf))
+- [ ] **Alan bazlı AKTS** (`subject_ects`): `kaynakta yok`
+- [ ] **DİKKAT** **AB dışı öğrenci ücreti** (`tuition_non_eu`): `ücretsiz`
+  - Not: Dönem başına 500 € yalnızca İngilizce programlarda. Bu program “Almanca, kısmen İngilizce”.
+  - “StudiengebührenKeine (nur Semesterbeitrag)” ([kaynak](https://www.oth-regensburg.de/studiengang/informatik-studieren-master))
+  - “Nicht-EU-Studierende in englischsprachigen Studiengängen” ([kaynak](https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/finanzierung))
+- [ ] **Başvuru başlangıcı** (`application_start`): `01.05.`
+  - “Für ein Wintersemester 01.05.-15.06.” ([kaynak](https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min))
+- [ ] **Son başvuru tarihi** (`application_deadline`): `15.06.`
+  - “Für ein Wintersemester 01.05.-15.06.” ([kaynak](https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min))
+- [ ] **uni-assist / VPD** (`uni_assist`): `VPD`
+  - “Falls das Vorstudium nicht in Deutschland abgeschlossen wurde: Vorprüfungsdokumentation (VPD) von Uni-Assist” ([kaynak](https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min))
+- [ ] **DİKKAT** **Diploma çıkmadan başvuru** (`early_application`): `evet`
+  - Not: Başvuruda en az AKTS yok, ama kayıtta en çok 15 AKTS eksik olabilir.
+  - “Leistungsnachweise, falls das Abschlusszeugnis noch nicht vorhanden ist” ([kaynak](https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min))
+  - “dass Sie höchstens 15 ECTS Punkte offen haben” ([kaynak](https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min))
+
+## Informatik (M.Sc.), TH Rosenheim
+
+- [ ] **DİKKAT** **En düşük not** (`min_grade`): `yoruma açık`
+  - Not: Sınav muafiyeti yalnızca Alman üniversitesinden 2,5 ile. Türkiye'den mezun olan sınava girebilir.
+  - “oder an einer anderen deutschen Hochschule die Gesamtnote 2,5 oder” ([kaynak](https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf))
+  - “Das Eignungsverfahren erfolgt durch eine schriftliche Prüfung von 60 Minuten Dauer.” ([kaynak](https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf))
+- [ ] **İngilizce** (`english`): `B2; IELTS 6,0; TOEFL 72`
+  - “Englischkenntnisse auf Sprachniveau B2” ([kaynak](https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik))
+  - “Internet-based TOEFL oder TOEFL iBT Home Edition, jeweils mit 72 Punkten oder mehr” ([kaynak](https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik))
+  - “IELTS oder IELTS Academic oder IELTS ONLINE, jeweils mit Band 6.0 oder höher” ([kaynak](https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik))
+- [ ] **Almanca** (`german`): `B2; DSH-1; TestDaF 3 3 3 3`
+  - “Deutschkenntnisse auf Sprachniveau B2, wenn du keine deutschsprachige Hochschulzugangsberechtigung hast” ([kaynak](https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik))
+  - “Deutsche Sprachprüfung für den Hochschulzugang DSH 1 oder höher” ([kaynak](https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik))
+  - “Test Deutsch als Fremdsprache TestDaF TDN 3 oder höher” ([kaynak](https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik))
+- [ ] **İngilizce veya Almanca, biri yeter mi?** (`english_or_german`): `hayır`
+  - Not: İki dil de ayrı ayrı isteniyor.
+- [ ] **Toplam AKTS** (`total_ects`): `180`
+  - “Bewerberinnen und Bewerber mit weniger als 180 ECTS aus dem Erststudium können nicht für das Masterstudium zugelassen werden.” ([kaynak](https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik))
+- [ ] **Alan bazlı AKTS** (`subject_ects`): `kaynakta yok`
+- [ ] **AB dışı öğrenci ücreti** (`tuition_non_eu`): `500`
+  - “Für internationale Studierende aus Drittstaaten fallen seit dem Sommersemester 2026 Studiengebühren in Höhe von 500 € pro immatrikuliertes Semester an.” ([kaynak](https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/was-kostet-das-studium-studierendenwerksbeitrag-und-studiengebuehren))
+- [ ] **Başvuru başlangıcı** (`application_start`): `15.02.2027`
+  - Not: Yabancı diplomayla başvuranın tarihi.
+  - “15. February 2027 - 15. July 2027” ([kaynak](https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik))
+- [ ] **Son başvuru tarihi** (`application_deadline`): `15.07.2027`
+  - “15. February 2027 - 15. July 2027” ([kaynak](https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik))
+- [ ] **uni-assist / VPD** (`uni_assist`): `uni-assist`
+  - “über uni-assist mit Schul- oder Studienabschluss aus dem Ausland” ([kaynak](https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik))
+- [ ] **DİKKAT** **Diploma çıkmadan başvuru** (`early_application`): `yoruma açık`
+  - Not: Yalnızca Alman üniversitesinden mezun olacaklar için yazıyor.
+  - “Wenn du bis Semesterbeginn dein Erststudium an einer deutschen (Fach-)Hochschule noch nicht abgeschlossen hast” ([kaynak](https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik))

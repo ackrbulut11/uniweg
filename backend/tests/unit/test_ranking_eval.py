@@ -9,9 +9,21 @@ TODAY_RESULTS = check(load_profiles(PROFILES), programs_from_key(EXAMPLES))
 
 
 def test_there_are_thirty_profiles_and_enough_from_other_universities():
-    count = Counter(profile.university == "TAÜ" for profile in load_profiles(PROFILES))
+    masters = [p for p in load_profiles(PROFILES) if p.profile.degree_level == "master"]
+    count = Counter(profile.university == "TAÜ" for profile in masters)
     assert count.total() == 30
     assert count[False] >= 10
+
+
+def test_every_degree_has_profiles_and_its_own_kind_of_key(tmp_path):
+    count = Counter(p.profile.degree_level for p in load_profiles(PROFILES))
+    assert count["bachelor"] >= 5 and count["doctorate"] >= 5
+    path = tmp_path / "bachelor-taslak.yaml"
+    path.write_text("x:\n  german: DSH-2\n  admission_limit: NC yok\n", encoding="utf-8")
+    [program] = programs_from_key(path, "bachelor")
+    results = check(load_profiles(PROFILES), [program])
+    assert {r.profile[0] for r in results} == {"b"}
+    assert "met" not in {r.status for r in results}  # free text is never decided by a rule
 
 
 @pytest.mark.parametrize("result", TODAY_RESULTS, ids=lambda r: f"{r.profile}-{r.program}")

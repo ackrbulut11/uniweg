@@ -1,0 +1,66 @@
+# Cevap anahtarı: Doktora programlarının şartları, resmi sayfadan elle okunmuş hali.
+#
+# Her alan için linkleri aç, değeri iki noktanın sağına yaz. Yazım örneği her alanın
+# üstünde. Programın çıkardığı değerlere bakmadan doldur; ölçüm buna dayanıyor.
+#
+# Her alana şunlar da yazılabilir:
+#   kaynakta yok   linklerde bu bilgi geçmiyor
+#   yoruma açık    koşullu, çelişkili ya da tek bir değerle anlatılamıyor
+#
+# Tarihte kaynak yıl yazmıyorsa yılı boş bırak: 15.07.
+# Yaz dönemi tarihi: yaz 15.01.2027
+# Kontrol: cd backend, sonra uv run python -m app.evaluation.answer_key
+
+# ======================================================================
+# Saarbrücken Graduate School of Computer Science, Universität des Saarlandes
+saarbruecken-cs-doctorate:
+
+  # En düşük master notu. Örnek: 2,5 | sınır yok
+  # https://www.graduateschool-computerscience.de/wp-content/uploads/DB24_30-neue-PO-de.pdf
+  # https://www.graduateschool-computerscience.de/admissions/
+  # https://www.graduateschool-computerscience.de/online-application/
+  min_grade:
+
+  # Danışman kabulü. Örnek: kısa açıklama
+  # https://www.graduateschool-computerscience.de/admissions/
+  # https://www.graduateschool-computerscience.de/online-application/
+  # https://www.graduateschool-computerscience.de/structure-2/
+  supervisor:
+
+  # Araştırma önerisi. Örnek: kısa açıklama
+  # https://www.graduateschool-computerscience.de/admissions/
+  # https://www.graduateschool-computerscience.de/online-application/
+  # https://www.graduateschool-computerscience.de/structure-2/
+  research_proposal:
+
+  # Başvuru yolu. Örnek: kısa açıklama
+  # https://www.graduateschool-computerscience.de/admissions/
+  # https://www.graduateschool-computerscience.de/online-application/
+  # https://www.graduateschool-computerscience.de/structure-2/
+  application_route:
+
+  # Kadro veya burs. Örnek: kısa açıklama
+  # https://www.graduateschool-computerscience.de/admissions/
+  # https://www.graduateschool-computerscience.de/online-application/
+  # https://www.graduateschool-computerscience.de/structure-2/
+  funding:
+
+  # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
+  # https://www.graduateschool-computerscience.de/online-application/
+  # https://www.graduateschool-computerscience.de/structure-2/
+  # https://www.graduateschool-computerscience.de/admissions/
+  english:
+
+  # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
+  # https://www.graduateschool-computerscience.de/online-application/
+  # https://www.graduateschool-computerscience.de/structure-2/
+  # https://www.graduateschool-computerscience.de/faq/
+  german:
+
+  # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
+  english_or_german:
+
+  # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
+  # https://www.graduateschool-computerscience.de/online-application/
+  # https://www.graduateschool-computerscience.de/structure-2/
+  application_deadline:

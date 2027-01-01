@@ -1,0 +1,72 @@
+# Cevap anahtarı: Bachelor programlarının şartları, resmi sayfadan elle okunmuş hali.
+#
+# Her alan için linkleri aç, değeri iki noktanın sağına yaz. Yazım örneği her alanın
+# üstünde. Programın çıkardığı değerlere bakmadan doldur; ölçüm buna dayanıyor.
+#
+# Her alana şunlar da yazılabilir:
+#   kaynakta yok   linklerde bu bilgi geçmiyor
+#   yoruma açık    koşullu, çelişkili ya da tek bir değerle anlatılamıyor
+#
+# Tarihte kaynak yıl yazmıyorsa yılı boş bırak: 15.07.
+# Yaz dönemi tarihi: yaz 15.01.2027
+# Kontrol: cd backend, sonra uv run python -m app.evaluation.answer_key
+
+# ======================================================================
+# Informatik (B.Sc.), Universität Kassel
+kassel-informatik-bachelor:
+
+  # Lise diplomasının geçerliliği. Örnek: kısa açıklama
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor.html
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen.html
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen/sprachnachweis-deutsch.html
+  school_diploma:
+
+  # Üniversite sınavı veya yerleştirme. Örnek: kısa açıklama
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor.html
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen.html
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen/sprachnachweis-deutsch.html
+  entrance_exam:
+
+  # NC / kontenjan. Örnek: kısa açıklama
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor.html
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen.html
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen/sprachnachweis-deutsch.html
+  admission_limit:
+
+  # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen.html
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor.html
+  # https://www.uni-kassel.de/uni/studium/vor-der-bewerbung/internationale-studierende/bewerbungsguide-fuer-internationale-studierende.html
+  english:
+
+  # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen.html
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen/sprachnachweis-deutsch.html
+  # https://www.uni-kassel.de/uni/studium/vor-der-bewerbung/internationale-studierende/bewerbungsguide-fuer-internationale-studierende.html
+  german:
+
+  # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
+  english_or_german:
+
+  # AB dışı öğrenci ücreti. Örnek: ücretsiz | 1500 (dönem başına €) | ücretli
+  # https://www.uni-kassel.de/uni/studium/im-studium/semesterbeitrag.html
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen.html
+  # https://www.uni-kassel.de/uni/studium/vor-der-bewerbung/internationale-studierende/bewerbungsguide-fuer-internationale-studierende.html
+  tuition_non_eu:
+
+  # Başvuru başlangıcı. Örnek: 01.04.2027 | AB 01.06.2027; AB dışı 01.04.2027 | sürekli
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen.html
+  # https://www.uni-kassel.de/uni/studium/vor-der-bewerbung/internationale-studierende/bewerbungsguide-fuer-internationale-studierende.html
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor.html
+  application_start:
+
+  # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen.html
+  # https://www.uni-kassel.de/uni/studium/vor-der-bewerbung/internationale-studierende/bewerbungsguide-fuer-internationale-studierende.html
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor.html
+  application_deadline:
+
+  # uni-assist / VPD. Örnek: uni-assist | VPD | uni-assist; VPD | doğrudan
+  # https://www.uni-kassel.de/uni/studium/informatik-bachelor/bewerbung-und-zulassung/bewerbung-mit-auslaendischen-zeugnissen.html
+  # https://www.uni-kassel.de/uni/studium/vor-der-bewerbung/internationale-studierende/bewerbungsguide-fuer-internationale-studierende.html
+  uni_assist:

@@ -360,3 +360,121 @@ fau-ai:
   # https://www.ai.study.fau.eu/prospective-students/master-ai/application-master/
   # https://www.fau.de/wp-json/rrze-faubox/v1/download?file=%2Fwebdav%2FL1%2FPO%2FTech%2FArtificial_Intelligence_Master%2Fkonsolidierte_Fassungen%2FFPOMScAI_20240328_idF_20260213.pdf&sig=db7d601e1cd6ce6eeffefa8c2b5b9489c0262b0ecaccd6a8de6b72e2f894536f
   early_application:
+
+# ======================================================================
+# Informatik (M.Sc.), OTH Regensburg
+regensburg-informatik:
+
+  # En düşük not. Örnek: 2,5 | sınır yok
+  # https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf
+  # https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min
+  min_grade:
+
+  # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
+  # https://www.oth-regensburg.de/studiengang/informatik-studieren-master
+  # https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min
+  # https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf
+  english:
+
+  # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
+  # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/bewerbung
+  # https://www.oth-regensburg.de/studiengang/informatik-studieren-master
+  # https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf
+  german:
+
+  # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
+  english_or_german:
+
+  # Toplam AKTS. Örnek: 180
+  # https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf
+  # https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min
+  # https://www.oth-regensburg.de/studiengang/informatik-studieren-master
+  total_ects:
+
+  # Alan bazlı AKTS. Örnek: Matematik 30; Bilgisayar bilimi 60 | yok
+  # https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf
+  # https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min
+  # https://www.oth-regensburg.de/studiengang/informatik-studieren-master
+  subject_ects:
+
+  # AB dışı öğrenci ücreti. Örnek: ücretsiz | 1500 (dönem başına €) | ücretli
+  # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/finanzierung
+  # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/bewerbung
+  tuition_non_eu:
+
+  # Başvuru başlangıcı. Örnek: 01.04.2027 | AB 01.06.2027; AB dışı 01.04.2027 | sürekli
+  # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/bewerbung
+  # https://www.oth-regensburg.de/studiengang/informatik-studieren-master
+  application_start:
+
+  # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
+  # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/bewerbung
+  # https://www.oth-regensburg.de/studiengang/informatik-studieren-master
+  application_deadline:
+
+  # uni-assist / VPD. Örnek: uni-assist | VPD | uni-assist; VPD | doğrudan
+  # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/bewerbung
+  uni_assist:
+
+  # Diploma çıkmadan başvuru. Örnek: evet | evet 140 (en az AKTS) | hayır
+  # https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Rechtliche_Grundlagen/SPO_Studiengaenge/2026/SPO_MIN_2021_11_22_konsolidiert.pdf
+  # https://www.oth-regensburg.de/studieren/im-studium/abteilung-studium/infoblaetter-studiengaenge/min
+  # https://www.oth-regensburg.de/studieren/international/studium-in-regensburg/internationale-studierende/vor-der-anreise/bewerbung
+  early_application:
+
+# ======================================================================
+# Informatik (M.Sc.), TH Rosenheim
+rosenheim-informatik:
+
+  # En düşük not. Örnek: 2,5 | sınır yok
+  # https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf
+  min_grade:
+
+  # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik
+  # https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
+  english:
+
+  # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik
+  # https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf
+  german:
+
+  # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
+  english_or_german:
+
+  # Toplam AKTS. Örnek: 180
+  # https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik
+  total_ects:
+
+  # Alan bazlı AKTS. Örnek: Matematik 30; Bilgisayar bilimi 60 | yok
+  # https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik
+  subject_ects:
+
+  # AB dışı öğrenci ücreti. Örnek: ücretsiz | 1500 (dönem başına €) | ücretli
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/was-kostet-das-studium-studierendenwerksbeitrag-und-studiengebuehren
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
+  tuition_non_eu:
+
+  # Başvuru başlangıcı. Örnek: 01.04.2027 | AB 01.06.2027; AB dışı 01.04.2027 | sürekli
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik
+  application_start:
+
+  # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/studienangebot-der-th-rosenheim/masterstudiengaenge/informatik
+  application_deadline:
+
+  # uni-assist / VPD. Örnek: uni-assist | VPD | uni-assist; VPD | doğrudan
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
+  uni_assist:
+
+  # Diploma çıkmadan başvuru. Örnek: evet | evet 140 (en az AKTS) | hayır
+  # https://www.th-rosenheim.de/fileadmin/formalia/SPOs/INF/lF_INF_M_SPO_2025_2__16.04.2025_.pdf
+  # https://www.th-rosenheim.de/studium-und-weiterbildung/vor-dem-studium/bewerbung-und-zulassung-fuer-das-studium/bewerbung-fuer-einen-studienplatz-schritt-fuer-schritt-erklaert
+  early_application:

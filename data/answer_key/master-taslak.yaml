@@ -77,3 +77,29 @@ fau-ai:
   application_deadline: 31.05.
   uni_assist: doğrudan
   early_application: evet
+
+regensburg-informatik:
+  min_grade: yoruma açık
+  english: kaynakta yok
+  german: DSH-1; TestDaF 3 3 3 3; C1
+  english_or_german: 
+  total_ects: 180
+  subject_ects: kaynakta yok
+  tuition_non_eu: ücretsiz
+  application_start: 01.05.
+  application_deadline: 15.06.
+  uni_assist: VPD
+  early_application: evet
+
+rosenheim-informatik:
+  min_grade: yoruma açık
+  english: B2; IELTS 6,0; TOEFL 72
+  german: B2; DSH-1; TestDaF 3 3 3 3
+  english_or_german: hayır
+  total_ects: 180
+  subject_ects: kaynakta yok
+  tuition_non_eu: 500
+  application_start: 15.02.2027
+  application_deadline: 15.07.2027
+  uni_assist: uni-assist
+  early_application: yoruma açık

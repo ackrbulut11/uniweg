@@ -1,4 +1,4 @@
-# B5: 30 uydurma profil. Hiçbiri gerçek bir kişi değil.
+# B5 ve B9: uydurma profiller (30 master, 5 bachelor, 5 doktora). Hiçbiri gerçek bir kişi değil.
 #
 # expect  ÖRNEK programlarda (ranking_programs.yaml) olması gereken durum. Koda bakmadan,
 #         şartlar okunarak elle yazıldı. Testteki bugün: 15 Ocak 2027.
@@ -38,6 +38,7 @@
   fails:
   - fau-ai
   - frankfurt-informatik
+  - rosenheim-informatik
 
 - id: p02
   university: TAÜ
@@ -71,6 +72,7 @@
     ornek-iki-dil: met
   fails:
   - fau-ai
+  - rosenheim-informatik
 
 - id: p03
   university: TAÜ
@@ -320,6 +322,8 @@
   - utn-ai-robotics
   - frankfurt-informatik
   - fau-ai
+  - regensburg-informatik
+  - rosenheim-informatik
 
 - id: p11
   university: TAÜ
@@ -353,6 +357,7 @@
   fails:
   - darmstadt-aiml
   - utn-ai-robotics
+  - rosenheim-informatik
 
 - id: p12
   university: TAÜ
@@ -503,6 +508,8 @@
   - utn-ai-robotics
   - frankfurt-informatik
   - fau-ai
+  - regensburg-informatik
+  - rosenheim-informatik
 
 - id: p17
   university: başka
@@ -529,6 +536,8 @@
     ornek-iki-dil: missing
   fails:
   - frankfurt-informatik
+  - regensburg-informatik
+  - rosenheim-informatik
 
 - id: p18
   university: başka
@@ -556,6 +565,8 @@
   fails:
   - frankfurt-informatik
   - fau-ai
+  - regensburg-informatik
+  - rosenheim-informatik
 
 - id: p19
   university: başka
@@ -583,7 +594,8 @@
     ornek-ingilizce: met
     ornek-iki-yol: met
     ornek-iki-dil: missing
-  fails: []
+  fails:
+  - regensburg-informatik
 
 - id: p20
   university: başka
@@ -616,6 +628,8 @@
   - wuerzburg-informatik
   - darmstadt-aiml
   - frankfurt-informatik
+  - regensburg-informatik
+  - rosenheim-informatik
 
 - id: p21
   university: başka
@@ -819,6 +833,8 @@
   - utn-ai-robotics
   - frankfurt-informatik
   - fau-ai
+  - regensburg-informatik
+  - rosenheim-informatik
 
 - id: p28
   university: başka
@@ -911,3 +927,169 @@
   - darmstadt-aiml
   - utn-ai-robotics
   - fau-ai
+  - regensburg-informatik
+  - rosenheim-informatik
+
+- id: b01
+  university: başka
+  about: TestDaF hepsi 4
+  profile:
+    degree_level: bachelor
+    is_eu_citizen: false
+    only_free: false
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+  expect: {}
+  fails: []
+
+- id: b02
+  university: başka
+  about: TestDaF 4-3-4-3
+  profile:
+    degree_level: bachelor
+    is_eu_citizen: false
+    only_free: false
+    german:
+      test: testdaf
+      reading: 4
+      listening: 3
+      writing: 4
+      speaking: 3
+  expect: {}
+  fails:
+  - kassel-informatik-bachelor
+
+- id: b03
+  university: başka
+  about: Almanca yok, IELTS 7,0
+  profile:
+    degree_level: bachelor
+    is_eu_citizen: false
+    only_free: true
+    english:
+      test: ielts
+      overall: '7.0'
+  expect: {}
+  fails:
+  - kassel-informatik-bachelor
+
+- id: b04
+  university: başka
+  about: DSH-1
+  profile:
+    degree_level: bachelor
+    is_eu_citizen: false
+    only_free: false
+    german:
+      test: dsh
+      level: 1
+  expect: {}
+  fails:
+  - kassel-informatik-bachelor
+
+- id: b05
+  university: başka
+  about: AB vatandaşı, DSH-2, yalnızca ücretsiz
+  profile:
+    degree_level: bachelor
+    german:
+      test: dsh
+      level: 2
+    is_eu_citizen: true
+    only_free: true
+  expect: {}
+  fails: []
+
+- id: d01
+  university: başka
+  about: İngilizce C1, 4'lük not 3,80
+  profile:
+    degree_level: doctorate
+    is_eu_citizen: false
+    only_free: false
+    english:
+      test: cefr
+      level: C1
+    grade:
+      value: '3.80'
+      best: '4'
+      passing: '2'
+  expect: {}
+  fails: []
+
+- id: d02
+  university: başka
+  about: İngilizce B2
+  profile:
+    degree_level: doctorate
+    is_eu_citizen: false
+    only_free: false
+    english:
+      test: cefr
+      level: B2
+    grade:
+      value: '3.80'
+      best: '4'
+      passing: '2'
+  expect: {}
+  fails:
+  - saarbruecken-cs-doctorate
+
+- id: d03
+  university: başka
+  about: IELTS 7,5, yalnızca ücretsiz
+  profile:
+    degree_level: doctorate
+    is_eu_citizen: false
+    only_free: true
+    english:
+      test: ielts
+      overall: '7.5'
+    grade:
+      value: '90'
+      best: '100'
+      passing: '50'
+  expect: {}
+  fails: []
+
+- id: d04
+  university: başka
+  about: İngilizce belgesi yok, Almanca TestDaF 4
+  profile:
+    degree_level: doctorate
+    is_eu_citizen: false
+    only_free: false
+    german:
+      test: testdaf
+      reading: 4
+      listening: 4
+      writing: 4
+      speaking: 4
+    grade:
+      value: '90'
+      best: '100'
+      passing: '50'
+  expect: {}
+  fails:
+  - saarbruecken-cs-doctorate
+
+- id: d05
+  university: başka
+  about: AB vatandaşı, C2, Alman notu 1,2
+  profile:
+    degree_level: doctorate
+    english:
+      test: cefr
+      level: C2
+    grade:
+      value: '1.2'
+      best: '1'
+      passing: '4'
+    is_eu_citizen: true
+    has_supervisor: true
+  expect: {}
+  fails: []
