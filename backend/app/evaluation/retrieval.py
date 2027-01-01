@@ -55,10 +55,12 @@ class Hit(NamedTuple):
     content: str
 
 
-def load_questions(path: Path, texts: dict[str, str]) -> list[Question]:
+def load_questions(
+    path: Path, texts: dict[str, str], model: type[Question] = Question
+) -> list[Question]:
     """Every gold passage must really be in the text of its source."""
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
-    questions = [Question.model_validate(item) for item in raw]
+    questions = [model.model_validate(item) for item in raw]
     problems, seen = [], set()
     for question in questions:
         if question.id in seen:

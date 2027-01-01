@@ -230,3 +230,6 @@ frontend/dist/
 # Downloaded and hand-saved university pages belong to the universities
 data/raw/
 data/manual/
+
+# Answers of an evaluation run, with text of the pages
+data/eval/results/

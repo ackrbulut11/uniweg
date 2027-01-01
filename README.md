@@ -2,7 +2,7 @@
 
 Almanya'daki bachelor, master ve doktora programlarının başvuru şartlarını resmi kaynaktan alıntısıyla gösteren, profilini bu şartlarla karşılaştırıp programları sıralayan ve soruları kaynak göstererek cevaplayan web uygulaması.
 
-**Durum:** B7 (kaynaklı cevaplar). Arama gerçek sayfalarda çalışıyor ve ölçülüyor. Şart çıkarma (B4) ve cevapların (B7) kodu hazır, ama ikisi de Gemini ile henüz çalıştırılmadı ve cevap anahtarı boş. Gerçek programların şartları bu yüzden henüz girilmedi. Şartları dolu görünen iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
+**Durum:** B8 (ölçüm) başladı. Arama gerçek sayfalarda çalışıyor ve ölçülüyor. Şart çıkarma (B4) ve cevapların (B7) kodu hazır, ama ikisi de Gemini ile henüz çalıştırılmadı ve cevap anahtarı boş. Gerçek programların şartları bu yüzden henüz girilmedi. Şartları dolu görünen iki program **ÖRNEK**'tir, gerçek üniversite değildir. Gerçek başvuru kararı için henüz kullanma.
 
 ## Kurulum (Windows, PowerShell)
 
@@ -133,6 +133,14 @@ Hedef olan %90 tutmadı; en zayıf yer iki programı karşılaştıran sorular (
 ```powershell
 cd backend
 uv run python -m app.evaluation.retrieval data/eval/retrieval_check.yaml
+```
+
+Daha zor olan yeni soru setinde (32 taslak soru, çelişkili sayfalar dahil) Hit@5 21/32. Doğru parça bu soruların 31'inde ilk 30'un içinde, yani sıradaki iş sıralamayı düzeltmek: [docs/learning/09-evaluation.md](docs/learning/09-evaluation.md).
+
+Bütün ölçümler tek komutta. API anahtarı yoksa yalnızca arama ölçülür:
+
+```powershell
+uv run python -m app.evaluation.answers
 ```
 
 Cevap kalitesi ve şart çıkarma doğruluğu henüz ölçülmedi.

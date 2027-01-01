@@ -39,3 +39,14 @@ def test_anything_else_is_rejected(quote):
 def test_hyphen_between_digits_is_never_dropped():
     assert not quote_in_source("15.05", "Frist 15-05")
     assert not quote_in_source("1-5", "Platz 15")
+
+
+def test_sentence_number_of_a_regulation_may_stand_right_before_the_quote():
+    source = "(3) 1Der Antrag ist schriftlich. 2Die Sprachkenntnisse sind nachzuweisen."
+    assert quote_in_source("Die Sprachkenntnisse sind nachzuweisen.", source)
+    assert quote_in_source("2Die Sprachkenntnisse", source)
+    assert quote_in_source("Die Sprachkenntnisse", source.replace("2Die", "²Die"))
+    # Still no match inside a word or a number.
+    assert not quote_in_source("kenntnisse sind", source)
+    assert not quote_in_source("5 ECTS", "mindestens 15 ECTS")
+    assert not quote_in_source("5 oder besser", "Note 2,5 oder besser")

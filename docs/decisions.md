@@ -93,3 +93,9 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 - **Cevabın her satırı ayrı denetlenir.** Kaynağı olmayan ya da sayısı, tarihi kaynağında geçmeyen satır silinir ve silindiği söylenir.
 - **Onaylı değerler cevapta sayfa parçalarından önce gelir.** Onaysız değer cevaba girmez.
 - **Çelişkiyi Python bulur, kararı kullanıcı verir.** Yalnızca konunun adını söyleyen cümlelere bakılır; yanlış alarmdansa bazı çelişkileri kaçırmayı seçtik.
+
+## B8: Ölçüm (1 Ocak 2027)
+
+- **50 soru taslak, onay bekliyor.** 12'si en sona kadar çalıştırılmaz.
+- **LLM hakemin yanında 20 cevabı sen puanlarsın.** Puanların yeni bir ölçümde silinmez.
+- **Alıntının önünde cümle numarası olabilir** ("2Die Note"). Alıntı yine harfi harfine aynı olmalı; yalnızca önündeki rakam artık engel değil.

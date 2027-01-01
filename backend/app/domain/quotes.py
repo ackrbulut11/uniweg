@@ -25,8 +25,11 @@ def quote_in_source(quote: str, source: str) -> bool:
         return False
     pattern = re.escape(needle)
     # "umfasst 12" must not match "umfasst 120", nor "mindestens 2" match "2,5".
-    if needle[0].isalnum():
+    if needle[0].isdigit():
         pattern = r"(?<!\w)(?<!\d[.,])" + pattern
+    elif needle[0].isalpha():
+        # A digit may stand before it: regulations number their sentences, "2Die" or "²Die".
+        pattern = r"(?<![^\W\d_²³¹⁰⁴-⁹])" + pattern
     if needle[-1].isalnum():
         pattern += r"(?!\w)(?![.,]\d)"
     return re.search(pattern, normalize(source)) is not None
