@@ -19,7 +19,7 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 
 ## Veri
 
-- **Derece alanları `config/degrees.yaml` içinde.** Bachelor ve doktora listeleri `draft: true`; kesin liste B9'da. Kuralı henüz olmayan alanlar hep "belirsiz".
+- **Derece alanları `config/degrees.yaml` içinde.** Kuralı henüz olmayan alanlar hep "belirsiz".
 - **"Girilmedi" ile "kaynakta yok" ayrı** gösteriliyor.
 - **Değer güncellenince eski satır silinmez**, `superseded_at` ile işaretlenir. Yeni değer yeniden onay ister.
 - **Programın kapanması** ayrı bir alan (`availability`), yani o da alıntı ve onay ister.
@@ -96,7 +96,7 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 
 ## B8: Ölçüm (1 Ocak 2027)
 
-- **50 soru taslak, onay bekliyor.** 12'si en sona kadar çalıştırılmaz.
+- **50 soru onaylı.** 12'si en sona kadar çalıştırılmaz.
 - **LLM hakemin yanında 20 cevabı sen puanlarsın.** Puanların yeni bir ölçümde silinmez.
 - **Alıntının önünde cümle numarası olabilir** ("2Die Note"). Alıntı yine harfi harfine aynı olmalı; yalnızca önündeki rakam artık engel değil.
 
@@ -105,8 +105,10 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 ## B5 ve B9: Sıralama kontrolü ve yeni programlar (1 Ocak 2027)
 
 - **Cevap anahtarının taslağını senin isteğinle yapay zekâ yazdı** (`data/answer_key/*-taslak.md`). Ölçüm yalnızca asıl dosyayı (`master.yaml`) okur. Taslağı görmeyen ikinci bir yapay zekâ şartları baştan çıkardı; 88 cevabın 85'i aynı çıktı.
-- **Master anahtarı 1 Ocak 2027'de toplu onaylandı.** Alan alan elle okunmadı. Bu yüzden Gemini'nin doğruluğu, insan okumasına değil, iki kez kontrol edilmiş yapay zekâ okumasına göre ölçülmüş olacak; sonucu yazarken bunu söyle. Bachelor ve doktora hâlâ taslak.
-- **Onaylı değerler `app.approved` ile uygulamaya yazılır.** Aynı alıntı kontrolünden geçer, biri bile geçmezse hiçbiri yazılmaz. Onay sayfasında zaten onaylı olan değere dokunmaz, farkı söyler.
+- **Master anahtarı 1 Ocak 2027'de toplu onaylandı.** Alan alan elle okunmadı. Bu yüzden Gemini'nin doğruluğu, insan okumasına değil, iki kez kontrol edilmiş yapay zekâ okumasına göre ölçülmüş olacak; sonucu yazarken bunu söyle.
+- **Bachelor ve doktora anahtarı ile 50 soru da aynı gün toplu onaylandı.** Bunlarda ikinci bağımsız okuma yapılmadı. Alan listeleri de artık kesin (`draft: false`).
+- **Saarbrücken'in son tarihi "yoruma açık" kaldı.** Taslakta 30.04.2027 yazıyordu, ama kaynak yalnızca "end of April" diyor. Alıntıda olmayan gün yazılmaz; not "Nisan sonu 2027" diyor.
+- **Onaylı değerler `app.approved` ile uygulamaya yazılır.** Aynı alıntı kontrolünden geçer, biri bile geçmezse hiçbiri yazılmaz. Onay sayfasında zaten onaylı olan değere dokunmaz, farkı söyler; yalnızca notunu günceller.
 - **Ek sınav ayrı bir alan** (`extra_exam`), örneğin FAU'da GRE. Kime gerektiğini Python bilemediği için hep "belirsiz" ve programı tek başına "tutuyor" yapmaz.
 - **Nüanslar "Not" olarak görünür**, örneğin "üçüncü döneme kadar A2 Almanca". Notları yapay zekâ yazdı, kararı etkilemezler.
 - **ÖRNEK programlar, o derecede gerçek program varsa listede çıkmaz.**

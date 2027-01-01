@@ -38,7 +38,7 @@ study_fields:
 degrees:
   bachelor:
     label: Bachelor
-    draft: true
+    draft: false
     fields:
       - {key: school_diploma, label: Lise diplomasının geçerliliği, kind: text}
       - {key: entrance_exam, label: Üniversite sınavı veya yerleştirme, kind: text}
@@ -68,7 +68,7 @@ degrees:
       - {key: availability, label: Programın durumu, kind: availability, optional: true}
   doctorate:
     label: Doktora
-    draft: true
+    draft: false
     fields:
       - {key: min_grade, label: En düşük master notu, kind: grade}
       - {key: supervisor, label: Danışman kabulü, kind: text}

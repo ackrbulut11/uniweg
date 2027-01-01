@@ -29,6 +29,8 @@ Dosya adı verilmezse veritabanındaki onaylı değerler kullanılır.
 
 Kalan 2 eşleşme "belirsiz": UTN sınav puanı istiyor, profilde ise yalnızca "B2" yazıyor.
 
+Onaylı değerlerle (master, bachelor, doktora birlikte): 66 eşleşmede yanlış "tutuyor" 0, açıkça "eksik" ya da "elendi" 64.
+
 Bu sayılar **kuralların** doğru çalıştığını gösterir, şartların doğru çıkarıldığını değil. Kuralları, beklentileri ve şart taslağını aynı yapay zekâ yazdı; aynı yanlış anlama üçünde de olabilir. Bağımsız kontrol senin onayın. Cevap anahtarı onaylanınca ve Gemini çalışınca yeniden ölçülecek.
 
 **Görülen başka bir şey:** gerçek programların hiçbiri kimse için "tutuyor" olmadı. Her programda en az bir şart ya kaynakta yazmıyor ya da yoruma açık (örneğin Würzburg'da 2,5'ten kötü not elenmiyor, sınava giriyor). Uygulama bilmediğini söylediği için doğru davranış bu. Ama listede çok "belirsiz" göreceksin; asıl bilgi her şartın yanındaki açıklamada.

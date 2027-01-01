@@ -1,7 +1,11 @@
-# Cevap anahtarı: Doktora programlarının şartları, resmi sayfadan elle okunmuş hali.
+# Cevap anahtarı: Doktora programlarının şartları.
 #
-# Her alan için linkleri aç, değeri iki noktanın sağına yaz. Yazım örneği her alanın
-# üstünde. Programın çıkardığı değerlere bakmadan doldur; ölçüm buna dayanıyor.
+# Değerleri resmi sayfalardan bir yapay zekâ (Claude) çıkardı, proje sahibi 1 Ocak 2027'de
+# toplu olarak onayladı. Alan alan elle okunmadı, ikinci bir bağımsız okuma da yapılmadı.
+# Alıntılar: doctorate-evidence.yaml.
+#
+# Yeni program eklenince linkleri aç, değeri iki noktanın sağına yaz. Yazım örneği her
+# alanın üstünde.
 #
 # Her alana şunlar da yazılabilir:
 #   kaynakta yok   linklerde bu bilgi geçmiyor
@@ -19,43 +23,43 @@ saarbruecken-cs-doctorate:
   # https://www.graduateschool-computerscience.de/wp-content/uploads/DB24_30-neue-PO-de.pdf
   # https://www.graduateschool-computerscience.de/admissions/
   # https://www.graduateschool-computerscience.de/online-application/
-  min_grade:
+  min_grade: yoruma açık
 
   # Danışman kabulü. Örnek: kısa açıklama
   # https://www.graduateschool-computerscience.de/admissions/
   # https://www.graduateschool-computerscience.de/online-application/
   # https://www.graduateschool-computerscience.de/structure-2/
-  supervisor:
+  supervisor: Başvuruda gerekmiyor, hazırlık aşamasında bulunuyor.
 
   # Araştırma önerisi. Örnek: kısa açıklama
   # https://www.graduateschool-computerscience.de/admissions/
   # https://www.graduateschool-computerscience.de/online-application/
   # https://www.graduateschool-computerscience.de/structure-2/
-  research_proposal:
+  research_proposal: Araştırma önerisi istenmiyor, kısa bir motivasyon yazısı isteniyor.
 
   # Başvuru yolu. Örnek: kısa açıklama
   # https://www.graduateschool-computerscience.de/admissions/
   # https://www.graduateschool-computerscience.de/online-application/
   # https://www.graduateschool-computerscience.de/structure-2/
-  application_route:
+  application_route: Okulun kendi çevrim içi başvuru sistemi, iki referans mektubu.
 
   # Kadro veya burs. Örnek: kısa açıklama
   # https://www.graduateschool-computerscience.de/admissions/
   # https://www.graduateschool-computerscience.de/online-application/
   # https://www.graduateschool-computerscience.de/structure-2/
-  funding:
+  funding: Hazırlık aşamasında ayda 992 €, en çok 18 ay. Tez aşamasında danışmanın grubu karşılıyor.
 
   # İngilizce. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.graduateschool-computerscience.de/online-application/
   # https://www.graduateschool-computerscience.de/structure-2/
   # https://www.graduateschool-computerscience.de/admissions/
-  english:
+  english: C1
 
   # Almanca. Örnek: B2; IELTS 6,5; TOEFL 80; DSH-2; TestDaF 4 4 4 4 | gerekmiyor
   # https://www.graduateschool-computerscience.de/online-application/
   # https://www.graduateschool-computerscience.de/structure-2/
   # https://www.graduateschool-computerscience.de/faq/
-  german:
+  german: gerekmiyor
 
   # İki dil de belge istiyorsa: biri yeterli mi? evet | hayır. Yoksa boş bırak.
   english_or_german:
@@ -63,4 +67,4 @@ saarbruecken-cs-doctorate:
   # Son başvuru tarihi. Örnek: 15.07.2027 | AB 15.07.2027; AB dışı 31.05.2027 | sürekli
   # https://www.graduateschool-computerscience.de/online-application/
   # https://www.graduateschool-computerscience.de/structure-2/
-  application_deadline:
+  application_deadline: yoruma açık

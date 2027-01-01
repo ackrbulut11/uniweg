@@ -83,3 +83,15 @@ def test_examples_are_hidden_as_soon_as_there_is_a_real_program(conn):
     Setup(conn)
     assert [p.program_id for p in load_programs(conn, "master")] == ["a-ki"]
     assert queries.count_programs_by_degree(conn)["master"] == 1
+
+
+def test_a_corrected_note_reaches_a_value_that_is_already_approved(setup):
+    evidence = key(total_ects={"quote": [QUOTE], "note": "Eski not."})
+    load_approved(setup.conn, key(total_ects=ECTS), evidence)
+    evidence["a-ki"]["total_ects"]["note"] = "Doğru not."
+    assert load_approved(setup.conn, key(total_ects=ECTS), evidence) == []
+    assert setup.stored("total_ects").note == "Doğru not."
+    other = Expected("value", parse("ects", "210", "2027-winter"))
+    evidence["a-ki"]["total_ects"]["note"] = "Başka değerin notu."
+    load_approved(setup.conn, key(total_ects=other), evidence)
+    assert setup.stored("total_ects").note == "Doğru not."

@@ -60,7 +60,8 @@ wuerzburg-informatik:
     - Werden die Voraussetzungen mit einer Abschlussnote oder Durchschnittsnote von 2,5 oder besser erfüllt
       so kann der Zugang direkt gewährt werden. Werden die Voraussetzungen mit einer schlechteren Note
       erfüllt dann erfolgt die Einladung zu einer Eignungsprüfung.
-    note: 2,5 ve daha iyi notla doğrudan kabul. Daha kötü notta elenmezsin, yeterlik sınavına çağrılırsın.
+    note: 2,5 ve daha iyi notla doğrudan kabul. Not 2,6 ile 3,0 arasındaysa ve lisans normal süresinde
+      bittiyse yine sınav yok. Diğerleri elenmez, yeterlik sınavına çağrılır.
   english:
     quote:
     - 'englische Sprachkenntnisse auf dem Niveau C1 des Gemeinsamen Europäischen

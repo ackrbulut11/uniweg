@@ -4,7 +4,8 @@
 
 The values come from data/answer_key/<degree>.yaml, their quotes and notes from
 data/answer_key/<degree>-evidence.yaml. Each value passes the same quote check as the
-ones a model extracts. A value that is already approved in the app is left alone.
+ones a model extracts. A value that is already approved in the app is left alone; only
+its note is brought up to date, as long as the key has the same value.
 """
 
 import sys
@@ -41,6 +42,9 @@ def load_approved(
                     continue
                 current = queries.get_current_requirement(conn, program_id, field)
                 if current and current["review_status"] == "approved":
+                    note = (given.get(field) or {}).get("note")
+                    if note and _same_value(current, answer):
+                        queries.set_note(conn, current["requirement_id"], note)
                     continue
                 _store(conn, program_id, field, answer, given.get(field) or {}, texts)
                 stored.append(f"{program_id}/{field}")
@@ -55,10 +59,14 @@ def differing(conn: Connection, key: dict[str, dict[str, Expected | None]]) -> l
             current = queries.get_current_requirement(conn, program_id, field)
             if answer is None or current is None:
                 continue
-            value = answer.value and answer.value.model_dump(mode="json")
-            if (current["value"], current["ambiguous"]) != (value, answer.state == "ambiguous"):
+            if not _same_value(current, answer):
                 found.append(f"{program_id}/{field}")
     return found
+
+
+def _same_value(current: dict, answer: Expected) -> bool:
+    value = answer.value and answer.value.model_dump(mode="json")
+    return (current["value"], current["ambiguous"]) == (value, answer.state == "ambiguous")
 
 
 def _own_value(program_id: str, field: str, given: dict) -> Expected:

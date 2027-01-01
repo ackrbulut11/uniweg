@@ -271,6 +271,12 @@ def list_extracted(conn: Connection) -> list[dict]:
     ).fetchall()
 
 
+def set_note(conn: Connection, requirement_id: int, note: str) -> None:
+    conn.execute(
+        "UPDATE requirements SET note = %s WHERE requirement_id = %s", (note, requirement_id)
+    )
+
+
 def set_review_status(conn: Connection, requirement_id: int, status: str) -> bool:
     """False if the row does not exist or was replaced by a newer extraction."""
     cursor = conn.execute(

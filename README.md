@@ -2,7 +2,7 @@
 
 Almanya'daki bachelor, master ve doktora programlarının başvuru şartlarını resmi kaynaktan alıntısıyla gösteren, profilini bu şartlarla karşılaştırıp programları sıralayan ve soruları kaynak göstererek cevaplayan web uygulaması.
 
-**Durum:** B8 (ölçüm) başladı. Arama gerçek sayfalarda çalışıyor ve ölçülüyor. 8 master programının şartları alıntılarıyla girildi ve onaylandı. Bu değerleri bir yapay zekâ okudu, ikincisi bağımsız kontrol etti, proje sahibi toplu onayladı; alan alan elle okunmadı, yani başvurmadan önce resmi sayfaya bak. Bachelor ve doktora şartları henüz girilmedi. Şart çıkarma (B4) ve cevapların (B7) kodu hazır, ama ikisi de Gemini ile henüz çalıştırılmadı. Gerçek sayfalar yüklenene kadar görünen iki program **ÖRNEK**'tir.
+**Durum:** B8 (ölçüm) başladı. Arama gerçek sayfalarda çalışıyor ve ölçülüyor. 8 master, 1 bachelor ve 1 doktora programının şartları alıntılarıyla girildi ve onaylandı. Bu değerleri bir yapay zekâ okudu, master programlarını ikinci bir yapay zekâ bağımsız kontrol etti, proje sahibi toplu onayladı; alan alan elle okunmadı, yani başvurmadan önce resmi sayfaya bak. Şart çıkarma (B4) ve cevapların (B7) kodu hazır, ama ikisi de Gemini ile henüz çalıştırılmadı. Gerçek sayfalar yüklenene kadar görünen iki program **ÖRNEK**'tir.
 
 ## Kurulum (Windows, PowerShell)
 
@@ -76,13 +76,13 @@ uv run python -m app.evaluation.answer_key
 uv run python -m app.evaluation.extraction
 ```
 
-Anahtardaki onaylı değerler LLM olmadan da uygulamaya yazılabilir. Alıntıları `master-evidence.yaml` içinde; alıntı kaynakta yoksa hiçbir değer yazılmaz:
+Anahtardaki onaylı değerler LLM olmadan da uygulamaya yazılabilir. Alıntıları `*-evidence.yaml` dosyalarında; alıntı kaynakta yoksa hiçbir değer yazılmaz:
 
 ```powershell
 uv run python -m app.approved
 ```
 
-Bachelor ve doktora için henüz onaylanmamış taslaklar `data/answer_key/*-taslak.md` içinde. Taslak ölçüme girmez.
+Değerlerin ilk hali, bütün alıntılarıyla `data/answer_key/*-taslak.md` içinde. Ölçüm taslakları okumaz.
 
 Sıralama kurallarını uydurma profillerle denemek için:
 
@@ -149,7 +149,7 @@ cd backend
 uv run python -m app.evaluation.retrieval data/eval/retrieval_check.yaml
 ```
 
-Daha zor olan yeni soru setinde (32 taslak soru, çelişkili sayfalar dahil) Hit@5 21/32. Doğru parça bu soruların 31'inde ilk 30'un içinde, yani sıradaki iş sıralamayı düzeltmek. Denenen iki reranker 25/32 ve 24/32'ye çıkardı, ama soru başına ortalama 49 ve 6 saniye eklediler ve hedefe ulaşmadılar, o yüzden kullanılmıyorlar: [docs/learning/09-evaluation.md](docs/learning/09-evaluation.md).
+Daha zor olan yeni soru setinde (32 soru, çelişkili sayfalar dahil) Hit@5 21/32. Doğru parça bu soruların 31'inde ilk 30'un içinde, yani sıradaki iş sıralamayı düzeltmek. Denenen iki reranker 25/32 ve 24/32'ye çıkardı, ama soru başına ortalama 49 ve 6 saniye eklediler ve hedefe ulaşmadılar, o yüzden kullanılmıyorlar: [docs/learning/09-evaluation.md](docs/learning/09-evaluation.md).
 
 Bütün ölçümler tek komutta. API anahtarı yoksa yalnızca arama ölçülür:
 
