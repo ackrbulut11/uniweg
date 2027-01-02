@@ -21,7 +21,7 @@ from pydantic import ValidationError
 from app import queries
 from app.catalog import FieldSpec, load_catalog
 from app.domain.evidence import missing_from_quote
-from app.domain.quotes import quote_in_source
+from app.domain.quotes import only_in_rows_of_others, quote_in_source
 from app.domain.values import parse_value
 from app.extraction.prompt import PROMPT, prompt_input
 from app.extraction.schema import Answer, LanguageAnswer, build_schema, to_value
@@ -59,7 +59,9 @@ class Candidate:
     rejected: bool = False
 
 
-def _judge(spec: FieldSpec, answer: Answer | None, texts: list[dict]) -> Candidate:
+def _judge(
+    spec: FieldSpec, answer: Answer | None, texts: list[dict], program: str
+) -> Candidate:
     oldest = min(text["checked_at"] for text in texts)
     if answer is None or not answer.found:
         return Candidate(oldest)
@@ -85,13 +87,14 @@ def _judge(spec: FieldSpec, answer: Answer | None, texts: list[dict]) -> Candida
     missing = [] if value is None else missing_from_quote(value, answer.quote)
     if missing and not found.ambiguous:
         return reject(f"alıntıda geçmiyor: {', '.join(missing)}")
+    other_program = only_in_rows_of_others(answer.quote, text["content"], program)
     return Candidate(
         checked_at=text["checked_at"],
         value=None if value is None or missing else value.model_dump(mode="json"),
         quote=answer.quote,
         source_version_id=text["source_version_id"],
-        ambiguous=found.ambiguous,
-        note=found.note,
+        ambiguous=found.ambiguous or other_program,
+        note="Alıntı başka bir programın satırından olabilir." if other_program else found.note,
     )
 
 
@@ -152,7 +155,7 @@ def extract_program(conn: Connection, program_id: str, model: BaseChatModel) -> 
 
     specs = {s.key: s for s in load_catalog().degrees[program["degree_level"]].fields}
     answers = {key: getattr(reply, key) for key in specs}
-    candidates = {key: _judge(specs[key], answers[key], texts) for key in specs}
+    candidates = {key: _judge(specs[key], answers[key], texts, program["program"]) for key in specs}
     results = []
     with conn.transaction():
         for field, new in _link_alternatives(candidates, answers).items():

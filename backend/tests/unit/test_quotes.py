@@ -1,6 +1,6 @@
 import pytest
 
-from app.domain.quotes import quote_in_source
+from app.domain.quotes import only_in_rows_of_others, quote_in_source
 
 SOURCE = "Die Gesamtnote muss mindes-\ntens 2,5   betragen.\nDer Master-Studiengang umfasst 120 ECTS."
 
@@ -59,3 +59,21 @@ def test_quote_must_not_end_inside_a_number(quote):
 
 def test_quote_may_end_with_the_full_stop_of_a_date():
     assert quote_in_source("bis zum 15.07.", "bis zum 15.07. möglich")
+
+
+ROWS = """| Betriebswirtschaftslehre (M.Sc.) | 15.04. bis 15.10. |
+| Computer Science (M.Sc.) | 15.04. bis 15.07. |"""
+
+
+@pytest.mark.parametrize(
+    ("quote", "source", "expected"),
+    [
+        ("15.04. bis 15.10.", ROWS, True),
+        ("15.04. bis 15.07.", ROWS, False),
+        ("15.04. bis 15.10.", f"{ROWS}\nFür alle gilt: 15.04. bis 15.10.", False),
+        ("15.04.", "| Wintersemester | 15.04. |", False),  # the row names no program
+    ],
+)
+def test_row_of_another_program_is_noticed(quote, source, expected):
+    program = "Informatik / Computer Science (M.Sc.)"
+    assert only_in_rows_of_others(quote, source, program) is expected
