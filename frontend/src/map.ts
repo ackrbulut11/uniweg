@@ -37,8 +37,16 @@ const EAST = 15.15;
 const NORTH = 55.05;
 const SOUTH = 47.2;
 const SHRINK = 0.6266; // a degree of longitude is shorter than one of latitude (cos 51.2°)
-const GAP = 6;
+const GAP = 3;
 const STEPS = 15; // places tried in each direction
+const ROUNDS = 4;
+const MANY = 20; // from here on the signs would hide the map, so they get smaller
+
+/** The size of the names, small enough that the map stays visible behind them. */
+export function signFontSize(towns: number, width: number): number {
+  const [phone, side, large] = towns > MANY ? [12, 13, 15] : [15, 17, 21];
+  return width < 400 ? phone! : width < 600 ? side! : large!;
+}
 
 /** The function that turns coordinates into pixels, for a map of this width. */
 function projection(width: number) {
@@ -71,8 +79,8 @@ export function placeSigns(
     town: point(town.lat, town.lon),
     x: -width, // not placed yet
     y: -height,
-    width: (town.name.length * 0.47 + 1.5) * fontSize + 12,
-    height: fontSize * 1.3 + 8,
+    width: (town.name.length * 0.47 + 0.8) * fontSize + 8,
+    height: fontSize + 6,
   }));
   type Sign = (typeof signs)[number];
 
@@ -103,7 +111,7 @@ export function placeSigns(
     const { town, width: w, height: h } = sign;
     let best = { x: town[0], y: town[1], cost: Infinity };
     // Look further away only if there is no free place nearby.
-    for (let reach = 120; best.cost === Infinity && reach < 2 * height; reach *= 2) {
+    for (let reach = 60; best.cost === Infinity && reach < 2 * height; reach *= 2) {
       for (let dx = -reach; dx <= reach; dx += reach / STEPS) {
         for (let dy = -reach; dy <= reach; dy += reach / STEPS) {
           const x = Math.min(Math.max(town[0] + dx, w / 2), width - w / 2);
@@ -117,8 +125,8 @@ export function placeSigns(
     sign.y = best.y;
   }
 
-  // In the second round a sign can use the gaps the others left.
-  for (let round = 0; round < 2; round++) signs.forEach(place);
+  // From the second round on a sign can use the gaps the others left.
+  for (let round = 0; round < ROUNDS; round++) signs.forEach(place);
 
   return {
     height,
