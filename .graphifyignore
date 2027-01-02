@@ -7,3 +7,10 @@ frontend/package-lock.json
 backend/uv.lock
 /Başvuru*.html
 *.html
+
+# Lists of values and settings: thousands of small nodes that say nothing about the structure.
+data/
+config/cities.yaml
+config/translations/
+frontend/package.json
+frontend/tsconfig.json
