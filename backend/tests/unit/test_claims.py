@@ -116,3 +116,10 @@ def test_dates_numbers_and_levels_are_checked_in_every_language(language):
 def test_only_the_wrong_part_is_named():
     assert unsupported("The deadline is 15 August 2027.", FRIST) == ["August"]
     assert unsupported("Die Frist endet am 15. Juni 2027.", FRIST) == ["15 Haziran"]
+
+
+@pytest.mark.parametrize("apostrophe", ["'", "’"])
+def test_turkish_suffix_is_no_number(apostrophe):
+    # "ten" is a suffix here, not the English number.
+    assert unsupported(f"VPD uni-assist{apostrophe}ten alınır", "VPD von uni-assist") == []
+    assert unsupported("You need ten credits", "VPD von uni-assist") == ["ten"]

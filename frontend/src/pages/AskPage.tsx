@@ -12,6 +12,12 @@ export const EXAMPLE_QUESTIONS: Text[] = [
 
 const SLOW_SECONDS = 20;
 
+const CITATION = String.raw`\[\d+(?:\s*,\s*\d+)*\]`;
+const CITATIONS = new RegExp(String.raw`\s*${CITATION}(?:\s*,?\s*${CITATION})*`, "g");
+
+/** The backend checks each sentence by its source numbers. The reader sees the sources below. */
+const withoutCitations = (text: string) => text.replace(CITATIONS, "");
+
 /** The questions live in App, this page only shows them. */
 export function AskPage({ questions, running, unseenId, news, ...actions }: Questions) {
   const questionBox = useRef<HTMLTextAreaElement>(null);
@@ -250,16 +256,8 @@ function Reply({ answer }: { answer: Answer }) {
         </p>
       )}
       <p className="answer">
-        {answer.found ? answer.answer : t("Bunu kayıtlı kaynaklarda bulamadım.")}
+        {answer.found ? withoutCitations(answer.answer ?? "") : t("Bunu kayıtlı kaynaklarda bulamadım.")}
       </p>
-      {answer.removed_claims > 0 && (
-        <p className="notice">
-          {t(
-            "Cevaptan {count} cümle çıkarıldı. Ya kaynağı yazmıyordu ya da içindeki sayı veya tarih, gösterdiği kaynakta geçmiyordu.",
-            { count: answer.removed_claims },
-          )}
-        </p>
-      )}
       {answer.conflicts.length > 0 && (
         <div className="notice conflicts">
           <h3>{t("Kaynaklar farklı söylüyor olabilir")}</h3>
@@ -270,7 +268,7 @@ function Reply({ answer }: { answer: Answer }) {
                 label: conflict.label,
                 approved: conflict.approved,
               })}{" "}
-              <span lang="de">“{conflict.sentence}”</span> [{conflict.passage}]
+              <span lang="de">“{conflict.sentence}”</span>
             </p>
           ))}
           <p>{t("Hangisinin geçerli olduğunu resmi sayfadan kontrol et.")}</p>
@@ -287,7 +285,7 @@ function Passages({ title, passages }: { title?: string; passages: Answer["passa
       {passages.map((passage) => (
         <div key={passage.number} className="passage">
           <p>
-            [{passage.number}] {passage.is_example && <ExampleTag />} {passage.university}
+            {passage.is_example && <ExampleTag />} {passage.university}
             {passage.program && `, ${passage.program}`}
             <small>
               {[passage.heading.replace(/,$/, ""), passage.page && t("sayfa {page}", { page: passage.page })]

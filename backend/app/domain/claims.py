@@ -78,10 +78,10 @@ def unsupported(claim: str, source: str) -> list[str]:
     missing += [level for level in _LEVEL.findall(rest) if level not in levels]
     rest = _LEVEL.sub(" ", rest)
     missing += [token for token in _NUMBER.findall(rest) if not has_number(token)]
-    # Not "one", which is mostly an article or a pronoun.
+    # Not "one", which is mostly an article or a pronoun, and not a Turkish suffix: "assist'ten".
     missing += [
         word
-        for word in re.findall(r"[^\W\d_]+", rest.lower())
+        for word in re.findall(r"(?<!\w['’])\b[^\W\d_]+", rest.lower())
         if _WORD_VALUES.get(word, 1) > 1 and _WORD_VALUES[word] not in numbers
     ]
     wrong_months = set()

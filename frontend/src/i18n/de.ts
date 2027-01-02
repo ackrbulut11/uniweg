@@ -318,10 +318,6 @@ export const de = {
     "Es gibt keinen API-Schlüssel, die Antwort ist von einem Testmodell erfunden. Die Fundstellen unten stammen aus der echten Suche.",
   "Bunu kayıtlı kaynaklarda bulamadım.":
     "Das habe ich in den gespeicherten Quellen nicht gefunden.",
-  "Cevaptan {count} cümle çıkarıldı. Ya kaynağı yazmıyordu ya da içindeki sayı veya tarih, gösterdiği kaynakta geçmiyordu.": [
-    "{count} Satz wurde aus der Antwort entfernt. Entweder fehlte die Quelle, oder eine Zahl oder ein Datum darin kam in der angegebenen Quelle nicht vor.",
-    "{count} Sätze wurden aus der Antwort entfernt. Entweder fehlte die Quelle, oder eine Zahl oder ein Datum darin kam in der angegebenen Quelle nicht vor.",
-  ],
   "Kaynaklar farklı söylüyor olabilir": "Die Quellen widersprechen sich vielleicht",
   "{program}, {label}. Onaylı değer: {approved}. Sayfada ise şu yazıyor:":
     "{program}, {label}. Geprüfter Wert: {approved}. Auf der Seite steht dagegen:",

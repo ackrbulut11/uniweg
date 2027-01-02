@@ -82,7 +82,7 @@ test("the answer arrives while the user is on another page", async () => {
   await reply("Evet. [1]");
   expect(screen.getByRole("link", { name: /^Soru sor.*yeni cevap var/ })).toBeTruthy();
   await goTo(/^Soru sor/);
-  expect(main().getByText("Evet. [1]")).toBeTruthy();
+  expect(main().getByText("Evet.")).toBeTruthy();
   expect(screen.getByRole("link", { name: "Soru sor" })).toBeTruthy(); // seen now
 
   // The question went to one address only.

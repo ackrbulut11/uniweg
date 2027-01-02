@@ -164,7 +164,7 @@ test("a value that was not checked for more than 30 days says so", () => {
   expect(screen.getByText(/30 günden eski, resmi sayfadan tekrar kontrol et/)).toBeTruthy();
 });
 
-test("approved value, contradiction and removed lines are explained in words", async () => {
+test("approved value and contradiction are explained in words, without source numbers", async () => {
   const source = {
     page: null,
     university: "Uni A",
@@ -204,7 +204,7 @@ test("approved value, contradiction and removed lines are explained in words", a
   open("/soru", {
     "/api/ask": {
       found: true,
-      answer: "Ücretsiz. [1]",
+      answer: "Ücretsiz [1], [2]. Uni B ise [1, 2] ve [3] ister.",
       fake_model: false,
       removed_claims: 1,
       conflicts,
@@ -215,8 +215,11 @@ test("approved value, contradiction and removed lines are explained in words", a
   await userEvent.click(screen.getByRole("button", { name: "Sor" }));
   expect(await screen.findByText("Onaylı değer: Ücretsiz")).toBeTruthy();
   const warning = screen.getByRole("heading", { name: "Kaynaklar farklı söylüyor olabilir" });
-  expect(warning.parentElement!.textContent).toMatch(/Ücretsiz.*900 Euro.*\[2\]/s);
-  expect(screen.getByText(/1 cümle çıkarıldı/)).toBeTruthy();
+  expect(warning.parentElement!.textContent).toMatch(/Ücretsiz.*900 Euro/s);
+  expect(screen.getByText("Ücretsiz. Uni B ise ister.")).toBeTruthy();
+  expect(screen.queryByText(/\[\d/)).toBeNull();
+  // A reader cannot do anything with the number of removed lines.
+  expect(screen.queryByText(/çıkarıldı/)).toBeNull();
   // The passage that disagrees is listed openly, not in the folded part.
   expect(screen.getByText(/Mehr Text/).closest("details")).toBeNull();
 });
