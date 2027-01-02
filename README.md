@@ -126,7 +126,6 @@ npm.cmd test
 | `data/examples/` | ÖRNEK programlar |
 | `backend/app/sources/` | Sayfaları indirme ve metne çevirme |
 | `frontend/src/` | React arayüzü |
-| `docs/` | Kararlar ve öğrenme notları |
 
 ## Gizlilik
 
@@ -134,7 +133,7 @@ Profil tarayıcının `localStorage` alanında durur. Sunucuya yalnızca sırala
 
 ## Ölçümler
 
-**Şart çıkarma** (Gemini, 2 Ocak 2027, tek çalıştırma): okunan 7 master programının 70 şartından 51'i cevap anahtarıyla aynı. Sekizinci program Google'ın 503 hatası yüzünden okunamadı; onu da yanlış sayınca 51/80. Kaydedilen 56 alıntının hepsi kaynakta geçiyor. Anahtarı başka bir yapay zekâ okudu, yani bu bir uyuşma oranı. Hata türleri: [docs/learning/06-answer-key-and-extraction.md](docs/learning/06-answer-key-and-extraction.md).
+**Şart çıkarma** (Gemini, 2 Ocak 2027, tek çalıştırma): okunan 7 master programının 70 şartından 51'i cevap anahtarıyla aynı. Sekizinci program Google'ın 503 hatası yüzünden okunamadı; onu da yanlış sayınca 51/80. Kaydedilen 56 alıntının hepsi kaynakta geçiyor. Anahtarı başka bir yapay zekâ okudu, yani bu bir uyuşma oranı.
 
 Arama, 24 soruluk kontrol setinde (Hit@5: cevabı taşıyan parça ilk 5 sonuçta mı):
 
@@ -144,14 +143,14 @@ Arama, 24 soruluk kontrol setinde (Hit@5: cevabı taşıyan parça ilk 5 sonuçt
 | Yalnızca vektör, başlığa göre parçalar | 11/24 |
 | Vektör + kelime araması + üniversite seçimi | 17/24 |
 
-Hedef olan %90 tutmadı; en zayıf yer iki programı karşılaştıran sorular (1/6). Sorular taslak, henüz elle onaylanmadı. Yöntem ve ayrıntılar: [docs/learning/07-retrieval.md](docs/learning/07-retrieval.md).
+Hedef olan %90 tutmadı; en zayıf yer iki programı karşılaştıran sorular (1/6). Sorular taslak, henüz elle onaylanmadı.
 
 ```powershell
 cd backend
 uv run python -m app.evaluation.retrieval data/eval/retrieval_check.yaml
 ```
 
-Daha zor olan yeni soru setinde (32 soru, çelişkili sayfalar dahil) Hit@5 26/32. Üniversite seçildikten sonra üniversite ve program adı aranmadan önce 21/32 idi. O sırada denenen iki reranker 25/32 ve 24/32'ye çıkarmıştı, ama soru başına ortalama 49 ve 6 saniye eklediler ve hedefe ulaşmadılar, o yüzden kullanılmıyorlar: [docs/learning/09-evaluation.md](docs/learning/09-evaluation.md).
+Daha zor olan yeni soru setinde (32 soru, çelişkili sayfalar dahil) Hit@5 26/32. Üniversite seçildikten sonra üniversite ve program adı aranmadan önce 21/32 idi. O sırada denenen iki reranker 25/32 ve 24/32'ye çıkarmıştı, ama soru başına ortalama 49 ve 6 saniye eklediler ve hedefe ulaşmadılar, o yüzden kullanılmıyorlar.
 
 Bütün ölçümler tek komutta. API anahtarı yoksa yalnızca arama ölçülür:
 
@@ -159,7 +158,7 @@ Bütün ölçümler tek komutta. API anahtarı yoksa yalnızca arama ölçülür
 uv run python -m app.evaluation.answers
 ```
 
-Sıralama: 40 uydurma profilde, şartı tutmayan 66 eşleşmenin hiçbiri "tutuyor" çıkmadı. Bu, kuralların kontrolü; çıkarılan değerlerin değil: [docs/learning/10-ranking-check.md](docs/learning/10-ranking-check.md).
+Sıralama: 40 uydurma profilde, şartı tutmayan 66 eşleşmenin hiçbiri "tutuyor" çıkmadı. Bu, kuralların kontrolü; çıkarılan değerlerin değil.
 
 Cevap kalitesi henüz ölçülmedi.
 
