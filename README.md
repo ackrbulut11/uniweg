@@ -173,7 +173,3 @@ Hakem cevabı yazan modelin aynısı, o yüzden ilk satır iyimser olabilir. Cev
 ## Bu sürümde olmayanlar
 
 İnternete yayın, kullanıcı hesabı, agent (geldiğinde LangGraph ile), MCP, transkript eşleştirme, kabul ihtimali tahmini, vize ve konaklama.
-
-## Projenin haritası
-
-`graphify-out/graph.html` kodun, ayarların ve notların birbirine nasıl bağlandığını gösterir; tarayıcıda aç. Özet: [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md). [graphify](https://github.com/safishamsi/graphify) ile üretildi, kod değişince kendiliğinden yenilenmez.
