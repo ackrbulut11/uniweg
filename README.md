@@ -133,7 +133,7 @@ Profil tarayıcının `localStorage` alanında durur. Sunucuya yalnızca sırala
 
 ## Ölçümler
 
-**Şart çıkarma** (Gemini, 2 Ocak 2027, tek çalıştırma): okunan 7 master programının 70 şartından 51'i cevap anahtarıyla aynı. Sekizinci program Google'ın 503 hatası yüzünden okunamadı; onu da yanlış sayınca 51/80. Kaydedilen 56 alıntının hepsi kaynakta geçiyor. Anahtarı başka bir yapay zekâ okudu, yani bu bir uyuşma oranı.
+**Şart çıkarma** (`gemini-3.8-flash`, 2 Ocak 2027, tek çalıştırma; şimdiki modelle ölçülmedi): okunan 7 master programının 70 şartından 51'i cevap anahtarıyla aynı. Sekizinci program Google'ın 503 hatası yüzünden okunamadı; onu da yanlış sayınca 51/80. Kaydedilen 56 alıntının hepsi kaynakta geçiyor. Anahtarı başka bir yapay zekâ okudu, yani bu bir uyuşma oranı.
 
 Arama, 24 soruluk kontrol setinde (Hit@5: cevabı taşıyan parça ilk 5 sonuçta mı):
 
@@ -160,7 +160,15 @@ uv run python -m app.evaluation.answers
 
 Sıralama: 40 uydurma profilde, şartı tutmayan 66 eşleşmenin hiçbiri "tutuyor" çıkmadı. Bu, kuralların kontrolü; çıkarılan değerlerin değil.
 
-Cevap kalitesi henüz ölçülmedi.
+**Cevaplar** (`gemini-3.1-flash-lite`, 2 Ocak 2027, tek çalıştırma, 38 soru):
+
+| Ölçüm | Sonuç |
+|---|---|
+| Cümleyi kaynak destekliyor (LLM hakem) | 64/69 |
+| Cevap sayfalarda yok → "bulamadım" | 6/6 |
+| Cevap varken "bulamadım" | 1/32 |
+
+Hakem cevabı yazan modelin aynısı, o yüzden ilk satır iyimser olabilir. Cevaplar bir de Claude tarafından beklenen cevaplarla karşılaştırıldı: 32 sorunun 23'ü doğru, 5'i eksik, 3'ü yanıltıcı, 1'i bulunamadı. Yanıltıcı olanlar bir koşulu ya da çelişen ikinci kaynağı atlıyor. Sorular taslak, bir insan henüz puanlamadı.
 
 ## Bu sürümde olmayanlar
 
