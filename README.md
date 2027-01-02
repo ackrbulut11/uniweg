@@ -161,8 +161,12 @@ uv run python -m app.evaluation.answers
 
 Sıralama: 40 uydurma profilde, şartı tutmayan 66 eşleşmenin hiçbiri "tutuyor" çıkmadı. Bu, kuralların kontrolü; çıkarılan değerlerin değil: [docs/learning/10-ranking-check.md](docs/learning/10-ranking-check.md).
 
-Cevap kalitesi ve şart çıkarma doğruluğu henüz ölçülmedi.
+Cevap kalitesi henüz ölçülmedi.
 
 ## Bu sürümde olmayanlar
 
 İnternete yayın, kullanıcı hesabı, agent (geldiğinde LangGraph ile), MCP, transkript eşleştirme, kabul ihtimali tahmini, vize ve konaklama.
+
+## Projenin haritası
+
+`graphify-out/graph.html` kodun, ayarların ve notların birbirine nasıl bağlandığını gösterir; tarayıcıda aç. Özet: [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md). [graphify](https://github.com/safishamsi/graphify) ile üretildi, kod değişince kendiliğinden yenilenmez.
