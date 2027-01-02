@@ -313,10 +313,6 @@ export const en: Record<Text, Translation> = {
   "API anahtarı yok, cevap sahte modelden geliyor. Aşağıdaki kaynak parçaları gerçek aramanın sonucu.":
     "There is no API key, so the answer is made up by a fake model. The passages below come from the real search.",
   "Bunu kayıtlı kaynaklarda bulamadım.": "I could not find this in the stored sources.",
-  "Cevaptan {count} cümle çıkarıldı. Ya kaynağı yazmıyordu ya da içindeki sayı veya tarih, gösterdiği kaynakta geçmiyordu.": [
-    "{count} sentence was removed from the answer. Either it named no source, or a number or date in it did not appear in the source it named.",
-    "{count} sentences were removed from the answer. Either they named no source, or a number or date in them did not appear in the source they named.",
-  ],
   "Kaynaklar farklı söylüyor olabilir": "The sources may disagree",
   "{program}, {label}. Onaylı değer: {approved}. Sayfada ise şu yazıyor:":
     "{program}, {label}. Approved value: {approved}. The page, however, says:",

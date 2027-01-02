@@ -85,6 +85,13 @@ def test_number_must_be_in_the_source_that_is_cited():
     assert checked_claims("180 AKTS, son gün 15 Temmuz. [1, 2]", SOURCES)[1] == 0
 
 
+def test_two_sentences_in_one_line_are_checked_on_their_own():
+    answer = "Son gün 15 Temmuz [1]. 180 AKTS gerekir [1]. En az 180 AKTS gerekir [2]."
+    kept, removed = checked_claims(answer, SOURCES)
+    assert [line for line, _ in kept] == ["Son gün 15 Temmuz [1].", "En az 180 AKTS gerekir [2]."]
+    assert removed == 1
+
+
 def test_not_found_is_no_claim():
     assert checked_claims("BULUNAMADI", SOURCES) == ([], 0)
 
@@ -137,10 +144,10 @@ PASSAGE = Document(
         "value": ("text", None),
     },
 )
-TURKISH_PROMPT_SHA256 = "f8f83d0dfb1c88989b41d9cbb1d9083ff0620b9a792310184c827940c32fe3fd"
+TURKISH_PROMPT_SHA256 = "cfccd76281a3715238622649aa1dac5e65e551b055c098bf55b2d810a7b91a71"
 
 
-def test_turkish_prompt_is_the_one_that_was_measured():
+def test_turkish_prompt_changes_only_on_purpose():
     prompt = _system_prompt("tr")
     assert prompt.endswith("\n- Kısa ve Türkçe cevap ver.")
     assert hashlib.sha256(prompt.encode()).hexdigest() == TURKISH_PROMPT_SHA256

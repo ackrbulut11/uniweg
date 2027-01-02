@@ -168,7 +168,7 @@ Sıralama: 40 uydurma profilde, şartı tutmayan 66 eşleşmenin hiçbiri "tutuy
 | Cevap sayfalarda yok → "bulamadım" | 6/6 |
 | Cevap varken "bulamadım" | 1/32 |
 
-Hakem cevabı yazan modelin aynısı, o yüzden ilk satır iyimser olabilir. Cevaplar bir de Claude tarafından beklenen cevaplarla karşılaştırıldı: 32 sorunun 23'ü doğru, 5'i eksik, 3'ü yanıltıcı, 1'i bulunamadı. Yanıltıcı olanlar bir koşulu ya da çelişen ikinci kaynağı atlıyor. Sorular taslak, bir insan henüz puanlamadı.
+Hakem cevabı yazan modelin aynısı, o yüzden ilk satır iyimser olabilir. Cevaplar bir de Claude tarafından beklenen cevaplarla karşılaştırıldı: 32 sorunun 23'ü doğru, 5'i eksik, 3'ü yanıltıcı, 1'i bulunamadı. Yanıltıcı olanlar bir koşulu ya da çelişen ikinci kaynağı atlıyor. Sorular taslak, bir insan henüz puanlamadı. Bu ölçümden sonra cevaplar kısaltıldı; yeni hali bu sorularla yeniden ölçülmedi.
 
 ## Bu sürümde olmayanlar
 

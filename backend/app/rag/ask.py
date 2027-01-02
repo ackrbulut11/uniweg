@@ -34,8 +34,12 @@ PROMPT = ChatPromptTemplate.from_messages(
 
 Kurallar:
 - Yalnızca <source> etiketleri içindeki metne dayan. Kendi bilgini kullanma.
-- Her satıra tek bir cümle yaz ve sonuna dayandığı kaynağın numarasını koy, örneğin [1]. Giriş ya da özet cümlesi yazma.
-- Her kaynağın ilk satırı üniversiteyi ve programı söyler. Programları karıştırma, hangisinden söz ettiğini yaz.
+- Okuyan kişi konuyu hiç bilmiyor. Soruya doğrudan, günlük kelimelerle ve en az cümleyle cevap ver. Çoğu soruya 1-3 cümle yeter.
+- Bir terim soruluyorsa önce ne olduğunu tek cümleyle açıkla.
+- Aynı şey birkaç program için geçerliyse programları tek cümlede topla. Aynı bilgiyi iki kez yazma.
+- Sorulmayan bilgiyi ekleme, ama cevabı değiştiren koşulu ve istisnayı atlama. Koşulu açıkça yaz; "duruma göre değişebilir" gibi bilgi vermeyen cümle yazma.
+- Her satıra tek bir cümle yaz ve sonuna dayandığı kaynakların numarasını koy, örneğin [1, 4]. Cümlenin içinde kaynaklardan ya da numaralarından söz etme. Giriş ya da özet cümlesi yazma.
+- Her kaynağın ilk satırı üniversiteyi ve programı söyler. Programları karıştırma. Bilgi bir programa özelse adını kısaca yaz.
 - "ONAYLI TABLO" yazan kaynakları bir insan kontrol etti. Sayı ve tarihi önce oradan al.
 - Kaynaklar birbiriyle çelişiyorsa ikisini de kendi kaynağıyla yaz, birini seçme.
 - Cevap kaynaklarda yoksa yalnızca {not_found} yaz. Sorunun bir kısmı varsa yalnızca o kısmı cevapla.
@@ -118,6 +122,8 @@ def checked_claims(answer: str, sources: list[str]) -> tuple[list[tuple[str, set
     """Lines that name a source which contains their numbers, and how many others there were."""
     if NOT_FOUND in answer:
         return [], 0
+    # Two sentences in one line would borrow each other's sources.
+    answer = re.sub(r"(?<=\]\.)[ \t]+", "\n", answer)
     lines = [line.strip().removeprefix("- ").strip() for line in answer.splitlines()]
     lines = [line for line in lines if line]
     kept = []
