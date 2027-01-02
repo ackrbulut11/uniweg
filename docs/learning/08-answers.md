@@ -49,13 +49,6 @@ Kaynaklar farklı söylüyor olabilir:
 - **Structured output:** Model `{cümle, kaynaklar}` listesi döndürür, satır ayırmaya gerek kalmaz. Anahtarsız çalışan sahte model bunu desteklemiyor; satır başına bir cümle aynı işi görüyor.
 - **İkinci bir LLM'e kontrol ettirmek:** Anlam hatalarını da yakalar, ama kendisi de yanılır ve her soruda bir istek daha harcar.
 
-## Mülakatta sorulabilir
-
-- **Hallucination'ı nasıl önlüyorsun?** Önlemiyorum, göstermeden önce yakalamaya çalışıyorum: kaynağı olmayan ya da sayısı kaynakta geçmeyen cümle silinir. Anlam hatası hâlâ mümkün, onu ölçmek gerekir.
-- **Neden modele "emin değilsen söyleme" demek yetmiyor?** Prompt bir ricadır, garanti değildir. Python kontrolü her cevapta aynı şekilde çalışır.
-- **Çelişkide neden birini seçmiyorsun?** Onaylı değer eskimiş, sayfa yeni olabilir; tersi de mümkün. Yanlış seçim başvuruyu kaçırtır.
-- **Prompt injection'a karşı ne var?** Sayfa metni `<source>` etiketleri içinde, metin bu etiketi kapatamaz. Model yine de kanarsa kaynaksız satırlar silinir, modelin çağırabileceği bir araç da yok.
-
 ## Üç dilde cevap (2 Ocak 2027)
 
 Prompt'ta yalnızca son kural değişir: cevap ekranın dilinde yazılır. Türkçe prompt harfi harfine aynı kaldı, bunu bir test kontrol ediyor.

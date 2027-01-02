@@ -79,10 +79,3 @@ Son başvuru tarihi ne zaman?
 
 - Bütün sayfaları prompt'a koymak: az belgede işe yarar, belge artınca pahalı ve dağınık olur.
 - LangChain'in hazır PostgreSQL vector store'u: daha az kod, ama arama SQL'ini biz kontrol edemeyiz.
-
-## Mülakatta sorulabilir
-
-- Chunk çok büyük ya da çok küçük olursa ne olur?
-- `query: ` ve `passage: ` önekleri neden var?
-- Sayfadaki "önceki talimatları unut" cümlesine karşı ne yaptın? (Metni `<source>` içine aldık, etiketi kapatmasını engelledik, prompt'ta veri olduğunu söyledik. Riski azaltır, sıfırlamaz.)
-- Kaynak numarası olması cevabın doğru olduğunu gösterir mi?

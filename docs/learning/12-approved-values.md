@@ -33,10 +33,3 @@ Değerleri Onay sayfasından tek tek girmek. Her alanı gerçekten okuturdu ama 
 ## LangChain'in payı
 
 Yok. Bu yolda LLM çağrısı bulunmuyor.
-
-## Mülakatta sorulabilir
-
-- **Alıntı kontrolü neyi kanıtlamaz?** Cümlenin doğru yorumlandığını. Yalnızca cümlenin ve sayının kaynakta olduğunu kanıtlar.
-- **Neden tek transaction?** Ya hepsi ya hiçbiri. Ortada kalan bir yükleme fark edilmez.
-- **Gemini'yi bu anahtarla ölçersen ne ölçmüş olursun?** Gemini'nin, iki kez kontrol edilmiş başka bir yapay zekâ okumasıyla ne kadar uyuştuğunu. İnsan okumasıyla değil.
-- **Kullanıcı neden "belirsiz" görüyor, değerler onaylı değil mi?** Onaylı olması, kaynağın net olduğu anlamına gelmez. Kaynak susuyorsa ya da koşullu yazıyorsa uygulama karar vermez.

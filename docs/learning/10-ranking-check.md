@@ -46,9 +46,3 @@ Rastgele yüzlerce profil üretmek (property-based testing) de olurdu. Ama o zam
 ## LangChain'in payı
 
 Yok. Sıralama düz Python, LLM hiç çağrılmıyor.
-
-## Mülakatta sorulabilir
-
-- **Testin kendisi yanlışsa?** Beklentiler kod çalıştırılmadan, şartlar okunarak yazıldı. İkisi uyuşmazsa hangisinin yanlış olduğuna kaynakla bakılır.
-- **Bugünün tarihi neden sabit?** "Son gün bugün" ve "dün geçti" durumları yarın da aynı sonucu versin diye (15 Ocak 2027).
-- **Sıfır hata neyi kanıtlamaz?** Denenmemiş bir durumu ve yanlış çıkarılmış bir şartı. Girdi yanlışsa kural doğru çalışıp yanlış sonuç verir.

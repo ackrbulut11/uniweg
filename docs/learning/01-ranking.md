@@ -22,10 +22,3 @@ Girdi: profil + programların şartları. Çıktı: her şart için durum ve ned
 ## Alternatifi
 
 Şartları SQL'de karşılaştırmak ya da bir puanla sıralamak. Puan ("%82 uygun") nedeni gizler; tek eksik şart başvuruyu düşürür ama puanı az düşürür.
-
-## Mülakatta sorulabilir
-
-- Neden en kötü şart kazanıyor, ortalama değil?
-- VEYA grubunda neden en iyisi kazanıyor?
-- Onaysız değer neden "elendi" diyemiyor?
-- `today` neden fonksiyona parametre olarak geliyor? (Test, tarihi sabitleyebilsin diye.)

@@ -48,9 +48,3 @@ Her dilde sınav seçilir: TestDaF, DSH, telc/Goethe/ÖSD; IELTS, TOEFL (iki öl
 ## Öğretici hata
 
 Sayfa değişince başa kaydırmak için `useEffect(() => window.scrollTo(0, 0))` yazdım. Testler geçti, tarayıcıda sayfa bembeyaz kaldı. Ok fonksiyonu `scrollTo`'nun sonucunu döndürüyordu. Yeni Chrome'da bu bir Promise, React ise dönen değeri temizlik fonksiyonu sanıp çağırıyor. Test artık Promise döndüren bir `scrollTo` kullanıyor.
-
-## Mülakatta sorulabilir
-
-- **Sürgü hızlı oynatılırsa eski cevap yenisinin üstüne yazar mı?** Hayır. İstekten önce 150 ms beklenir; değer değişince eski isteğin cevabı yok sayılır.
-- **Binlerce programda yine çalışır mı?** Her istek bütün programları yeniden hesaplar. Yavaşlarsa profilleri tek istekte toplayan bir endpoint eklenir.
-- **Neden harita kütüphanesi yok?** Yakınlaştırma ya da sokak gerekmiyor. Bir dış çizgi ve yaklaşık 70 nokta için SVG yetiyor, dışarıya istek de gitmiyor.

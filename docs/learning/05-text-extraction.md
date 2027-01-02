@@ -31,9 +31,3 @@ deutsche (DSH2) ...</li></ol>            1. Englische (Niveau B2) oder deutsche 
 ## Alternatifi
 
 Docling ya da Unstructured gibi hazır araçlar. Düzeni modelle tanırlar, taranmış PDF'i de okurlar. Ağırlar ve çıktıları sürümden sürüme değişebilir; 18 belge için kurallar yetti.
-
-## Mülakatta sorulabilir
-
-- **Metni neden sayfa değil karakter karşılaştırmasıyla takip ediyorsun?** Ham dosya her istekte değişebiliyor (üretim süresi, rastgele kimlik). Şartı taşıyan şey metin.
-- **PDF'ten metin almak neden zor?** PDF'te paragraf ya da tablo yok, yalnızca "şu harf şu noktada" bilgisi var. Satırları ve hücreleri biz tahmin ediyoruz.
-- **Onaylanmış bir şartın metni değişirse ne olur?** Eski metin ve alıntı duruyor. Yeni metin güncel olur; değişen satırlar raporda görünür.

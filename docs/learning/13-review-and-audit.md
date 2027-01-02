@@ -25,9 +25,3 @@ Alternatif: ayrı bir `quotes` tablosu. Alıntıya göre arama ya da birleştirm
 ## Bilinen açık
 
 Cevapta yazıyla geçen Türkçe sayılar ("yüz seksen") denetlenmiyor.
-
-## Mülakatta sorulabilir
-
-- **Testler geçerken bu hatalar nasıl kaldı?** Testleri de kodu da aynı kişi yazınca aynı varsayımı ikisine de koyuyor. Dışarıdan bakan biri varsayımı sorguluyor.
-- **Bulunan hatayı nasıl kapattın?** Önce hatayı gösteren bir test, sonra düzeltme, sonra bütün onaylı değerleri yeni kontrolden tekrar geçirdim. 101 değerin hepsi geçti.
-- **Denetçi neden yeterli değil?** O da bir yapay zekâ. Bu yüzden söylediğini olduğu gibi almadım, kaynağa baktım.
