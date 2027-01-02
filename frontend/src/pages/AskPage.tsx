@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import type { Answer } from "../api";
 import { t, type Text } from "../i18n";
 import type { Question, Questions } from "../questions";
@@ -54,6 +54,13 @@ export function AskPage({ questions, running, unseenId, news, ...actions }: Ques
     actions.setDraft("");
   }
 
+  /** Enter sends like the button, Shift+Enter starts a new line. */
+  function sendOnEnter(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    if (!running) event.currentTarget.form?.requestSubmit();
+  }
+
   function startNew() {
     setSelectedId(undefined);
     questionBox.current?.focus();
@@ -94,6 +101,7 @@ export function AskPage({ questions, running, unseenId, news, ...actions }: Ques
               maxLength={500}
               value={actions.draft}
               onChange={(e) => actions.setDraft(e.target.value)}
+              onKeyDown={sendOnEnter}
             />
             <button type="submit" className="button primary" disabled={running !== null}>
               {t("Sor")}
