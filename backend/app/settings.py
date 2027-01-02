@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     postgres_db: str
 
     llm_provider: str = "google_genai"
-    llm_model: str = "gemini-3.8-flash"
+    llm_model: str = "gemini-3.1-flash-lite"
     llm_api_key: SecretStr = SecretStr("")
 
     embedding_model: str = "intfloat/multilingual-e5-small"
