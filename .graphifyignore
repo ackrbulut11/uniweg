@@ -1,0 +1,9 @@
+# Held-out questions of the evaluation must not be read while developing.
+data/eval/questions.yaml
+data/eval/results/
+data/raw/
+data/manual/
+frontend/package-lock.json
+backend/uv.lock
+/Başvuru*.html
+*.html
