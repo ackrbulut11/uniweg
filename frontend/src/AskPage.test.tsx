@@ -90,6 +90,22 @@ test("the answer arrives while the user is on another page", async () => {
   expect(withQuestion).toEqual([["/api/ask", '{"question":"Burs var mı?"}']]);
 });
 
+test("Enter sends the question, Shift+Enter starts a new line", async () => {
+  const { asked } = open();
+  const box = (await screen.findByLabelText("Sorun")) as HTMLTextAreaElement;
+  await userEvent.type(box, "Burs{Shift>}{Enter}{/Shift}var mı?");
+  expect(box.value).toBe("Burs\nvar mı?");
+  expect(asked()).toBe(0);
+  await userEvent.type(box, "{Enter}");
+  expect(asked()).toBe(1);
+  expect(box.value).toBe("");
+
+  // The button is disabled while an answer is on the way, so Enter does nothing either.
+  await userEvent.type(box, "Yeni mi?{Enter}");
+  expect(asked()).toBe(1);
+  expect(box.value).toBe("Yeni mi?");
+});
+
 test("an answer that arrives while an older one is read stays marked as new", async () => {
   store(entry("eski"));
   const { reply } = open();
