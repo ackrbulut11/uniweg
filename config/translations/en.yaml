@@ -232,6 +232,13 @@
 
 # Questions and answers
 "(bunun yerine şu da yeter: {others})": "(or instead: {others})"
+"{score} puanın altında {test} isteyen programlar": "Programs that require {test} scores below {score}"
+"En fazla {score} puan {test} isteyen programlar": "Programs that require {test} scores of at most {score}"
+"{score} puanın üstünde {test} isteyen programlar": "Programs that require {test} scores above {score}"
+"En az {score} puan {test} isteyen programlar": "Programs that require {test} scores of at least {score}"
+"onaylı değerler arasında yok": "none among the approved values"
+"İngilizce belgesi istemeyenler": "No English certificate required"
+"Onaylı {test} puanı olmadığı için listeye katılmayan program sayısı": "Number of programs left out because they have no approved {test} score"
 "kontrol edilmedi": "not checked"
 "Model şu an cevap veremedi, yoğun olabilir. Biraz sonra tekrar dene.": "The model could not answer just now, it may be busy. Try again in a moment."
 "Bir dakikalık soru hakkı doldu. 1 dakika sonra tekrar dene.": "The questions for this minute are used up. Try again in 1 minute."

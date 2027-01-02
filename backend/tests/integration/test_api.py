@@ -261,3 +261,17 @@ def test_correction_without_proof_is_refused(api, body, message):
 def test_correction_is_refused_from_elsewhere(make_client):
     client = make_client(client=("192.168.1.5", 50000))
     assert client.post(CORRECTION, json={"value": "180", "quote": "x"}).status_code == 403
+
+
+def test_a_score_limit_is_answered_from_the_table_without_the_model(make_client, monkeypatch):
+    def fail(*_):
+        raise AssertionError("the model was asked")
+
+    monkeypatch.setattr("app.api.ask.ask", fail)
+    question = {"question": "9 IELTS ve altı isteyen bölümler neler?"}
+    response = make_client().post("/api/ask", json=question)
+    assert response.status_code == 200
+    body = response.json()
+    assert body["found"] and not body["fake_model"]
+    assert body["answer"].startswith("En fazla 9 puan IELTS isteyen programlar")
+    assert all(passage["cited"] for passage in body["passages"])

@@ -10,6 +10,7 @@ from app.language import t
 from app.rag.ask import Answer, ask
 from app.rag.facts import approved_facts
 from app.rag.llm import MAX_WAIT_SECONDS, read_quota
+from app.rag.score_filter import answer_by_score
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -41,6 +42,9 @@ def explain(error: Exception) -> str:
 @router.post("/ask")
 def ask_question(body: AskRequest, request: Request) -> Answer:
     try:
+        with request.app.state.pool.connection() as conn:
+            if listed := answer_by_score(conn, body.question):
+                return listed
         retriever, chat = request.app.state.get_rag()
 
         def find_facts(question: str):
