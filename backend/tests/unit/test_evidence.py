@@ -63,6 +63,9 @@ def dated(day, **extra):
         ("deadline", dated("2027-07-15"), "Wintersemester 2026/27, bis 15.07."),
         ("deadline", {"type": "rolling"}, "jederzeit"),
         ("early_application", {"allowed": True, "min_ects": 150}, "mindestens 150 ECTS"),
+        ("uni_assist", {"uni_assist": True, "vpd": False}, "Bewerbung über uni-assist"),
+        ("uni_assist", {"uni_assist": False, "vpd": True}, "eine Vorprüfungsdokumentation"),
+        ("uni_assist", {"uni_assist": False, "vpd": False}, "Apply in our own portal"),
     ],
 )
 def test_value_that_is_in_the_quote(kind, value, quote):
@@ -110,6 +113,12 @@ def test_value_that_is_in_the_quote(kind, value, quote):
         ("deadline", dated("2027-06-15"), "01.06.2027 - 15.07.2027", ["15 Haziran"]),
         ("deadline", dated("2027-04-01"), "March 1 through April 30, 2027", ["1 Nisan"]),
         ("deadline", dated("2027-07-27"), "bis 27. Juli", ["2027"]),
+        (
+            "uni_assist",
+            {"uni_assist": True, "vpd": True},
+            "Internationale müssen sich gesondert bewerben",
+            ["uni-assist", "VPD"],
+        ),
         # 1.500 is money in the thousands, never one and a half.
         ("tuition", {"charged": True, "eur_per_semester": "1.5"}, "1.500 €", ["1,5"]),
     ],

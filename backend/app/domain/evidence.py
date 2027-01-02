@@ -7,7 +7,7 @@ import re
 from decimal import Decimal
 
 from app.domain import text
-from app.domain.values import DateValue, TextValue
+from app.domain.values import DateValue, TextValue, UniAssistValue
 
 MONTH_NAMES = [
     ("januar", "january", "jan"),
@@ -42,12 +42,20 @@ _MONTH_DAY = re.compile(  # "July 15", but not the 15 of "1. Mai 15. Juli"
 _FIGURES = re.compile(r"(?<![\d.,])(\d{1,2})\.\s?(\d{1,2})(?:\.|(?!\d))")
 
 
+_UNI_ASSIST = re.compile(r"uni-?\s?assist", re.I)
+_VPD = re.compile(r"\bVPD|Vorprüfungsdokument|preliminary (review )?documentation", re.I)
+
+
 def missing_from_quote(value, quote: str) -> list[str]:
     """The parts of the value that the quote does not contain. Empty means it fits.
 
     Only the wording of the parts depends on the language of the request."""
     if isinstance(value, DateValue):
         return _missing_dates(value, quote)
+    if isinstance(value, UniAssistValue):
+        # Only what is claimed to be needed: "apply in our portal" does show that it is not.
+        claims = [("uni-assist", value.uni_assist, _UNI_ASSIST), ("VPD", value.vpd, _VPD)]
+        return [name for name, needed, words in claims if needed and not words.search(quote)]
     if isinstance(value, TextValue):
         tokens = re.findall(_NUMBER, value.text)
         return [t for t in dict.fromkeys(tokens) if not numbers_in(t) & numbers_in(quote)]

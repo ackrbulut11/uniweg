@@ -1,0 +1,178 @@
+program_id,university,program,degree_level,departments,url,type
+aachen-informatik,RWTH Aachen,Informatik (M.Sc.),master,computer_engineering,https://www.rwth-aachen.de/cms/root/studium/vor-dem-studium/studiengaenge/liste-aktuelle-studiengaenge/studiengangbeschreibung/~bcfg/informatik-m-sc/?lidx=1,program_page
+aachen-informatik,RWTH Aachen,Informatik (M.Sc.),master,computer_engineering,https://sc.informatik.rwth-aachen.de/en/studium/bachelor/vom-bachelor-in-den-master/,application_page
+aachen-informatik,RWTH Aachen,Informatik (M.Sc.),master,computer_engineering,https://sc.informatik.rwth-aachen.de/en/studium/master/informatik/faq/,faq
+tum-informatik,TU München,Informatik (M.Sc.),master,computer_engineering,https://www.cit.tum.de/en/cit/studies/degree-programs/master-informatics/,program_page
+tum-informatik,TU München,Informatik (M.Sc.),master,computer_engineering,https://www.cit.tum.de/fileadmin/w00byx/cit/Studium/Studiengaenge/Master_Informatik/Lesb.F._FPSO_MA_Informatik_mit_5._AES_vom_19.08.2024.pdf,regulations
+kit-informatik,KIT Karlsruhe,Informatik (M.Sc.),master,computer_engineering,https://www.informatik.kit.edu/english/13964.php,program_page
+kit-informatik,KIT Karlsruhe,Informatik (M.Sc.),master,computer_engineering,https://www.sle.kit.edu/downloads/AmtlicheBekanntmachungen/2024_AB_027.pdf,admission_rules
+kit-informatik,KIT Karlsruhe,Informatik (M.Sc.),master,computer_engineering,https://www.intl.kit.edu/istudies/9074.php,international_application
+stuttgart-informatik,Universität Stuttgart,Informatik (M.Sc.),master,computer_engineering,https://www.uni-stuttgart.de/studium/studienangebot/Informatik-M.Sc-00003./,program_page
+stuttgart-informatik,Universität Stuttgart,Informatik (M.Sc.),master,computer_engineering,https://www.f05.uni-stuttgart.de/informatik/interessierte/msc-informatik/,application_page
+fu-berlin-informatik,FU Berlin,Informatik (M.Sc.),master,computer_engineering,https://www.fu-berlin.de/studium/studienangebot/master/informatik/index.html,program_page
+hu-berlin-informatik,HU Berlin,Informatik (M.Sc.),master,computer_engineering,https://www.informatik.hu-berlin.de/de/studium/Master,program_page
+hu-berlin-informatik,HU Berlin,Informatik (M.Sc.),master,computer_engineering,https://www.hu-berlin.de/en/study/before-your-studies/apply/international-students/further-study-programmes,international_application
+potsdam-informatik,Universität Potsdam,Computer Science (M.Sc.),master,computer_engineering,https://www.uni-potsdam.de/de/studium/studienangebot/master/computer-science,program_page
+potsdam-informatik,Universität Potsdam,Computer Science (M.Sc.),master,computer_engineering,https://hpi.de/fileadmin/user_upload/00C_Studiengangsdokumente/MS-CS/2025-Apr-9_ENG_ZulO_MSc_Computer_Science.pdf,admission_rules
+hamburg-informatik,Universität Hamburg,Informatik (M.Sc.),master,computer_engineering,https://www.inf.uni-hamburg.de/en/studies/master/inf/msc-inf-application.html,application_page
+hamburg-informatik,Universität Hamburg,Informatik (M.Sc.),master,computer_engineering,https://www.uni-hamburg.de/campuscenter/studienorganisation/ordnungen-satzungen/zugangsvoraussetzungen/min/20250521-zugang-min-42.pdf,admission_rules
+hamburg-informatik,Universität Hamburg,Informatik (M.Sc.),master,computer_engineering,https://www.uni-hamburg.de/campuscenter/studienangebot/studiengang.html?programID=1169736026,program_page
+tuhh-informatik,TU Hamburg,Computer Science (M.Sc.),master,computer_engineering,https://www.tuhh.de/tuhh/en/studying/before-studying/degree-courses/masters-programs/computer-science,program_page
+tuhh-informatik,TU Hamburg,Computer Science (M.Sc.),master,computer_engineering,https://www.tuhh.de/t3resources/tuhh/download/universitaet/verwaltung/ra/Ordnungen_und_Richtlinien/20130227_idFv_20251022_Lesefassung_Satzung_ueber_das_Studium.pdf,regulations
+bremen-informatik,Universität Bremen,Informatik (M.Sc.),master,computer_engineering,https://www.uni-bremen.de/fileadmin/user_upload/sites/master/Science/AO-MSc-Informatik-02-26.pdf,admission_rules
+bremen-informatik,Universität Bremen,Informatik (M.Sc.),master,computer_engineering,https://www.uni-bremen.de/fb3/studium/studienberatung-studienzentrum/studienzentrum-informatik/haeufig-gestellte-fragen,faq
+oldenburg-informatik,Universität Oldenburg,Informatik (M.Sc.),master,computer_engineering,https://uol.de/en/course-of-study/informatik-master-209,program_page
+osnabrueck-informatik,Universität Osnabrück,Informatik (M.Sc.),master,computer_engineering,https://www.uni-osnabrueck.de/studieninteressierte/studiengaenge-a-z/informatik-master-of-science/,program_page
+osnabrueck-informatik,Universität Osnabrück,Informatik (M.Sc.),master,computer_engineering,https://www.uni-osnabrueck.de/en/studying/application-and-start-of-studies/allocation-of-study-places/allocation-of-study-spots-in-masters-programs,application_page
+hannover-informatik,Leibniz Universität Hannover,Informatik (M.Sc.),master,computer_engineering,https://www.uni-hannover.de/studium/studienangebot/info/studiengang/detail/informatik-1,program_page
+hannover-informatik,Leibniz Universität Hannover,Informatik (M.Sc.),master,computer_engineering,https://www.uni-hannover.de/fileadmin/luh/studium/ordnungen/zugang/master/zo_m_informatik_technische_informatik.pdf,admission_rules
+hannover-informatik,Leibniz Universität Hannover,Informatik (M.Sc.),master,computer_engineering,https://www.fei.uni-hannover.de/studium/vor-dem-studium/bewerbung-zulassung,application_page
+braunschweig-informatik,TU Braunschweig,Informatik (M.Sc.),master,computer_engineering,https://www.tu-braunschweig.de/studienangebot/informatik-master,program_page
+braunschweig-informatik,TU Braunschweig,Informatik (M.Sc.),master,computer_engineering,https://www.tu-braunschweig.de/informatik-msc/studieninteressierte,application_page
+braunschweig-informatik,TU Braunschweig,Informatik (M.Sc.),master,computer_engineering,https://www.tu-braunschweig.de/fileadmin/Redaktionsgruppen/Fakultaeten/FK1/Informatik/pruefungsamt/master_zulassungsordnungen/ZO_MA-Informatik_Nr1390_2021_web.pdf,admission_rules
+braunschweig-informatik,TU Braunschweig,Informatik (M.Sc.),master,computer_engineering,https://www.tu-braunschweig.de/bewerbungsfrist,deadlines
+clausthal-informatik,TU Clausthal,Informatik (M.Sc.),master,computer_engineering,https://www.studiengaenge.tu-clausthal.de/fileadmin/Sites/Studiengaenge/Documents/Studiengaenge/Studiengangsflyer/Flyer/Flyer_Informatik_Master.pdf,program_page
+clausthal-informatik,TU Clausthal,Informatik (M.Sc.),master,computer_engineering,https://www.tu-clausthal.de/en/prospective-students/application-advice,application_page
+goettingen-informatik,Universität Göttingen,Angewandte Informatik (M.Sc.),master,computer_engineering,https://www.uni-goettingen.de/de/668042.html,program_page
+goettingen-informatik,Universität Göttingen,Angewandte Informatik (M.Sc.),master,computer_engineering,https://www.uni-goettingen.de/de/document/download/4ec36d76d5d5c1d9f20c67af7b947d0e.pdf/PStO%20MA%20Ang.Informatik%20AM2025.pdf,regulations
+kiel-informatik,Universität Kiel,Informatik (M.Sc.),master,computer_engineering,https://www.studium.uni-kiel.de/de/studienangebot/studienfaecher/informatik-ma,program_page
+kiel-informatik,Universität Kiel,Informatik (M.Sc.),master,computer_engineering,https://www.studservice.uni-kiel.de/sta/fachpruefungsordnung-informatik-master-1-fach-m.sc..pdf,regulations
+luebeck-informatik,Universität zu Lübeck,Informatik (M.Sc.),master,computer_engineering,https://www2.uni-luebeck.de/en/study-program/computer-science-and-mathematics/information-technology/masters-program-in-computer-science/,program_page
+luebeck-informatik,Universität zu Lübeck,Informatik (M.Sc.),master,computer_engineering,https://www.uni-luebeck.de/fileadmin/uzl_hochschulrecht/Recht_Universitaet/Leseabschriften/110823_AE_SGO_MA_Informatik__Leseabschrift.pdf,regulations
+luebeck-informatik,Universität zu Lübeck,Informatik (M.Sc.),master,computer_engineering,https://www.uni-luebeck.de/en/university-education/international/international-students/degree-programmes/application-documents.html,international_application
+rostock-informatik,Universität Rostock,Informatik (M.Sc.),master,computer_engineering,https://www.uni-rostock.de/informatik-master/,program_page
+rostock-informatik,Universität Rostock,Informatik (M.Sc.),master,computer_engineering,https://www.informatik.uni-rostock.de/studium-lehre/master-studiengaenge/informatik-msc-immatrikulation-ab-ws-202021/zugangsvoraussetzungen/,admission_rules
+rostock-informatik,Universität Rostock,Informatik (M.Sc.),master,computer_engineering,https://www.hqe.uni-rostock.de/storages/uni-rostock/Andere/HQE/Studienreform/konsolidierte_Lesefassungen/MSc_Informatik_2021_konsolidiert.pdf,regulations
+magdeburg-informatik,Universität Magdeburg,Informatik (M.Sc.),master,computer_engineering,https://www.ovgu.de/unimagdeburg/en/Study/Study+Programmes/Master/Computer+Science-p-17637.html,program_page
+magdeburg-informatik,Universität Magdeburg,Informatik (M.Sc.),master,computer_engineering,https://www.fin.ovgu.de/Studium/Vor+dem+Studium/Studieng%C3%A4nge/Master/Informatik.html,application_page
+halle-informatik,Universität Halle,Informatik (M.Sc.),master,computer_engineering,https://studienangebot.uni-halle.de/informatik-master-120,program_page
+halle-informatik,Universität Halle,Informatik (M.Sc.),master,computer_engineering,https://www.informatik.uni-halle.de/studieninteressierte_alt/informatik/bewerbung/?lang=en,application_page
+leipzig-informatik,Universität Leipzig,Informatik (M.Sc.),master,computer_engineering,https://www.uni-leipzig.de/studium/vor-dem-studium/studienangebot/studiengang/course/show/informatik-m-sc,program_page
+dresden-informatik,TU Dresden,Computer Science (M.Sc.),master,computer_engineering,https://tu-dresden.de/ing/informatik/studium/studienangebot/master-studiengaenge/m-sc-computer-science/admission,application_page
+dresden-informatik,TU Dresden,Computer Science (M.Sc.),master,computer_engineering,https://www.verw.tu-dresden.de/Amtbek/PDF-Dateien/2025-02/02_eignungsfesto_MACSc13022025.pdf,admission_rules
+chemnitz-informatik,TU Chemnitz,Informatik (M.Sc.),master,computer_engineering,https://www.tu-chemnitz.de/informatik/studium/studiengaenge/ma_informatik.php.en,program_page
+chemnitz-informatik,TU Chemnitz,Informatik (M.Sc.),master,computer_engineering,https://www.tu-chemnitz.de/verwaltung/studentenamt/abt11/ordnungen/2025/AB_2025_39_2.pdf,regulations
+jena-informatik,Universität Jena,Informatik (M.Sc.),master,computer_engineering,https://www.uni-jena.de/en/6680/m-sc-computer-science,program_page
+jena-informatik,Universität Jena,Informatik (M.Sc.),master,computer_engineering,https://www.hanfried.uni-jena.de/vhbmedia/studien-und-pruefungsordnungen/06-fakultaet-fuer-mathematik-und-informatik/master-of-science/informatik/studienordnung/sto-informatik-lesefassung-nach-der-3-aend.pdf,regulations
+ilmenau-informatik,TU Ilmenau,Informatik (M.Sc.),master,computer_engineering,https://www.tu-ilmenau.de/studium/vor-dem-studium/studienangebot/masterstudiengaenge/informatik-m-sc,program_page
+ilmenau-informatik,TU Ilmenau,Informatik (M.Sc.),master,computer_engineering,https://www.tu-ilmenau.de/fileadmin/Bereiche/Studium/ImStudium/Dokumente/Master-Zugangsvoraussetzungen/M-PO-STO-BB-IN-2021.pdf,regulations
+ilmenau-informatik,TU Ilmenau,Informatik (M.Sc.),master,computer_engineering,https://www.tu-ilmenau.de/fileadmin/Bereiche/Universitaet/Dokumente/Satzungen_und_Ordnungen/Studienordnungen/ZugO_MA-SG_1.aend_LF.pdf,admission_rules
+ilmenau-informatik,TU Ilmenau,Informatik (M.Sc.),master,computer_engineering,https://www.tu-ilmenau.de/en/study/in-study/course-of-studies/administrative-guide/faq-application-and-admission,faq
+cottbus-informatik,BTU Cottbus-Senftenberg,Informatik (M.Sc.),master,computer_engineering,https://www.b-tu.de/informatik-ms/,program_page
+cottbus-informatik,BTU Cottbus-Senftenberg,Informatik (M.Sc.),master,computer_engineering,https://www.b-tu.de/studium/vor-dem-studium/bewerbung-zulassung-immatrikulation/master-studiengaenge,application_page
+cottbus-informatik,BTU Cottbus-Senftenberg,Informatik (M.Sc.),master,computer_engineering,https://www-docs.b-tu.de/studierende/public/files/Amtsblatt_25_2017_Informatik_BSc-MSc.pdf,regulations
+paderborn-informatik,Universität Paderborn,Computer Science (M.Sc.),master,computer_engineering,https://cs.uni-paderborn.de/studium/einstieg-ins-studium/zulassung-zum-studium,application_page
+paderborn-informatik,Universität Paderborn,Computer Science (M.Sc.),master,computer_engineering,https://cs.uni-paderborn.de/studium/studieninteressierte/infos-fuer-auslaendische-studierende,international_application
+paderborn-informatik,Universität Paderborn,Computer Science (M.Sc.),master,computer_engineering,https://cs.uni-paderborn.de/studium/faqs,faq
+muenster-informatik,Universität Münster,Informatik (M.Sc.),master,computer_engineering,https://www.uni-muenster.de/FB10/Studium/studiengaenge/bewerbungshinweise/msc_informatik.shtml,application_page
+muenster-informatik,Universität Münster,Informatik (M.Sc.),master,computer_engineering,https://www.uni-muenster.de/imperia/md/content/wwu/ab_uni/ab2011/ausgabe42/beitrag_04.pdf,admission_rules
+dortmund-informatik,TU Dortmund,Informatik (M.Sc.),master,computer_engineering,https://cs.tu-dortmund.de/en/studium/studiengaenge/master-informatik/,program_page
+dortmund-informatik,TU Dortmund,Informatik (M.Sc.),master,computer_engineering,https://cs.tu-dortmund.de/en/studieninteressierte/bewerbung-einschreibung/masterstudiengang-informatik-und-angewandte-informatik/einschreibung-master-studiengang/,application_page
+dortmund-informatik,TU Dortmund,Informatik (M.Sc.),master,computer_engineering,https://www.tu-dortmund.de/storages/tu_website/Dezernat_4/Dez._4.4/pruefungsordnungen/fachstudiengaenge/master/po-informatik-ma-2024-04-29.pdf,regulations
+bochum-informatik,Ruhr-Universität Bochum,Informatik / Computer Science (M.Sc.),master,computer_engineering,https://informatik.rub.de/studium/studieninteressierte/msc/bewerbung/deutscher-bachelor/bewerbung-und-einschreibung-master-informatik/,application_page
+bochum-informatik,Ruhr-Universität Bochum,Informatik / Computer Science (M.Sc.),master,computer_engineering,https://informatik.rub.de/en/studies/application/msc-cs/,international_application
+duisburg-essen-informatik,Universität Duisburg-Essen,Angewandte Informatik (M.Sc.),master,computer_engineering,https://www.uni-due.de/iw/en/study/m-ai.php,program_page
+duisburg-essen-informatik,Universität Duisburg-Essen,Angewandte Informatik (M.Sc.),master,computer_engineering,https://www.uni-due.de/bmai/msc19-zulassungsvoraussetzungen.php,admission_rules
+duisburg-essen-informatik,Universität Duisburg-Essen,Angewandte Informatik (M.Sc.),master,computer_engineering,https://www.uni-due.de/imperia/md/content/zentralverwaltung/verkuendungsblatt_2021/veranz_2021_22.pdf,regulations
+duesseldorf-informatik,Universität Düsseldorf,Informatik (M.Sc.),master,computer_engineering,https://www.cs.hhu.de/master-informatik/einschreibung-und-zulassung,application_page
+duesseldorf-informatik,Universität Düsseldorf,Informatik (M.Sc.),master,computer_engineering,https://www.hhu.de/en/studies/all-courses-of-study-at-heinrich-heine-university/course-information/computer-science-master,program_page
+bonn-informatik,Universität Bonn,Computer Science (M.Sc.),master,computer_engineering,https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/computer-science-msc,program_page
+bonn-informatik,Universität Bonn,Computer Science (M.Sc.),master,computer_engineering,https://www.informatik.uni-bonn.de/en/studies/master-programs/master-program-application,application_page
+bonn-informatik,Universität Bonn,Computer Science (M.Sc.),master,computer_engineering,https://www.informatik.uni-bonn.de/de/studium/pruefungsamt/dokumente/po_master_2026.pdf,regulations
+siegen-informatik,Universität Siegen,Informatik (M.Sc.),master,computer_engineering,https://www.uni-siegen.de/en/study/master/computer-science,program_page
+siegen-informatik,Universität Siegen,Informatik (M.Sc.),master,computer_engineering,https://www.uni-siegen.de/start/news/amtliche_mitteilungen/jahrgang_2013/27_2013_po_ma_studiengang_informatik_der_fak_iv.pdf,regulations
+trier-informatik,Universität Trier,Informatik (M.Sc.),master,computer_engineering,https://www.uni-trier.de/studium/studienangebot/studienfaecher/studiengang?sgaid=16&cHash=09cabd49af09f6d26e654b5aea0df89c,program_page
+trier-informatik,Universität Trier,Informatik (M.Sc.),master,computer_engineering,https://www.uni-trier.de/fileadmin/fb4/INF/BA_MA/FPO_MSc_1F_Informatik_2020-07-27.pdf,regulations
+trier-informatik,Universität Trier,Informatik (M.Sc.),master,computer_engineering,https://www.uni-trier.de/index.php?id=63247,international_application
+kaiserslautern-informatik,RPTU Kaiserslautern-Landau,Informatik (M.Sc.),master,computer_engineering,https://www.cs.rptu.de/en/studium/studiengaenge/bm-inf/how_to_apply.ma/,application_page
+kaiserslautern-informatik,RPTU Kaiserslautern-Landau,Informatik (M.Sc.),master,computer_engineering,https://cs.rptu.de/en/studium/studierende/ordnungen/inf-ma-vor/Master-PO_Informatik.pdf,regulations
+mainz-informatik,Universität Mainz,Naturwissenschaftliche Informatik (M.Sc.),master,computer_engineering,https://www.studium.uni-mainz.de/en/choosing-your-degree-program/courses-offered/computer-and-natural-sciences-msc/,program_page
+mainz-informatik,Universität Mainz,Naturwissenschaftliche Informatik (M.Sc.),master,computer_engineering,https://download.uni-mainz.de/verwaltung-sl/ordnungen/PO_MSc_Naturwiss_Informatik_aktuell.pdf,regulations
+marburg-informatik,Universität Marburg,Computer Science (M.Sc.),master,computer_engineering,https://www.uni-marburg.de/de/studium/studienangebot/master/m-informatik,program_page
+marburg-informatik,Universität Marburg,Computer Science (M.Sc.),master,computer_engineering,https://www.uni-marburg.de/de/universitaet/administration/recht/studprueo/02-masterstudiengaenge/stpo_msc-computer-science_25-01-23_amtmit_eng.pdf,regulations
+heidelberg-informatik,Universität Heidelberg,Data and Computer Science (M.Sc.),master,computer_engineering,https://www.uni-heidelberg.de/de/studium/alle-studienfaecher/informatik/data-and-computer-science-master,program_page
+heidelberg-informatik,Universität Heidelberg,Data and Computer Science (M.Sc.),master,computer_engineering,https://www.mathinf.uni-heidelberg.de/en/studies/application-master-programs,application_page
+heidelberg-informatik,Universität Heidelberg,Data and Computer Science (M.Sc.),master,computer_engineering,https://www.mathinf.uni-heidelberg.de/en/node/193/faqs/faqs-master-data-and-computer-science,faq
+heidelberg-informatik,Universität Heidelberg,Data and Computer Science (M.Sc.),master,computer_engineering,https://www.uni-heidelberg.de/en/study/management-of-studies/key-dates-deadlines/application-deadlines-for-the-1st-semester-of-the-masters-degree-programmes,deadlines
+mannheim-informatik,Universität Mannheim,Wirtschaftsinformatik (M.Sc.),master,computer_engineering,https://www.uni-mannheim.de/media/Einrichtungen/zula/Auswahlsatzungen_master/satzung_ma_wifo.pdf,admission_rules
+mannheim-informatik,Universität Mannheim,Wirtschaftsinformatik (M.Sc.),master,computer_engineering,https://www.uni-mannheim.de/media/Einrichtungen/zula/Dokumente_Zula/masterstudium_infobroschuere.pdf,application_page
+tuebingen-informatik,Universität Tübingen,Informatik (M.Sc.),master,computer_engineering,https://uni-tuebingen.de/studium/studienangebot/verzeichnis-der-studiengaenge/detail/course/informatik-computer-science-master/,program_page
+tuebingen-informatik,Universität Tübingen,Informatik (M.Sc.),master,computer_engineering,https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/studium/studierende/lehre-studienorganisation/studiengaenge/informatik/master/,application_page
+freiburg-informatik,Universität Freiburg,Informatik / Computer Science (M.Sc.),master,computer_engineering,https://uni-freiburg.de/studium/studienangebot/studiengang/181/,program_page
+freiburg-informatik,Universität Freiburg,Informatik / Computer Science (M.Sc.),master,computer_engineering,https://www.tf.uni-freiburg.de/en/studies-and-teaching/documents/ZulassungsordnungM.Sc.ComputerScience2022EN.pdf,admission_rules
+ulm-informatik,Universität Ulm,Informatik (M.Sc.),master,computer_engineering,https://www.uni-ulm.de/studium/bewerbung-und-immatrikulation/masterstudiengaenge/informatik-master/,program_page
+ulm-informatik,Universität Ulm,Informatik (M.Sc.),master,computer_engineering,https://www.uni-ulm.de/fileadmin/website_uni_ulm/zuv/zuv.dezIII.abt2u3/3-2oeffentlich/bekanntmachungen/2023/zulsatzung_msc_informatik.pdf,admission_rules
+lmu-informatik,LMU München,Informatik (M.Sc.),master,computer_engineering,https://www.ifi.lmu.de/studium/studiengaenge/master/master_informatik/bewerbung/,application_page
+lmu-informatik,LMU München,Informatik (M.Sc.),master,computer_engineering,https://www.lmu.de/de/studium/studienangebot/alle-studienfaecher-und-studiengaenge/informatik-master-hauptfach-4501.html,program_page
+lmu-informatik,LMU München,Informatik (M.Sc.),master,computer_engineering,https://cms-cdn.lmu.de/media/contenthub/amtliche-veroeffentlichungen/539.pdf,admission_rules
+augsburg-informatik,Universität Augsburg,Informatik (M.Sc.),master,computer_engineering,https://www.uni-augsburg.de/en/studium/studienangebot/uebersicht/computer-science-msc/,program_page
+augsburg-informatik,Universität Augsburg,Informatik (M.Sc.),master,computer_engineering,https://www.uni-augsburg.de/en/fakultaet/fai/informatik/studienangebot/msc-inf/,application_page
+bamberg-informatik,Universität Bamberg,Angewandte Informatik (M.Sc.),master,computer_engineering,https://www.uni-bamberg.de/studiengaenge/angewandte-informatik-master/,program_page
+bamberg-informatik,Universität Bamberg,Angewandte Informatik (M.Sc.),master,computer_engineering,https://www.uni-bamberg.de/en/ma-ai/admission/,application_page
+bamberg-informatik,Universität Bamberg,Angewandte Informatik (M.Sc.),master,computer_engineering,https://www.uni-bamberg.de/fileadmin/www.abt-studium/Pruefungs-Studienordnungen/WIAI/AI/Master/STO-FPO-MA-AI-90und120-ECTS-7.pdf,regulations
+bamberg-informatik,Universität Bamberg,Angewandte Informatik (M.Sc.),master,computer_engineering,https://www.uni-bamberg.de/studium/interesse/bewerben/bewerbung-fuer-einen-masterstudiengang/masterstudiengaenge/uebersicht/,deadlines
+passau-informatik,Universität Passau,Computer Science (M.Sc.),master,computer_engineering,https://www.uni-passau.de/en/msc-computer-science/,program_page
+passau-informatik,Universität Passau,Computer Science (M.Sc.),master,computer_engineering,https://www.fim.uni-passau.de/fileadmin/dokumente/beschaeftigte/Rechtsvorschriften/StO_und_PO/FMI/Master_Informatik.pdf,regulations
+passau-informatik,Universität Passau,Computer Science (M.Sc.),master,computer_engineering,https://www.uni-passau.de/fileadmin/dokumente/studium/infoschriften/Informatik_MSc_EN.pdf,admission_rules
+saarland-informatik,Universität des Saarlandes,Computer Science (M.Sc.),master,computer_engineering,https://saarland-informatics-campus.de/en/studium-studies/msc-computer-science/,program_page
+saarland-informatik,Universität des Saarlandes,Computer Science (M.Sc.),master,computer_engineering,https://saarland-informatics-campus.de/en/studium-studies/master-english/application-guide/,application_page
+bayreuth-informatik,Universität Bayreuth,Computer Science (M.Sc.),master,computer_engineering,https://www.uni-bayreuth.de/en/master/computer-science,program_page
+bayreuth-informatik,Universität Bayreuth,Computer Science (M.Sc.),master,computer_engineering,https://www.amtliche-bekanntmachungen.uni-bayreuth.de/de/amtliche-bekanntmachungen/konsolidFassg-SamSa-ab2024/2026-067-07-kF.pdf,regulations
+bayreuth-informatik,Universität Bayreuth,Computer Science (M.Sc.),master,computer_engineering,https://www.international-office.uni-bayreuth.de/de/studiengangsseiten/4-bewerbungsfristen-masterstudiengaenge/,deadlines
+uni-aachen,RWTH Aachen,,all,all,https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/~cgfzv/Kosten-und-Finanzierung/lidx/1/,tuition_page
+uni-aachen,RWTH Aachen,,all,all,https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/~bdpsux/Internationale-Studieninteressierte/lidx/1/,international_application
+uni-aachen,RWTH Aachen,,all,all,https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/~bsottx/Bewerbungs-und-Einschreibefrist/lidx/1/,deadlines
+uni-augsburg,Universität Augsburg,,all,all,https://www.uni-augsburg.de/en/portal/internationals/abschluss/costs-financing-scholarships/,tuition_page
+uni-augsburg,Universität Augsburg,,all,all,https://www.uni-augsburg.de/en/studium/bewerbung/bewerbung/internationale-bewerber/application-for-masters-degree-programmes-with-international-bac/,international_application
+uni-bamberg,Universität Bamberg,,all,all,https://www.uni-bamberg.de/studium/interesse/bewerben/bewerbung-fuer-einen-masterstudiengang/bewerbungsunterlagen/abschluss-auslaendische-hochschule/,international_application
+uni-bayreuth,Universität Bayreuth,,all,all,https://www.studierendenkanzlei.uni-bayreuth.de/en/students/semester-fees/index.html,tuition_page
+uni-bayreuth,Universität Bayreuth,,all,all,https://www.studierendenkanzlei.uni-bayreuth.de/en/prospective-students/international-applicants/index.html,international_application
+uni-bonn,Universität Bonn,,all,all,https://www.informatik.uni-bonn.de/en/studies/examination-office/deadlines-at-a-glance,deadlines
+uni-braunschweig,TU Braunschweig,,all,all,https://www.tu-braunschweig.de/studium-lehre/im-studium/finanzierung/,tuition_page
+uni-braunschweig,TU Braunschweig,,all,all,https://www.tu-braunschweig.de/international-students/,international_application
+uni-bremen,Universität Bremen,,all,all,https://www.uni-bremen.de/fb3/studium/termine-fristen,deadlines
+uni-chemnitz,TU Chemnitz,,all,all,https://www.tu-chemnitz.de/studentenservice/termine.php.en,deadlines
+uni-clausthal,TU Clausthal,,all,all,https://www.tu-clausthal.de/en/students/student-secretariat/semester-fee,tuition_page
+uni-clausthal,TU Clausthal,,all,all,https://www.tu-clausthal.de/en/prospective-students/international,international_application
+uni-cottbus,BTU Cottbus-Senftenberg,,all,all,https://www.b-tu.de/studium/vor-dem-studium/finanzierung-wohnen-kosten,tuition_page
+uni-cottbus,BTU Cottbus-Senftenberg,,all,all,https://www.b-tu.de/studium/vor-dem-studium/bewerbung-zulassung-immatrikulation/master-studiengaenge/m-auslaendischer-abschluss,international_application
+uni-duesseldorf,Universität Düsseldorf,,all,all,https://www.hhu.de/studium/bewerbung-und-einschreibung/bewerbung-von-studieninteressierten-aus-dem-ausland,international_application
+uni-duisburg-essen,Universität Duisburg-Essen,,all,all,https://www.uni-due.de/studierendensekretariat/fristen_termine.php,deadlines
+uni-fu-berlin,FU Berlin,,all,all,https://www.fu-berlin.de/studium/bewerbung/master/konsekutive-masterstudiengaenge/uni-assist/index.html,international_application
+uni-fu-berlin,FU Berlin,,all,all,https://www.fu-berlin.de/studium/bewerbung/bewerbungsfristen/index.html,deadlines
+uni-fu-berlin,FU Berlin,,all,all,https://www.fu-berlin.de/studium/international/studium_fu/deutschkenntnisse/index.html,language_page
+uni-hamburg,Universität Hamburg,,all,all,https://www.uni-hamburg.de/en/campuscenter/bewerbung/international.html,international_application
+uni-hannover,Leibniz Universität Hannover,,all,all,https://www.uni-hannover.de/studium/vor-dem-studium/bewerbung-zulassung/voraussetzungen-zum-studium/vorpruefungsdokumentation,international_application
+uni-heidelberg,Universität Heidelberg,,all,all,https://www.uni-heidelberg.de/en/study/management-of-studies/tuition-fees/tuition-fees-for-international-students,tuition_page
+uni-heidelberg,Universität Heidelberg,,all,all,https://www.uni-heidelberg.de/en/study/international-studies/language-requirements-for-international-students,language_page
+uni-hu-berlin,HU Berlin,,all,all,https://www.hu-berlin.de/en/study/before-your-studies/apply/deadlines,deadlines
+uni-ilmenau,TU Ilmenau,,all,all,https://www.tu-ilmenau.de/studium/im-studium/studienverlauf/administrative-guide/beitraege-und-gebuehren,tuition_page
+uni-ilmenau,TU Ilmenau,,all,all,https://www.tu-ilmenau.de/international/come-in/studium-mit-abschluss/bachelor-master/bewerbung-mit-auslaendischen-zeugnissen,international_application
+uni-ilmenau,TU Ilmenau,,all,all,https://www.tu-ilmenau.de/studium/im-studium/studienverlauf/administrative-guide/fristen-und-termine/bewerbungszeitraeume,deadlines
+uni-jena,Universität Jena,,all,all,https://www.uni-jena.de/unijenamedia/15265/bewerbungstermine-en.pdf,deadlines
+uni-kaiserslautern,RPTU Kaiserslautern-Landau,,all,all,https://rptu.de/international/master/prospective-students/application-admission/fees-finances/,tuition_page
+uni-kit,KIT Karlsruhe,,all,all,https://www.intl.kit.edu/istudies/12606.php,tuition_page
+uni-kit,KIT Karlsruhe,,all,all,https://www.intl.kit.edu/istudies/15207.php,deadlines
+uni-leipzig,Universität Leipzig,,all,all,https://www.uni-leipzig.de/international/studieren-an-der-universitaet-leipzig/bewerbung-und-studienvorbereitung/masterstudium,international_application
+uni-lmu,LMU München,,all,all,https://www.lmu.de/de/studium/internationale-vollzeit-studierende/studienbewerbung/,international_application
+uni-luebeck,Universität zu Lübeck,,all,all,https://www2.uni-luebeck.de/en/studieren/orientation-and-application/,deadlines
+uni-oldenburg,Universität Oldenburg,,all,all,https://uol.de/en/students/fees/financing-your-studies,tuition_page
+uni-oldenburg,Universität Oldenburg,,all,all,https://uol.de/studium/bewerben/bewerbungs-und-einschreibefristen?master&MasterLehramt,deadlines
+uni-osnabrueck,Universität Osnabrück,,all,all,https://www.uni-osnabrueck.de/studieren/kosten-stipendien-und-foerderung/kosten-des-studiums,tuition_page
+uni-osnabrueck,Universität Osnabrück,,all,all,https://www.uni-osnabrueck.de/studieren/internationals-welcome,international_application
+uni-osnabrueck,Universität Osnabrück,,all,all,https://www.uni-osnabrueck.de/en/studying/organization-of-studies/dates-and-deadlines,deadlines
+uni-passau,Universität Passau,,all,all,https://www.uni-passau.de/en/costs-funding/enrolment-fee,tuition_page
+uni-passau,Universität Passau,,all,all,https://www.uni-passau.de/en/international/coming-to-passau/coming-to-passau-as-degree-seeking-student,international_application
+uni-potsdam,Universität Potsdam,,all,all,https://www.uni-potsdam.de/de/studium/termine/uebersicht,deadlines
+uni-rostock,Universität Rostock,,all,all,https://www.uni-rostock.de/studium/internationale-studieninteressierte/studium-mit-abschluss/,international_application
+uni-siegen,Universität Siegen,,all,all,https://www.uni-siegen.de/en/semester-fee,tuition_page
+uni-siegen,Universität Siegen,,all,all,https://www.uni-siegen.de/en/starting/prospective-international-students,international_application
+uni-siegen,Universität Siegen,,all,all,https://www.uni-siegen.de/en/zsb/dates-and-deadlines,deadlines
+uni-stuttgart,Universität Stuttgart,,all,all,https://www.uni-stuttgart.de/studium/bewerbung/international-degree/bewerbung/,international_application
+uni-stuttgart,Universität Stuttgart,,all,all,https://www.uni-stuttgart.de/studium/bewerbung/international-degree/sprachvoraussetzungen/,language_page
+uni-trier,Universität Trier,,all,all,https://www.uni-trier.de/studium/bewerbung/fristen,deadlines
+uni-tuebingen,Universität Tübingen,,all,all,https://uni-tuebingen.de/studium/studienorganisation/beitraege-und-gebuehren/,tuition_page
+uni-tuebingen,Universität Tübingen,,all,all,https://uni-tuebingen.de/international/studierende-aus-dem-ausland/degree-seeking-students/individuelle-beratung/,international_application
+uni-tum,TU München,,all,all,https://www.tum.de/en/studies/fees/tuition,tuition_page
+uni-tum,TU München,,all,all,https://www.tum.de/en/studies/application/application-info-portal/dates-periods-and-deadlines,deadlines
+uni-ulm,Universität Ulm,,all,all,https://www.uni-ulm.de/studium/bewerbung-und-immatrikulation/studiengebuehren/,tuition_page

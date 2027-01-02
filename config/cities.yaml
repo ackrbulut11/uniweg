@@ -12,6 +12,55 @@ university_cities:
   Universität Kassel: Kassel
   Universität Würzburg: Würzburg
   Universität des Saarlandes: Saarbrücken
+  RWTH Aachen: Aachen
+  TU München: München
+  LMU München: München
+  KIT Karlsruhe: Karlsruhe
+  Universität Stuttgart: Stuttgart
+  FU Berlin: Berlin
+  HU Berlin: Berlin
+  Universität Potsdam: Potsdam
+  Universität Hamburg: Hamburg
+  TU Hamburg: Hamburg
+  Universität Bremen: Bremen
+  Universität Oldenburg: Oldenburg
+  Universität Osnabrück: Osnabrück
+  Leibniz Universität Hannover: Hannover
+  TU Braunschweig: Braunschweig
+  TU Clausthal: Clausthal
+  Universität Göttingen: Göttingen
+  Universität Kiel: Kiel
+  Universität zu Lübeck: Lübeck
+  Universität Rostock: Rostock
+  Universität Magdeburg: Magdeburg
+  Universität Halle: Halle
+  Universität Leipzig: Leipzig
+  TU Dresden: Dresden
+  TU Chemnitz: Chemnitz
+  Universität Jena: Jena
+  TU Ilmenau: Ilmenau
+  BTU Cottbus-Senftenberg: Cottbus
+  Universität Paderborn: Paderborn
+  Universität Münster: Münster
+  TU Dortmund: Dortmund
+  Ruhr-Universität Bochum: Bochum
+  Universität Duisburg-Essen: Essen
+  Universität Düsseldorf: Düsseldorf
+  Universität Bonn: Bonn
+  Universität Siegen: Siegen
+  Universität Trier: Trier
+  RPTU Kaiserslautern-Landau: Kaiserslautern
+  Universität Mainz: Mainz
+  Universität Marburg: Marburg
+  Universität Heidelberg: Heidelberg
+  Universität Mannheim: Mannheim
+  Universität Tübingen: Tübingen
+  Universität Freiburg: Freiburg
+  Universität Ulm: Ulm
+  Universität Augsburg: Augsburg
+  Universität Bamberg: Bamberg
+  Universität Passau: Passau
+  Universität Bayreuth: Bayreuth
 
 # Towns without a program are drawn as small squares.
 cities:
@@ -21,6 +70,7 @@ cities:
   Bayreuth: {lat: 49.95, lon: 11.58}
   Berlin: {lat: 52.52, lon: 13.4}
   Bielefeld: {lat: 52.02, lon: 8.53}
+  Bochum: {lat: 51.48, lon: 7.22}
   Bonn: {lat: 50.73, lon: 7.1}
   Braunschweig: {lat: 52.27, lon: 10.53}
   Bremen: {lat: 53.08, lon: 8.8}

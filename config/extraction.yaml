@@ -58,7 +58,8 @@ early_application:
   ask: >-
     Bachelor diploması henüz çıkmadan başvurulabiliyor mu ve bunun için en az kaç ECTS
     gerekiyor? Kaynak sayı yerine yalnızca yüzde ya da başka bir koşul yazıyorsa min_ects
-    boş kalsın, ambiguous=true yaz ve koşulu note'ta açıkla.
+    boş kalsın, ambiguous=true yaz ve koşulu note'ta açıkla. Bitmiş bir bachelor'dan istenen
+    AKTS ya da sonradan tamamlanacak eksik dersler bu alan değildir.
   sources: [application_page, regulations, admission_rules, faq, international_application]
 
 extra_exam:
