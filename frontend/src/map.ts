@@ -1,5 +1,5 @@
-// Places the town signs on the map. Signs that would overlap are pushed apart;
-// a line then leads from the sign to the town.
+// Places the town signs on the map: near the point of the town, but never over
+// another sign. A line leads from the sign to the point.
 
 export interface Town {
   name: string;
@@ -37,7 +37,8 @@ const EAST = 15.15;
 const NORTH = 55.05;
 const SOUTH = 47.2;
 const SHRINK = 0.6266; // a degree of longitude is shorter than one of latitude (cos 51.2°)
-const GAP = 4;
+const GAP = 6;
+const STEPS = 15; // places tried in each direction
 
 /** The function that turns coordinates into pixels, for a map of this width. */
 function projection(width: number) {
@@ -64,45 +65,60 @@ export function placeSigns(
   fontSize = 17,
 ): { boxes: SignBox[]; height: number } {
   const { height, point } = projection(width);
-  // x and y are the middle of the sign while it is being moved.
-  const signs = towns.map((town) => {
-    const [x, y] = point(town.lat, town.lon);
-    return {
-      name: town.name,
-      town: [x, y] as [number, number],
-      x,
-      y,
-      width: (town.name.length * 0.5 + 1.75) * fontSize + 14,
-      height: fontSize * 1.3 + 8,
-    };
-  });
+  // x and y are the middle of the sign.
+  const signs = towns.map((town) => ({
+    name: town.name,
+    town: point(town.lat, town.lon),
+    x: -width, // not placed yet
+    y: -height,
+    width: (town.name.length * 0.47 + 1.5) * fontSize + 12,
+    height: fontSize * 1.3 + 8,
+  }));
+  type Sign = (typeof signs)[number];
 
-  for (let round = 0; round < 1500; round++) {
-    let moved = false;
-    for (const [i, a] of signs.entries()) {
-      for (const b of signs.slice(i + 1)) {
-        const overX = (a.width + b.width) / 2 + GAP - Math.abs(b.x - a.x);
-        const overY = (a.height + b.height) / 2 + GAP - Math.abs(b.y - a.y);
-        if (overX <= 0 || overY <= 0) continue;
-        moved = true;
-        // Move both along the shorter way out.
-        if (overY <= overX) {
-          const shift = (overY / 2 + 0.1) * (b.y >= a.y ? 1 : -1);
-          a.y -= shift;
-          b.y += shift;
-        } else {
-          const shift = (overX / 2 + 0.1) * (b.x >= a.x ? 1 : -1);
-          a.x -= shift;
-          b.x += shift;
+  const isFree = (sign: Sign, x: number, y: number) =>
+    signs.every(
+      (other) =>
+        other === sign ||
+        Math.abs(other.x - x) >= (other.width + sign.width) / 2 + GAP ||
+        Math.abs(other.y - y) >= (other.height + sign.height) / 2 + GAP,
+    );
+
+  /** Lower is better: near the own point, if possible above it, and no point covered. */
+  function cost(sign: Sign, x: number, y: number) {
+    const [townX, townY] = sign.town;
+    const dx = Math.abs(townX - x);
+    const dy = Math.abs(townY - y);
+    const line = Math.hypot(Math.max(dx - sign.width / 2, 0), Math.max(dy - sign.height / 2, 0));
+    let total = line + dx / 4 + (y > townY ? 4 : 0);
+    for (const { town } of signs) {
+      const isCovered =
+        Math.abs(town[0] - x) < sign.width / 2 + GAP && Math.abs(town[1] - y) < sign.height / 2 + GAP;
+      if (isCovered) total += 60;
+    }
+    return total;
+  }
+
+  function place(sign: Sign) {
+    const { town, width: w, height: h } = sign;
+    let best = { x: town[0], y: town[1], cost: Infinity };
+    // Look further away only if there is no free place nearby.
+    for (let reach = 120; best.cost === Infinity && reach < 2 * height; reach *= 2) {
+      for (let dx = -reach; dx <= reach; dx += reach / STEPS) {
+        for (let dy = -reach; dy <= reach; dy += reach / STEPS) {
+          const x = Math.min(Math.max(town[0] + dx, w / 2), width - w / 2);
+          const y = Math.min(Math.max(town[1] + dy, h / 2), height - h / 2);
+          const own = cost(sign, x, y);
+          if (own < best.cost && isFree(sign, x, y)) best = { x, y, cost: own };
         }
       }
     }
-    for (const sign of signs) {
-      sign.x = Math.min(Math.max(sign.x, sign.width / 2), width - sign.width / 2);
-      sign.y = Math.min(Math.max(sign.y, sign.height / 2), height - sign.height / 2);
-    }
-    if (!moved) break;
+    sign.x = best.x;
+    sign.y = best.y;
   }
+
+  // In the second round a sign can use the gaps the others left.
+  for (let round = 0; round < 2; round++) signs.forEach(place);
 
   return {
     height,

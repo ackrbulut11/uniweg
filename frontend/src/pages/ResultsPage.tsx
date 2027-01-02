@@ -226,13 +226,15 @@ function ProgramRow(props: {
           {plate ?? t(program.is_example ? "ÖRNEK" : "Şehir yok")}
         </span>{" "}
         <span className="what">
-          <b>{program.program}</b> <span>{program.university}</span>{" "}
+          <span className="line">
+            <b>{program.program}</b> {days && <b className="when">{days}</b>}
+          </span>{" "}
+          <span className="line">
+            <span>{program.university}</span> <span className="when">{dateText(program)}</span>
+          </span>{" "}
           <span className="state">
-            <Dots checks={program.checks} /> {statusText(program)}
+            <Dots checks={program.checks} /> <span>{statusText(program)}</span>
           </span>
-        </span>{" "}
-        <span className="when">
-          {days && <b>{days}</b>} <span>{dateText(program)}</span>
         </span>
       </button>
     </li>

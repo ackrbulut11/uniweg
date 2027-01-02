@@ -148,3 +148,11 @@ Aşama A'da benim verdiğim kararlar. Katılmadığın varsa söyle, değiştiri
 - **Resmi alıntılar çevrilmez.** Çevrilseydi sayfadaki cümleyle karşılaştırılamazdı.
 - **"Türk notu" yerine GPA**, her zaman ölçeğiyle birlikte.
 - Ayrıntı: `docs/learning/15-question-history.md`, `docs/learning/16-languages.md`.
+
+## Tasarım incelemesi (2 Ocak 2027)
+
+- **Görünüm aynı kaldı, okunurluk düzeldi.** Eski ve yeni ekranlar Figma'da yan yana duruyor (taslak dosya, paylaşılmadı).
+- **Keşfet:** her sürgü ve sonucu aynı satırda; boş satır artık dolu satır kadar yer kaplamıyor.
+- **Harita:** tabela kendi şehrinin yanında durur, başka tabelayı ya da noktayı kapatmaz. Kırmızı çizgi adın arkasından geçer.
+- **Telefon:** dokunulan yerler en az 44 px. Haritadaki tabelalar 28 px kaldı; büyütülürse üst üste biniyorlar.
+- **Sınır:** 67 şehrin hepsinde program olursa telefonda tabelalar çakışır. O zaman yakınlaştırma ya da gruplama gerekir.
