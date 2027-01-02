@@ -232,6 +232,13 @@
 
 # Questions and answers
 "(bunun yerine şu da yeter: {others})": "(oder stattdessen: {others})"
+"{score} puanın altında {test} isteyen programlar": "Programme, die weniger als {score} Punkte im {test} verlangen"
+"En fazla {score} puan {test} isteyen programlar": "Programme, die höchstens {score} Punkte im {test} verlangen"
+"{score} puanın üstünde {test} isteyen programlar": "Programme, die mehr als {score} Punkte im {test} verlangen"
+"En az {score} puan {test} isteyen programlar": "Programme, die mindestens {score} Punkte im {test} verlangen"
+"onaylı değerler arasında yok": "unter den bestätigten Werten keine"
+"İngilizce belgesi istemeyenler": "Ohne Englischnachweis"
+"Onaylı {test} puanı olmadığı için listeye katılmayan program sayısı": "Anzahl der Programme, die ohne bestätigte Punktzahl im {test} nicht in der Liste stehen"
 "kontrol edilmedi": "nicht geprüft"
 "Model şu an cevap veremedi, yoğun olabilir. Biraz sonra tekrar dene.": "Das Modell konnte gerade nicht antworten, vielleicht ist es überlastet. Versuch es gleich noch einmal."
 "Bir dakikalık soru hakkı doldu. 1 dakika sonra tekrar dene.": "Das Kontingent für diese Minute ist aufgebraucht. Versuch es in 1 Minute noch einmal."

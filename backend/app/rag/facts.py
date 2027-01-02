@@ -22,13 +22,13 @@ def approved_facts(conn: Connection, question: str) -> list[Document]:
     scopes = [vars(target) for target in understood.targets] or [{}]
     rows = [row for scope in scopes for row in queries.list_shown_requirements(conn, **scope)]
     return [
-        _document(row, _alternatives(row, rows))
+        as_document(row, rows)
         for row in rows
-        if row["field"] in understood.fields and _is_usable(row)
+        if row["field"] in understood.fields and is_usable(row)
     ]
 
 
-def _is_usable(row: dict) -> bool:
+def is_usable(row: dict) -> bool:
     return row["review_status"] == "approved" and row["value"] is not None and not row["ambiguous"]
 
 
@@ -44,7 +44,7 @@ def _value(row: dict):
 def _alternatives(row: dict, rows: list[dict]) -> str:
     """The other side of an OR requirement. Without it the value would look mandatory."""
     others = [
-        f"{_label(other)}: {text.describe(*_value(other)) if _is_usable(other) else t('kontrol edilmedi')}"
+        f"{_label(other)}: {text.describe(*_value(other)) if is_usable(other) else t('kontrol edilmedi')}"
         for other in rows
         if row["alternative_group"]
         and other["program_id"] == row["program_id"]
@@ -56,7 +56,9 @@ def _alternatives(row: dict, rows: list[dict]) -> str:
     return " " + t("(bunun yerine şu da yeter: {others})", others=", ".join(others))
 
 
-def _document(row: dict, alternatives: str) -> Document:
+def as_document(row: dict, rows: list[dict]) -> Document:
+    """rows: the other requirements, among them the alternatives to this one."""
+    alternatives = _alternatives(row, rows)
     value_text = text.describe(*_value(row)) + alternatives
     return Document(
         page_content=f"{_label(row)}: {value_text}\nAlıntı: {row['quote']}",
@@ -69,6 +71,7 @@ def _document(row: dict, alternatives: str) -> Document:
             "is_example": row["is_example"],
             "fetched_at": row["checked_at"],
             "value_text": value_text,
+            "alternatives": alternatives,
             "quote": row["quote"],
             "field": row["field"],
             "value": _value(row),
