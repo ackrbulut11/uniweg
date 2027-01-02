@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { outlinePath, placeSigns, townPoint, type Town } from "./map";
+import { outlinePath, placeSigns, signFontSize, townPoint, type Town } from "./map";
 
 export interface TownSign extends Town {
   count: number; // 0: nothing here fits
@@ -31,7 +31,7 @@ function useWidth(initial: number) {
 
 export function GermanyMap({ signs, others, selected, onSelect }: Props) {
   const [ref, width] = useWidth(480);
-  const fontSize = width < 400 ? 15 : width < 600 ? 17 : 21;
+  const fontSize = signFontSize(signs.length, width);
   // Only the names and the width decide the places. A slider draws the map again at every step.
   const names = signs.map(({ name }) => name).join();
   const { boxes, height } = useMemo(() => placeSigns(signs, width, fontSize), [names, width]);
@@ -42,7 +42,7 @@ export function GermanyMap({ signs, others, selected, onSelect }: Props) {
         {others.map((town) => {
           const [x, y] = townPoint(town, width);
           return (
-            <rect key={town.name} x={x - 4} y={y - 4} width="8" height="8" rx="2">
+            <rect key={town.name} x={x - 3} y={y - 3} width="6" height="6" rx="1.5">
               <title>{town.name}</title>
             </rect>
           );
@@ -50,7 +50,7 @@ export function GermanyMap({ signs, others, selected, onSelect }: Props) {
         {boxes.map(({ name, town, left, top, width: w, height: h }) => (
           <g key={name}>
             <line x1={town[0]} y1={town[1]} x2={left + w / 2} y2={top + h / 2} />
-            <circle cx={town[0]} cy={town[1]} r="4" />
+            <circle cx={town[0]} cy={town[1]} r="3" />
           </g>
         ))}
       </svg>
