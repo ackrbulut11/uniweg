@@ -2,7 +2,7 @@ import pytest
 
 from app.catalog import load_catalog
 from app.rag.query import Target, load_search_config, understand
-from app.sources.source_list import load_sources
+from app.sources.source_list import SOURCES_CSV, load_sources
 
 
 def universities(question):
@@ -145,7 +145,8 @@ def test_listed_fields_exist():
 
 
 def test_every_listed_university_and_program_exists():
-    sources = [s for s in load_sources() if not s.is_university_wide]
+    listed = load_sources() + load_sources(SOURCES_CSV.parent / "pilot" / "sources.csv")
+    sources = [s for s in listed if not s.is_university_wide]
     config = load_search_config()
     assert set(config.universities) == {s.university for s in sources}
     for name, university in config.universities.items():

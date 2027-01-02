@@ -35,6 +35,114 @@ universities:
     names: [kassel]
   Universität des Saarlandes:
     names: [saarbrücken, saarbruecken, saarland]
+    programs:
+      saarbruecken-cs-doctorate: [doktora, phd, promotion, doctora, graduate school]
+      saarland-informatik: [master, yüksek lisans]
+  # The trial with 50 programs (data/pilot/).
+  RWTH Aachen:
+    names: [rwth, aachen]
+  TU München:
+    names: [tum, tu münchen, tu munich, technische universität münchen, technical university of munich]
+    city: [münchen, muenchen, munich, münih]
+  LMU München:
+    names: [lmu, ludwig-maximilian]
+    city: [münchen, muenchen, munich, münih]
+  KIT Karlsruhe:
+    names: [kit, karlsruhe]
+  Universität Stuttgart:
+    names: [stuttgart]
+  FU Berlin:
+    names: [fu berlin, freie universität]
+    city: [berlin]
+  HU Berlin:
+    names: [hu berlin, humboldt]
+    city: [berlin]
+  Universität Potsdam:
+    names: [potsdam]
+  Universität Hamburg:
+    names: [uni hamburg, universität hamburg, university of hamburg]
+    city: [hamburg]
+  TU Hamburg:
+    names: [tu hamburg, tuhh]
+    city: [hamburg]
+  Universität Bremen:
+    names: [bremen]
+  Universität Oldenburg:
+    names: [oldenburg]
+  Universität Osnabrück:
+    names: [osnabrück, osnabrueck]
+  Leibniz Universität Hannover:
+    names: [hannover, hanover]
+  TU Braunschweig:
+    names: [braunschweig]
+  TU Clausthal:
+    names: [clausthal]
+  Universität Göttingen:
+    names: [göttingen, goettingen]
+  Universität Kiel:
+    names: [kiel]
+  Universität zu Lübeck:
+    names: [lübeck, luebeck]
+  Universität Rostock:
+    names: [rostock]
+  Universität Magdeburg:
+    names: [magdeburg, ovgu]
+  Universität Halle:
+    names: [halle]
+  Universität Leipzig:
+    names: [leipzig]
+  TU Dresden:
+    names: [dresden]
+  TU Chemnitz:
+    names: [chemnitz]
+  Universität Jena:
+    names: [jena]
+  TU Ilmenau:
+    names: [ilmenau]
+  BTU Cottbus-Senftenberg:
+    names: [cottbus, btu]
+  Universität Paderborn:
+    names: [paderborn]
+  Universität Münster:
+    names: [münster, muenster]
+  TU Dortmund:
+    names: [dortmund]
+  Ruhr-Universität Bochum:
+    names: [bochum, rub]
+  Universität Duisburg-Essen:
+    names: [duisburg, uni-due, uni essen]
+  Universität Düsseldorf:
+    names: [düsseldorf, duesseldorf, hhu]
+  Universität Bonn:
+    names: [bonn]
+  Universität Siegen:
+    names: [siegen]
+  Universität Trier:
+    names: [trier]
+  RPTU Kaiserslautern-Landau:
+    names: [rptu, kaiserslautern]
+  Universität Mainz:
+    names: [mainz]
+  Universität Marburg:
+    names: [marburg]
+  Universität Heidelberg:
+    names: [heidelberg]
+  Universität Mannheim:
+    names: [mannheim]
+  Universität Tübingen:
+    names: [tübingen, tuebingen]
+  Universität Freiburg:
+    names: [freiburg]
+  Universität Ulm:
+    names: [ulm]
+  Universität Augsburg:
+    names: [augsburg]
+  Universität Bamberg:
+    names: [bamberg]
+  Universität Passau:
+    names: [passau]
+  Universität Bayreuth:
+    names: [bayreuth]
 
 # Names of our programs. If a university is named, they are not searched: they are on
 # each of its pages and would hide the topic of the question. "Machine learning" is left

@@ -1,0 +1,2528 @@
+{
+ "aachen-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    "Programın eğitim dili Almanca ve İngilizce olduğu için her iki dilde de yeterlilik belgesi istenmektedir, ancak sınav yönetmeliğine atıf yapıldığı için spesifik bir puan belirtilmemiştir."
+   ],
+   "german": [
+    "stored",
+    "Programın eğitim dili Almanca ve İngilizce olduğu için her iki dilde de yeterlilik belgesi istenmektedir, ancak sınav yönetmeliğine atıf yapıldığı için spesifik bir puan belirtilmemiştir."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ],
+   "availability": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 6.1,
+  "tokens": {
+   "input_tokens": 4526,
+   "output_tokens": 957
+  }
+ },
+ "bamberg-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    "Listede olmayan alanlar: application electives (at least 18 ECTS)."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 15 Mayıs."
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "stored",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    "Sadece Alman üniversitelerinden mezun olanlar için diploma sonradan sunulabilir, yabancı öğrenciler için bu imkan belirtilmemiştir."
+   ]
+  },
+  "seconds": 6.3,
+  "tokens": {
+   "input_tokens": 16886,
+   "output_tokens": 1039
+  }
+ },
+ "augsburg-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    ""
+   ],
+   "english": [
+    "stored",
+    "Kaynağa göre bunun yerine Almanca de yeterli olabilir; Almanca şartı okunamadı."
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: B2."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "stored",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    "Başvuru için en az %77 oranında AKTS tamamlanmış olmalıdır, sayısal bir ECTS sınırı belirtilmemiştir."
+   ],
+   "extra_exam": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 6.4,
+  "tokens": {
+   "input_tokens": 13845,
+   "output_tokens": 790
+  }
+ },
+ "bayreuth-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ],
+   "extra_exam": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 6.5,
+  "tokens": {
+   "input_tokens": 22048,
+   "output_tokens": 1155
+  }
+ },
+ "bochum-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 7, 100."
+   ],
+   "german": [
+    "absent",
+    ""
+   ],
+   "total_ects": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "subject_ects": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 1 Nisan."
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "uni_assist": [
+    "stored",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ],
+   "extra_exam": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 3.8,
+  "tokens": {
+   "input_tokens": 5325,
+   "output_tokens": 1115
+  }
+ },
+ "braunschweig-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: model alıntı vermedi."
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    "Başvuru için 180 AKTS'lik programlarda 143 AKTS, 210 AKTS'lik programlarda 167 AKTS şartı aranmaktadır."
+   ]
+  },
+  "seconds": 5.4,
+  "tokens": {
+   "input_tokens": 12663,
+   "output_tokens": 977
+  }
+ },
+ "bremen-informatik": {
+  "fields": {
+   "min_grade": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    "Listede olmayan alanlar: 35 CP mit Bezug auf weitere IT-nahe Inhalte."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 6.5,
+  "tokens": {
+   "input_tokens": 8872,
+   "output_tokens": 1300
+  }
+ },
+ "bonn-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    "Not sınırı yoktur ancak 2.5'ten daha iyi notlar seçim sürecinde puan kazandırır."
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    "Listede olmayan alanlar: Research thesis (12 ECTS)."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: model alıntı vermedi."
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: model alıntı vermedi."
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 8.0,
+  "tokens": {
+   "input_tokens": 81573,
+   "output_tokens": 1138
+  }
+ },
+ "clausthal-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "absent",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ]
+  },
+  "seconds": 3.4,
+  "tokens": {
+   "input_tokens": 3976,
+   "output_tokens": 498
+  }
+ },
+ "chemnitz-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 1 Nisan."
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 15 Temmuz."
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: uni-assist, VPD."
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ],
+   "availability": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 5.8,
+  "tokens": {
+   "input_tokens": 68031,
+   "output_tokens": 931
+  }
+ },
+ "duesseldorf-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    ""
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ]
+  },
+  "seconds": 3.5,
+  "tokens": {
+   "input_tokens": 4090,
+   "output_tokens": 796
+  }
+ },
+ "dresden-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "absent",
+    ""
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    "Listede olmayan alanlar: 25 ECTS in Programmierung, Software-Engineering, Mensch-Computer-Interaktion, Computergrafik, UX-Design und Web-Design."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ],
+   "early_application": [
+    "stored",
+    "Başvuru için diploma yerine %80 AKTS tamamlandığına dair belge yeterlidir."
+   ],
+   "extra_exam": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 4.5,
+  "tokens": {
+   "input_tokens": 7041,
+   "output_tokens": 1361
+  }
+ },
+ "cottbus-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 15 Şubat."
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: VPD."
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ]
+  },
+  "seconds": 100.3,
+  "tokens": {
+   "input_tokens": 21645,
+   "output_tokens": 679
+  }
+ },
+ "dortmund-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    "2.9 veya daha iyi bir not tavsiye edilmektedir, zorunlu bir alt sınır değildir."
+   ],
+   "english": [
+    "stored",
+    "İngilizce bilgisi sadece tavsiye edilmektedir, zorunlu bir belge istenmemektedir."
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "absent",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    "Diploma henüz çıkmadan başvuru için net bir ECTS sınırı belirtilmemiş, ancak dönem içinde kayıt imkanı bulunmaktadır."
+   ]
+  },
+  "seconds": 99.1,
+  "tokens": {
+   "input_tokens": 21314,
+   "output_tokens": 597
+  }
+ },
+ "duisburg-essen-informatik": {
+  "fields": {
+   "min_grade": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    "Kaynakta sabit bir son başvuru tarihi yerine, kayıt için son tarih (Vorlesungsende) belirtilmiştir."
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: VPD."
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ]
+  },
+  "seconds": 94.7,
+  "tokens": {
+   "input_tokens": 28965,
+   "output_tokens": 659
+  }
+ },
+ "halle-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "absent",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "absent",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ]
+  },
+  "seconds": 1.9,
+  "tokens": {
+   "input_tokens": 1515,
+   "output_tokens": 205
+  }
+ },
+ "goettingen-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    "İngilizce C1 seviyesi yeterlidir; B2 seviyesinde İngilizce ile birlikte DSH-2 seviyesinde Almanca da kabul edilmektedir."
+   ],
+   "german": [
+    "stored",
+    "Almanca zorunlu değildir, ancak İngilizce B2 seviyesinde ise DSH-2 seviyesinde Almanca gereklidir."
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    "Listede olmayan alanlar: Toplam 90 AKTS; 60 AKTS Informatik/Angewandte Informatik, 15 AKTS matematik/naturwissenschaftlich-technische Grundlagen, kalan 15 AKTS bu alanların herhangi birinden.."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "absent",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 4.2,
+  "tokens": {
+   "input_tokens": 22019,
+   "output_tokens": 818
+  }
+ },
+ "fu-berlin-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "stored",
+    ""
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ]
+  },
+  "seconds": 6.8,
+  "tokens": {
+   "input_tokens": 5603,
+   "output_tokens": 514
+  }
+ },
+ "freiburg-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    "Listede olmayan alanlar: theoretical computer science."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 100.2,
+  "tokens": {
+   "input_tokens": 4188,
+   "output_tokens": 1514
+  }
+ },
+ "hamburg-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    ""
+   ],
+   "english": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "stored",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 4.9,
+  "tokens": {
+   "input_tokens": 15349,
+   "output_tokens": 1066
+  }
+ },
+ "hannover-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    "Listede olmayan alanlar: 20 ECTS-LP in Vertiefung der Informatik."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "uni_assist": [
+    "stored",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 4.1,
+  "tokens": {
+   "input_tokens": 9214,
+   "output_tokens": 1314
+  }
+ },
+ "heidelberg-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 1 Şubat."
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 15 Mart."
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ]
+  },
+  "seconds": 3.3,
+  "tokens": {
+   "input_tokens": 8382,
+   "output_tokens": 667
+  }
+ },
+ "hu-berlin-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: VPD."
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 4.1,
+  "tokens": {
+   "input_tokens": 8047,
+   "output_tokens": 993
+  }
+ },
+ "ilmenau-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    "Not sınırı yoktur, ancak başvuru puanlama sistemine tabidir. 50 puanın altında kalanlar elenir, 50-70 puan arasındakiler için mülakat veya test süreci işletilebilir."
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "rejected",
+    "Değer alınmadı: model alıntı vermedi."
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: VPD."
+   ],
+   "early_application": [
+    "stored",
+    "Diploma henüz alınmamışsa, mezuniyetin master programının ilk dönemi içerisinde tamamlanacağı öngörülmelidir."
+   ],
+   "extra_exam": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ]
+  },
+  "seconds": 4.2,
+  "tokens": {
+   "input_tokens": 10185,
+   "output_tokens": 1123
+  }
+ },
+ "jena-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    "Notun düşük olması durumunda bir Zulassungskommission (kabul komisyonu) tarafından değerlendirme yapılacağı ve Einstufungstests (seviye tespit sınavları) uygulanabileceği belirtilmiştir."
+   ],
+   "english": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 4."
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ],
+   "extra_exam": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 4.5,
+  "tokens": {
+   "input_tokens": 17343,
+   "output_tokens": 932
+  }
+ },
+ "kiel-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "absent",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "absent",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ]
+  },
+  "seconds": 2.5,
+  "tokens": {
+   "input_tokens": 5707,
+   "output_tokens": 397
+  }
+ },
+ "kaiserslautern-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    ""
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 7.5,
+  "tokens": {
+   "input_tokens": 26941,
+   "output_tokens": 1319
+  }
+ },
+ "leipzig-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "absent",
+    ""
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    "Aynı alan birden fazla kez geçiyor."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ]
+  },
+  "seconds": 4.5,
+  "tokens": {
+   "input_tokens": 6525,
+   "output_tokens": 871
+  }
+ },
+ "kit-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    "Notun 3.0'dan düşük olması doğrudan eleme sebebi değildir; adaylar mülakat (Gespräch) yoluyla kabul edilebilir."
+   ],
+   "english": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: C1."
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    ""
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "uni_assist": [
+    "stored",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ],
+   "extra_exam": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 6.4,
+  "tokens": {
+   "input_tokens": 13680,
+   "output_tokens": 1416
+  }
+ },
+ "lmu-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    "İngilizce dil bilgisi şart koşulmuş ancak belirli bir sertifika veya puan düzeyi belirtilmemiştir."
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    "Alan şartı tek tek alanlara ayrılamadı. Belirli bir AKTS sayısı belirtilmemiş, sadece alan bazlı temel bilgi şartı koşulmuştur."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "stored",
+    "VPD şartı sadece lisans programları için belirtilmiştir, master için doğrudan fakülteye başvuru esastır."
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ],
+   "extra_exam": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ]
+  },
+  "seconds": 49.2,
+  "tokens": {
+   "input_tokens": 8717,
+   "output_tokens": 901
+  }
+ },
+ "mainz-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    "Listede olmayan alanlar: Informatik und des gewählten Schwerpunktfachs (Biologie, Mathematik, Meteorologie, Physik oder Wirtschaftswissenschaften)."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "absent",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ]
+  },
+  "seconds": 45.2,
+  "tokens": {
+   "input_tokens": 50803,
+   "output_tokens": 780
+  }
+ },
+ "luebeck-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "stored",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 47.1,
+  "tokens": {
+   "input_tokens": 16688,
+   "output_tokens": 850
+  }
+ },
+ "magdeburg-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    "Kaynak 'above-average' (ortalamanın üstünde) ifadesini kullanmaktadır, net bir sayısal not sınırı belirtilmemiştir."
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: model alıntı vermedi."
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ]
+  },
+  "seconds": 50.8,
+  "tokens": {
+   "input_tokens": 1882,
+   "output_tokens": 711
+  }
+ },
+ "mannheim-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: C1, C2."
+   ],
+   "german": [
+    "absent",
+    ""
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 5.8,
+  "tokens": {
+   "input_tokens": 30161,
+   "output_tokens": 1217
+  }
+ },
+ "muenster-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    ""
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ],
+   "availability": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 4.2,
+  "tokens": {
+   "input_tokens": 4951,
+   "output_tokens": 799
+  }
+ },
+ "marburg-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    "Diploma henüz çıkmadan başvuru yapılabilir ancak toplam kredinin en az %80'inin tamamlanmış olması gerekir."
+   ]
+  },
+  "seconds": 5.8,
+  "tokens": {
+   "input_tokens": 30397,
+   "output_tokens": 1604
+  }
+ },
+ "osnabrueck-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "rejected",
+    "Değer alınmadı: model alıntı vermedi."
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "absent",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 2.8,
+  "tokens": {
+   "input_tokens": 13178,
+   "output_tokens": 424
+  }
+ },
+ "oldenburg-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ],
+   "availability": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 3.5,
+  "tokens": {
+   "input_tokens": 91884,
+   "output_tokens": 672
+  }
+ },
+ "paderborn-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    "Not ortalaması 1.8'in altında olanlar için GRE/dMat sınavından muafiyet sağlanır; not ortalaması şartı doğrudan bir kabul/ret kriteri değil, sınav muafiyeti kriteridir."
+   ],
+   "english": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    ""
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ],
+   "extra_exam": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 1.8."
+   ]
+  },
+  "seconds": 5.3,
+  "tokens": {
+   "input_tokens": 11452,
+   "output_tokens": 1211
+  }
+ },
+ "passau-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    "2.7 not ortalamasının altında kalanlar, kendi dönemlerinde mezun olanların en iyi %70'i arasında olduklarını kanıtlayarak başvurabilirler."
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    "Alan şartı tek tek alanlara ayrılamadı."
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 5.3,
+  "tokens": {
+   "input_tokens": 15527,
+   "output_tokens": 1222
+  }
+ },
+ "siegen-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "absent",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ]
+  },
+  "seconds": 46.2,
+  "tokens": {
+   "input_tokens": 5618,
+   "output_tokens": 287
+  }
+ },
+ "saarland-informatik": {
+  "fields": {
+   "min_grade": [
+    "rejected",
+    "Değer alınmadı: değer boş."
+   ],
+   "english": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 7, 95."
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    "Diploma henüz çıkmadıysa güncel transkript ile başvuru yapılabilir, ancak belirli bir AKTS sınırı belirtilmemiştir."
+   ],
+   "extra_exam": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 47.6,
+  "tokens": {
+   "input_tokens": 6388,
+   "output_tokens": 918
+  }
+ },
+ "potsdam-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "absent",
+    ""
+   ],
+   "total_ects": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "subject_ects": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "absent",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ],
+   "extra_exam": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ]
+  },
+  "seconds": 52.3,
+  "tokens": {
+   "input_tokens": 5631,
+   "output_tokens": 717
+  }
+ },
+ "stuttgart-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    "İyi ile çok iyi arası bir başarı beklenmektedir ancak kesin bir sayısal not sınırı belirtilmemiştir."
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 4, 2, C1."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: model alıntı vermedi."
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: model alıntı vermedi."
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 3.7,
+  "tokens": {
+   "input_tokens": 6757,
+   "output_tokens": 780
+  }
+ },
+ "rostock-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "stored",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "absent",
+    ""
+   ],
+   "uni_assist": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: uni-assist, VPD."
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ],
+   "availability": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 52.6,
+  "tokens": {
+   "input_tokens": 34268,
+   "output_tokens": 724
+  }
+ },
+ "trier-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    "2,5 veya daha iyi not şarttır; 2,6 ile 2,9 arasındaki notlar için sınav komitesi bireysel değerlendirme yapar."
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    ""
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "rejected",
+    "Değer alınmadı: model alıntı vermedi."
+   ],
+   "application_deadline": [
+    "rejected",
+    "Değer alınmadı: model alıntı vermedi."
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "absent",
+    ""
+   ],
+   "availability": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 3.8,
+  "tokens": {
+   "input_tokens": 8389,
+   "output_tokens": 1005
+  }
+ },
+ "tuebingen-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    ""
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    "Alan şartı tek tek alanlara ayrılamadı. Kaynak belirli derslerin alınmış olması gerektiğini belirtiyor ancak bu dersler için bir AKTS alt sınırı vermiyor."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "absent",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 6.3,
+  "tokens": {
+   "input_tokens": 5696,
+   "output_tokens": 1045
+  }
+ },
+ "ulm-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    ""
+   ],
+   "english": [
+    "absent",
+    ""
+   ],
+   "german": [
+    "rejected",
+    "Değer alınmadı: değer bu alanın biçimine uymuyor."
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "absent",
+    ""
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 5.2,
+  "tokens": {
+   "input_tokens": 7133,
+   "output_tokens": 743
+  }
+ },
+ "tuhh-informatik": {
+  "fields": {
+   "min_grade": [
+    "absent",
+    ""
+   ],
+   "english": [
+    "rejected",
+    "Değer alınmadı: alıntıda geçmiyor: 90, 6,5."
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ],
+   "tuition_non_eu": [
+    "absent",
+    ""
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "absent",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    "Diploma henüz alınmadıysa, o ana kadar alınan derslerin not ortalaması ile başvuru yapılabilir. Ancak başvuru için gereken asgari AKTS miktarı belirtilmemiştir."
+   ],
+   "availability": [
+    "rejected",
+    "Değer alınmadı: alıntı kaynak metinde yok."
+   ]
+  },
+  "seconds": 7.1,
+  "tokens": {
+   "input_tokens": 33416,
+   "output_tokens": 965
+  }
+ },
+ "tum-informatik": {
+  "fields": {
+   "min_grade": [
+    "stored",
+    "Not tek başına bir eleme kriteri değildir; 41-50 puan arası adaylar ikinci aşamaya (mülakat/essay) alınır, 51 ve üzeri doğrudan kabul edilir."
+   ],
+   "english": [
+    "stored",
+    ""
+   ],
+   "german": [
+    "stored",
+    ""
+   ],
+   "total_ects": [
+    "absent",
+    ""
+   ],
+   "subject_ects": [
+    "stored",
+    ""
+   ],
+   "tuition_non_eu": [
+    "stored",
+    ""
+   ],
+   "application_start": [
+    "stored",
+    ""
+   ],
+   "application_deadline": [
+    "stored",
+    ""
+   ],
+   "uni_assist": [
+    "stored",
+    ""
+   ],
+   "early_application": [
+    "stored",
+    ""
+   ],
+   "extra_exam": [
+    "stored",
+    ""
+   ]
+  },
+  "seconds": 7.1,
+  "tokens": {
+   "input_tokens": 26968,
+   "output_tokens": 1161
+  }
+ }
+}
