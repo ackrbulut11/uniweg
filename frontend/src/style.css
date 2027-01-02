@@ -150,7 +150,10 @@ h3 { font-size: 21px; }
 .checks h4 { font-size: 17px; font-weight: 600; }
 
 /* Quotes */
-summary { padding: 6px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+summary { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; flex: none; width: 9px; height: 9px; margin: 0 3px 0 1px; border: solid; border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); transition: transform 0.2s ease-out; }
+details[open] > summary::before { transform: rotate(135deg); }
 blockquote { background: var(--box); border-radius: 8px; padding: 14px 16px; }
 blockquote + blockquote { margin-top: 8px; }
 blockquote p { white-space: pre-line; overflow-wrap: anywhere; }
@@ -173,6 +176,12 @@ textarea { display: block; padding: 10px 14px; resize: vertical; line-height: 1.
 .choices label, .check { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; cursor: pointer; }
 .choices label > span { font-weight: 600; font-size: 19px; }
 .choices input, .check input { width: 19px; height: 19px; flex: none; accent-color: var(--ink); transform: translateY(3px); }
+.check input { appearance: none; display: grid; place-content: center; margin: 0; border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); transition: background 0.15s; }
+.check input::before { content: ""; width: 11px; height: 11px; background: var(--sign); clip-path: polygon(12% 44%, 0 58%, 40% 96%, 100% 18%, 86% 6%, 38% 68%); transform: scale(0); transition: transform 0.2s ease-out; }
+.check input:checked { background: var(--ink); }
+.check input:checked::before { transform: scale(1); }
+@media (forced-colors: active) { .check input { appearance: auto; } }
+input[aria-invalid="true"]:not(:focus) { border-color: var(--red); } /* not while the number is still being typed */
 .converted { grid-column: 1 / -1; background: var(--sign); border: 2px solid var(--ink); border-radius: 6px; padding: 10px 14px; }
 .strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding: 20px 28px; border-radius: 12px; background: var(--ink); color: var(--paper); }
 .strip p b { font-size: 46px; line-height: 1; color: var(--sign); letter-spacing: -0.02em; }
@@ -263,9 +272,26 @@ input[type="range"] { display: block; width: 100%; height: 36px; margin: 0; acce
 .map .plate[aria-pressed="true"] { z-index: 1; box-shadow: 0 0 0 3px var(--ink); }
 .map .plate[aria-pressed="true"]:not(.shut) { background: var(--ink); color: var(--sign); }
 
+/* Short movements that point at a change. None of them carries information on its own. */
+.rolled { display: inline-block; animation: roll 0.25s ease-out; }
+@keyframes roll { from { opacity: 0; transform: translateY(0.45em); } }
+input[aria-invalid="true"]:not(:focus), .correction [role="alert"] { animation: shake 0.3s ease-in-out; }
+@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+.approval { width: 26px; height: 26px; margin-left: 8px; vertical-align: -7px; fill: var(--ink); stroke: none; }
+.approval path { fill: none; stroke: var(--sign); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.approval.drawn { animation: pop 0.2s ease-out; }
+.approval.drawn path { animation: draw 0.25s 0.1s ease-out backwards; }
+@keyframes pop { from { transform: scale(0.5); } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+.skeleton { animation: blink 0.9s ease-in-out infinite alternate; }
+.skeleton i { display: block; width: 60%; height: 22px; border-radius: 4px; background: var(--line); }
+.skeleton i + i { width: 85%; }
+.skeleton .tall { height: 110px; width: 100%; }
+
 /* Without movement, a part of the bar would look like a percentage: stripes over all of it. */
 @media (prefers-reduced-motion: reduce) {
-  .dot, .progress::before { animation: none; }
+  .dot, .progress::before, .rolled, .skeleton, .approval, .approval path, input[aria-invalid="true"], .correction [role="alert"] { animation: none !important; }
+  summary::before, .check input, .check input::before { transition: none; }
   .progress::before { width: 100%; background: repeating-linear-gradient(-45deg, var(--sign) 0 10px, var(--ink) 10px 14px); }
 }
 

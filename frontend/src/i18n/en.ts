@@ -155,9 +155,9 @@ export const en: Record<Text, Translation> = {
   "Ne sayılsın": "What to count",
   "Program say": "Count programmes",
   "Üniversite say": "Count universities",
-  "{count} program sana açık olabilir.": [
-    "{count} programme may be open to you.",
-    "{count} programmes may be open to you.",
+  "*{count}* program sana açık olabilir.": [
+    "*{count}* programme may be open to you.",
+    "*{count}* programmes may be open to you.",
   ],
   "Kayıtlı {count} {degree} programı şartlarına göre eleniyor.": [
     "{count} recorded programme ({degree}) is sifted by its requirements.",

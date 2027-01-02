@@ -232,6 +232,48 @@ test("approving sends the decision and shows the new status", async () => {
   expect((await screen.findByRole("status")).textContent).toContain("Onaylandı");
 });
 
+test("the review page shows that it loads, and marks only a new approval", async () => {
+  const old = { ...item, requirement_id: 8, field: "english", label: "İngilizce", review_status: "approved" };
+  let resolve!: (response: Response) => void;
+  const promise = new Promise<Response>((done) => (resolve = done));
+  vi.stubGlobal("fetch", (url: string) => {
+    if (url === "/api/review") return promise;
+    return Promise.resolve(
+      url === "/api/catalog" ? new Response(JSON.stringify(catalog)) : new Response(null, { status: 204 }),
+    );
+  });
+  render(
+    <MemoryRouter initialEntries={["/onay"]}>
+      <App />
+    </MemoryRouter>,
+  );
+  await screen.findByRole("heading", { name: "Onay" });
+  expect(screen.getByRole("status").textContent).toBe("Yükleniyor");
+  expect(document.querySelectorAll(".skeleton")).toHaveLength(2);
+
+  resolve(new Response(JSON.stringify([item, old])));
+  await userEvent.click(await screen.findByRole("button", { name: "Onayla" }));
+  await waitFor(() => expect(document.querySelector(".approval.drawn")).toBeTruthy());
+  expect(document.querySelector(".skeleton")).toBeNull();
+
+  await userEvent.click(screen.getByLabelText(/Onaylananları gizle/));
+  await userEvent.click(screen.getByRole("button", { name: /İngilizce.*Onaylandı/ }));
+  expect(document.querySelector(".approval")).toBeTruthy();
+  expect(document.querySelector(".approval.drawn")).toBeNull();
+});
+
+test("a grade that cannot be read is marked, an empty one is not", async () => {
+  localStorage.setItem("uniweg.profile", JSON.stringify({ degree: "master" }));
+  open("/", { "/api/rank": { german_grade: null, programs: [] } });
+  await userEvent.click(await screen.findByRole("button", { name: /^Lisans/ }));
+  const grade = screen.getByLabelText(/Not ortalaması/);
+  expect(grade.getAttribute("aria-invalid")).toBeNull();
+  await userEvent.type(grade, "abc");
+  expect(grade.getAttribute("aria-invalid")).toBe("true");
+  await userEvent.clear(grade);
+  expect(grade.getAttribute("aria-invalid")).toBeNull();
+});
+
 test("a wrong value can be corrected with a new quote", async () => {
   const sent = open("/onay", { "/api/review": [item] });
   await userEvent.click(await screen.findByText("Değeri düzelt"));
