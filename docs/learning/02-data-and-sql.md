@@ -29,9 +29,3 @@ Değerler sorguya `%s` ile gider; psycopg metni ve değeri PostgreSQL'e ayrı yo
 ## Alternatifi
 
 SQLAlchemy + Alembic. Büyük ekipte ilişki yönetimini kolaylaştırır. Burada sorgu sayısı az ve vektör araması zaten düz SQL istiyor.
-
-## Mülakatta sorulabilir
-
-- Connection pool neden var? (Her istekte yeni bağlantı açmak pahalı; PostgreSQL'de her bağlantı ayrı bir process.)
-- JSONB yerine her alana sütun açsaydın ne olurdu?
-- `WHERE superseded_at IS NULL` koşullu unique index ne sağlıyor?

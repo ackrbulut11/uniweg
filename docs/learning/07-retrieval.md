@@ -117,14 +117,6 @@ Süreler 1297 parçayla ölçüldü, bütün sorgu veritabanında yaklaşık 4 m
 - **Reranker:** ilk 30'u ikinci bir modelle yeniden sıralamak. CPU'da yavaş; karşılaştırma soruları düzelmezse denenebilir.
 - **Daha büyük embedding modeli:** e5-small küçük bir model, Türkçe-Almanca eşleşmede zayıf kalan yer burası olabilir.
 
-## Mülakatta sorulabilir
-
-- **Neden yalnızca vektör araması değil?** Kontrol setinde tek başına 11/24, kelime aramasıyla 17/24.
-- **RRF neden puanları toplamıyor?** İki puanın ölçeği farklı; normalleştirmek her sorguda başka davranır. Sıra her zaman karşılaştırılabilir.
-- **Ayar setinde 22, kontrolde 17. Hangisini söylersin?** 17. Ayar setine bakarak karar verdik, yani o sayı kendi sorularımıza uydu.
-- **HNSW neden yok?** Yaklaşık arama hız için doğruluktan verir. 3 ms'lik sorguda kazanacak bir şey yok.
-- **Sözlük genişledikçe ne olur?** Elle bakım ister ve iki anlamlı kelimeler yanlış eşleşebilir ("not" hem puan hem İngilizce bir kelime).
-
 ## Almanca ve İngilizce sorular (2 Ocak 2027)
 
 `config/search.yaml` içindeki sözlük artık üç dilde. Ayrı listeler yapmadım, çünkü site Almanca açılıyor ve Almanca ekranda Türkçe soru yazan da olacak.

@@ -97,10 +97,3 @@ Kota dolarsa komutlar sunucunun istediği süre kadar bekler, en çok 3 kez dene
 ## Ölçerken bulunan hata
 
 Yönetmeliklerde cümle numarası cümleye yapışık yazılıyor: "2Die Sprachkenntnisse sind nachzuweisen". Alıntı kontrolü baştaki rakam yüzünden doğru alıntıyı reddediyordu. Kaynaklarda böyle 332 yer var; düzeltilmeseydi Gemini'nin yönetmeliklerden aldığı birçok doğru değer boşuna atılacaktı.
-
-## Mülakatta sorulabilir
-
-- **Neden 12 soru saklı?** Ayarları gördüğümüz sorulara göre yaparız. Hiç görmediğimiz sorular, sistemin yeni bir kullanıcıda nasıl çalışacağını söyler.
-- **B6'da %71, burada %66. Hangisi doğru?** İkisi de küçük bir örnek; 24 ve 32 soruda birkaç soruluk fark tesadüf olabilir. Yeni set çelişkili soruları da içerdiği için daha zor.
-- **LLM hakeme neden güveniyorsun?** Tek başına güvenmiyorum. 20 cevabı insan da puanlıyor; anlaşma düşükse hakemin sayısı kullanılmaz.
-- **Recall@30 ile Hit@5 arasındaki fark ne anlatır?** Yüksek recall, düşük Hit@5: sorun bulmakta değil, sıralamada.

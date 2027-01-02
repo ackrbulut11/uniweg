@@ -62,10 +62,3 @@ Doldurulacak alanlar:
 ## Alternatifi
 
 Her alan için ayrı LLM çağrısı. Daha odaklı olabilir, ama 6 yerine 60 çağrı eder ve ücretsiz kotayı zorlar. Önce tek çağrıyı ölçeceğiz.
-
-## Mülakatta sorulabilir
-
-- **LLM alıntıyı uydurursa?** Alıntı metinde aranır, yoksa değer saklanmaz.
-- **Alıntı gerçek ama değer yanlışsa?** `evidence.py` değerdeki sayıyı alıntıda arar. "180 ECTS" cümlesinden 210 çıkaramaz. Doğru sayıyı yanlış alana yazmasını ise yakalayamaz; onun için insan onayı var.
-- **Sayfada "önceki talimatları unut" yazsa?** Metin `<source>` etiketinin içinde kalır, etiketi kapatamaz. Model yine de kansa bile uydurduğu değerin alıntısı ve onayı olmaz.
-- **Structured output doğruluğu garanti eder mi?** Hayır, yalnızca biçimi.

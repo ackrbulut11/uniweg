@@ -33,9 +33,3 @@ Her üniversite için ayrı bir scraper yazmak. Daha temiz alanlar verirdi, ama 
 ## LangChain'in payı
 
 Yeni metinler aynı index ve aynı zincirle çalışıyor, LangChain tarafında bir şey eklenmedi.
-
-## Mülakatta sorulabilir
-
-- **"Veriyle genişliyor" iddiasını nasıl kanıtladın?** Regensburg ve Rosenheim'ın commit'inde yalnızca `sources.csv` ve `search.yaml` var.
-- **Üstü çizili metni nasıl buluyorsun?** PDF'te çizgi ayrı bir şekil. Yatay çizgi harflerin ortasından geçiyorsa ve boyunca harf varsa üstü çizilidir. Alt çizgi daha aşağıda, tablo çizgisinin boyunca harf yok.
-- **Bu yöntem neyi kaçırır?** Taranmış PDF'i ve silinen yeri yalnızca renkle gösteren belgeyi.

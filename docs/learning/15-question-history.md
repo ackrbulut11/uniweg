@@ -15,11 +15,4 @@ Soru ve cevap sayfanın kendi state'inde duruyordu. React, sayfadan çıkınca o
 
 ## Günlük hak
 
-Gemini'nin ücretsiz katmanı günde 20 istek veriyor. Hak bitince Google bir bekleme süresi döndürür. `read_quota()` günlük hakkı dakikalık haktan ayırır, ekranda "yaklaşık 9 saat sonra" gibi bir cümle çıkar. Aynı soru yeniden yazılırsa istek gitmez, kayıtlı cevap açılır.
-
-## Mülakatta sorulabilir
-
-- **Neden veritabanına kaydedilmiyor?** Hesap yok ve soru kişisel olabilir. Tarayıcıda kalması, saklamadığımız veriyi korumak zorunda kalmamak demek.
-- **Kayıtlı cevap eskimez mi?** Eskiyebilir. Bu yüzden sorulduğu tarih yazar ve "Yeniden sor" düğmesi vardır.
-- **localStorage dolarsa?** En eski kayıtlar silinip yeniden denenir. Tarayıcı kaydetmeye izin vermiyorsa uygulama kayıtsız çalışır.
-- **Hata neden ayrıntısız loglanıyor?** Sağlayıcının hata metni soruyu tekrar edebilir. Yalnızca hatanın türü yazılır.
+Gemini'nin ücretsiz katmanında günlük istek sınırı var (`gemini-3.8-flash` için günde 20'ydi). Hak bitince Google bir bekleme süresi döndürür. `read_quota()` günlük hakkı dakikalık haktan ayırır, ekranda "yaklaşık 9 saat sonra" gibi bir cümle çıkar. Aynı soru yeniden yazılırsa istek gitmez, kayıtlı cevap açılır.
