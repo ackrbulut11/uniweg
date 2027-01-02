@@ -189,7 +189,13 @@ export function ProfilePage({ catalog, profile, setProfile }: Props) {
     >
       <section className="card">
         <h2>{labels[current]}</h2>
-        <TopicForm topic={current} catalog={catalog} profile={profile} setProfile={setProfile} />
+        <TopicForm
+          topic={current}
+          catalog={catalog}
+          profile={profile}
+          setProfile={setProfile}
+          problems={problems}
+        />
         {problems.length > 0 && (
           <p className="notice" role="status">
             {t("Şunlar okunamadı, sıralamada kullanılmaz: {problems}.", {
@@ -232,13 +238,23 @@ export function ProfilePage({ catalog, profile, setProfile }: Props) {
   );
 }
 
-function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Topic }) {
+interface TopicProps extends Props {
+  topic: Topic;
+  problems: string[];
+}
+
+function TopicForm({ topic, catalog, profile, setProfile, problems }: TopicProps) {
   const set = (change: Partial<ProfileForm>) => setProfile((p) => ({ ...p, ...change }));
-  const text = (key: keyof ProfileForm, label: string, numeric = false) => (
+  // An empty field is not marked, it may just not be filled in yet.
+  const isUnread = (problem: string, value: string) =>
+    (value.trim() !== "" && problems.includes(problem)) || undefined;
+  /** problem: for a number, how toApiProfile names the field when it cannot be read. */
+  const text = (key: keyof ProfileForm, label: string, problem?: string) => (
     <Field label={label}>
       <input
         value={profile[key] as string}
-        inputMode={numeric ? "decimal" : undefined}
+        inputMode={problem ? "decimal" : undefined}
+        aria-invalid={problem ? isUnread(problem, profile[key] as string) : undefined}
         onChange={(e) => set({ [key]: e.target.value })}
       />
     </Field>
@@ -284,6 +300,7 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
           <input
             value={grade.value}
             inputMode="decimal"
+            aria-invalid={isUnread(t("Not ortalaması veya not sistemi"), grade.value)}
             onChange={(e) => setGrade({ value: e.target.value })}
           />
         </Field>
@@ -426,7 +443,7 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
           {profile.englishTest === "cefr" && choice("englishLevel", t("Seviye"), levels)}
           {profile.englishTest !== "" &&
             profile.englishTest !== "cefr" &&
-            text("englishScore", t("Toplam puan"), true)}
+            text("englishScore", t("Toplam puan"), t("İngilizce puanı"))}
         </div>
       );
 
@@ -440,6 +457,10 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
                 <input
                   inputMode="numeric"
                   value={profile.subjectEcts[area] ?? ""}
+                  aria-invalid={isUnread(
+                    t("{area} AKTS", { area: label }),
+                    profile.subjectEcts[area] ?? "",
+                  )}
                   onChange={(e) =>
                     set({ subjectEcts: { ...profile.subjectEcts, [area]: e.target.value } })
                   }
@@ -472,7 +493,7 @@ function TopicForm({ topic, catalog, profile, setProfile }: Props & { topic: Top
 }
 
 interface EducationProps extends Props {
-  text: (key: keyof ProfileForm, label: string, numeric?: boolean) => React.ReactNode;
+  text: (key: keyof ProfileForm, label: string, problem?: string) => React.ReactNode;
   select: (key: keyof ProfileForm, label: string, options: [string, string][]) => React.ReactNode;
   choice: (key: keyof ProfileForm, label: string, options: [string, string][]) => React.ReactNode;
   gradeInputs: (label: string) => React.ReactNode;
@@ -510,9 +531,10 @@ function MasterEducation(props: EducationProps) {
         </>
       )}
       {gradeInputs(t("Not ortalaması (GPA)"))}
-      {text("totalEcts", t("Mezuniyette toplam AKTS"), true)}
+      {text("totalEcts", t("Mezuniyette toplam AKTS"), t("Toplam AKTS"))}
       {choice("degreeCompleted", t("Mezun oldun mu?"), yesNo)}
-      {profile.degreeCompleted !== "yes" && text("currentEcts", t("Şu ana kadar aldığın AKTS"), true)}
+      {profile.degreeCompleted !== "yes" &&
+        text("currentEcts", t("Şu ana kadar aldığın AKTS"), t("Şu anki AKTS"))}
     </div>
   );
 }

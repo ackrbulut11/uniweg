@@ -58,18 +58,50 @@ function Correction({ item, onSaved }: { item: ReviewItem; onSaved: () => Promis
   );
 }
 
+/** Grey shapes in the places of the list and the value, until they are loaded. */
+function ListSkeleton() {
+  return (
+    <>
+      <p className="sr-only" role="status">
+        {t("Yükleniyor")}
+      </p>
+      <div className="rows skeleton" aria-hidden="true">
+        {Array.from({ length: 6 }, (_, i) => (
+          <div key={i} className="way">
+            <i />
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function ValueSkeleton() {
+  return (
+    <div className="card skeleton" aria-hidden="true">
+      <i />
+      <i />
+      <i className="tall" />
+    </div>
+  );
+}
+
 export function ReviewPage() {
-  const [items, setItems] = useState<ReviewItem[]>([]);
+  const [loaded, setItems] = useState<ReviewItem[] | null>(null);
+  const items = loaded ?? [];
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [hideApproved, setHideApproved] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const isLoading = loaded === null && error === null;
+  // Only a decision made right now draws its check mark, an old one just shows it.
+  const [justApproved, setJustApproved] = useState<number | null>(null);
 
   const language = currentLanguage(); // the values contain texts, so a new language loads them again
   useEffect(() => {
     let outdated = false;
     api.review().then(
-      (loaded) => {
-        if (!outdated) setItems(loaded);
+      (fresh) => {
+        if (!outdated) setItems(fresh);
       },
       (e: Error) => {
         if (!outdated) setError(e.message);
@@ -96,6 +128,7 @@ export function ReviewPage() {
       (i) => i.program_id === corrected.program_id && i.field === corrected.field,
     );
     setSelectedId(same?.requirement_id ?? null);
+    setJustApproved(same?.requirement_id ?? null);
   }
 
   async function decide(item: ReviewItem, review_status: ReviewStatus) {
@@ -104,8 +137,9 @@ export function ReviewPage() {
       await api.decide(item.requirement_id, review_status);
       // Stay on this item, so the result of the click is visible.
       setSelectedId(item.requirement_id);
+      setJustApproved(review_status === "approved" ? item.requirement_id : null);
       setItems((all) =>
-        all.map((i) => (i.requirement_id === item.requirement_id ? { ...i, review_status } : i)),
+        (all ?? []).map((i) => (i.requirement_id === item.requirement_id ? { ...i, review_status } : i)),
       );
     } catch (e) {
       setError((e as Error).message);
@@ -117,6 +151,7 @@ export function ReviewPage() {
       left={
         <>
           <h1>{t("Onay")}</h1>
+          {isLoading && <ListSkeleton />}
           {items.length > 0 && (
             <>
               <p className="lead">
@@ -152,6 +187,7 @@ export function ReviewPage() {
                       selected={item === selected}
                       onSelect={() => {
                         setSelectedId(item.requirement_id);
+                        setJustApproved(null);
                         showDetail();
                       }}
                     />
@@ -164,6 +200,7 @@ export function ReviewPage() {
       }
     >
       {error && <p role="alert">{error}</p>}
+      {isLoading && <ValueSkeleton />}
       {selected && (
         <section className="card">
           <h2>{selected.label}</h2>
@@ -198,6 +235,16 @@ export function ReviewPage() {
               text={t("Durumu: *{status}*", { status: t(REVIEW_LABELS[selected.review_status]) })}
               part={(status) => <strong>{status}</strong>}
             />
+            {selected.review_status === "approved" && (
+              <svg
+                className={selected.requirement_id === justApproved ? "approval drawn" : "approval"}
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="11" />
+                <path d="m6.5 12.5 3.8 3.8 7.2-8" pathLength="1" />
+              </svg>
+            )}
           </p>
           <div className="buttons">
             <button

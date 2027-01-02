@@ -158,7 +158,19 @@ export function ExplorePage({ catalog, profile, trial, setTrial }: Props) {
   return (
     <Page>
       <h1>
-        {results ? t("{count} program sana açık olabilir.", { count: open.length }) : t("Keşfet")}
+        {results ? (
+          <Sentence
+            text={t("*{count}* program sana açık olabilir.", { count: open.length })}
+            // The key makes a new element of every new number, so it rolls in again.
+            part={(number) => (
+              <span key={number} className="rolled">
+                {number}
+              </span>
+            )}
+          />
+        ) : (
+          t("Keşfet")
+        )}
       </h1>
       <p className="lead">
         {results &&

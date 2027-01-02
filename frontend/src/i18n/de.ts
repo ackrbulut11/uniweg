@@ -157,9 +157,9 @@ export const de = {
   "Ne sayılsın": "Was gezählt wird",
   "Program say": "Programme zählen",
   "Üniversite say": "Hochschulen zählen",
-  "{count} program sana açık olabilir.": [
-    "{count} Programm könnte für dich offen sein.",
-    "{count} Programme könnten für dich offen sein.",
+  "*{count}* program sana açık olabilir.": [
+    "*{count}* Programm könnte für dich offen sein.",
+    "*{count}* Programme könnten für dich offen sein.",
   ],
   "Kayıtlı {count} {degree} programı şartlarına göre eleniyor.": [
     "{count} erfasstes Programm ({degree}) wird nach seinen Voraussetzungen gesiebt.",
