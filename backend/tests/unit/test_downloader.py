@@ -231,3 +231,15 @@ def test_each_request_opens_its_own_connection():
         server.server_close()
     assert len(connections) == 2  # robots.txt and the page
     assert len(set(connections)) == 2
+
+
+def test_header_with_a_letter_outside_ascii_is_accepted():
+    answer = httpx.Response(
+        200,
+        content=b"<html>ok</html>",
+        headers=[
+            (b"content-type", b"text/html"),
+            (b"content-disposition", 'inline; filename="Ä.html"'.encode("latin-1")),
+        ],
+    )
+    assert web(page=answer).get().content == b"<html>ok</html>"

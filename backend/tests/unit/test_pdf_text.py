@@ -154,3 +154,8 @@ def test_struck_through_text_is_no_longer_valid_and_left_out():
     text = pdf_to_text(bytes(pdf.output()))
     assert "Nachzuweisen sind 180 ECTS in Informatik" in text
     assert text.endswith("b")
+
+
+def test_empty_page_is_accepted():
+    text = pdf_to_text(make_pdf([FILLER * 3, "Erste Regel"], [], [FILLER * 3, "Zweite Regel"]))
+    assert "Erste Regel" in text and "Zweite Regel" in text

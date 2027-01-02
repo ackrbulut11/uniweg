@@ -160,15 +160,9 @@ uv run python -m app.evaluation.answers
 
 Sıralama: 40 uydurma profilde, şartı tutmayan 66 eşleşmenin hiçbiri "tutuyor" çıkmadı. Bu, kuralların kontrolü; çıkarılan değerlerin değil.
 
-**Cevaplar** (`gemini-3.1-flash-lite`, 2 Ocak 2027, tek çalıştırma, 38 soru):
+**Cevaplar** (`gemini-3.1-flash-lite`, 38 soru, tek çalıştırma): sayfalarda cevabı olan 32 sorunun 26'sı doğru, 5'i eksik, 1'i yanlış. Cevabı olmayan 6 sorunun 5'inde "bulamadım" diyor, birinde öğrenim ücreti yerine uni-assist ücretini veriyor.
 
-| Ölçüm | Sonuç |
-|---|---|
-| Cümleyi kaynak destekliyor (LLM hakem) | 64/69 |
-| Cevap sayfalarda yok → "bulamadım" | 6/6 |
-| Cevap varken "bulamadım" | 1/32 |
-
-Hakem cevabı yazan modelin aynısı, o yüzden ilk satır iyimser olabilir. Cevaplar bir de Claude tarafından beklenen cevaplarla karşılaştırıldı: 32 sorunun 23'ü doğru, 5'i eksik, 3'ü yanıltıcı, 1'i bulunamadı. Yanıltıcı olanlar bir koşulu ya da çelişen ikinci kaynağı atlıyor. Sorular taslak, bir insan henüz puanlamadı. Bu ölçümden sonra cevaplar kısaltıldı; yeni hali bu sorularla yeniden ölçülmedi.
+Cevapları beklenenlerle Claude karşılaştırdı, bir insan henüz puanlamadı. Sorular taslak ve prompt bu sorulara bakılarak düzeltildi; o yüzden yeni sorularda sonuç daha düşük çıkabilir. Ayrılan 12 soru henüz kullanılmadı. Bir önceki sürümde LLM hakem 52 cümlenin 47'sini kaynağa uygun buldu (hakem aynı model).
 
 ## Bu sürümde olmayanlar
 

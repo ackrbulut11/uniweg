@@ -13,7 +13,7 @@ export const EXAMPLE_QUESTIONS: Text[] = [
 const SLOW_SECONDS = 20;
 
 const CITATION = String.raw`\[\d+(?:\s*,\s*\d+)*\]`;
-const CITATIONS = new RegExp(String.raw`\s*${CITATION}(?:\s*,?\s*${CITATION})*`, "g");
+const CITATIONS = new RegExp(String.raw`\s*${CITATION}(?:\s*(?:,|ve|und|and)?\s*${CITATION})*`, "g");
 
 /** The backend checks each sentence by its source numbers. The reader sees the sources below. */
 const withoutCitations = (text: string) => text.replace(CITATIONS, "");
