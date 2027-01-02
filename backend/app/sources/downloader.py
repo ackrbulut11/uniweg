@@ -147,5 +147,6 @@ class Downloader:
         finally:
             self._last_request = self._clock()
         # iter_bytes() has already unpacked gzip, so the encoding header must go.
-        headers = [(k, v) for k, v in response.headers.items() if k != "content-encoding"]
+        # Raw bytes, because some servers send letters such as "Ä" in a header.
+        headers = [(k, v) for k, v in response.headers.raw if k.lower() != b"content-encoding"]
         return httpx.Response(response.status_code, headers=headers, content=b"".join(chunks))

@@ -127,7 +127,8 @@ def _mark_headings(page: str) -> str:
     lines, previous = [], ""
     source = [line.strip() for line in page.splitlines()]
     width = max((len(line) for line in source if not line.startswith("|")), default=0)
-    for text, following in zip(source, [*source[1:], ""], strict=True):
+    # Not strict: an empty page has no lines at all.
+    for text, following in zip(source, [*source[1:], ""], strict=False):
         line = text
         # A title can wrap in the table of contents; the dots are then on its second line.
         is_table_of_contents = _TABLE_OF_CONTENTS.search(text) or _TABLE_OF_CONTENTS.search(

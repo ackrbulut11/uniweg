@@ -144,7 +144,42 @@ PASSAGE = Document(
         "value": ("text", None),
     },
 )
-TURKISH_PROMPT_SHA256 = "cfccd76281a3715238622649aa1dac5e65e551b055c098bf55b2d810a7b91a71"
+
+
+def _ask_with(*replies):
+    """The answer of a model that gives these replies, and the prompts it got."""
+    replies, prompts = list(replies), []
+
+    def reply(prompt):
+        prompts.append(prompt.to_messages())
+        text = replies.pop(0)
+        if isinstance(text, Exception):
+            raise text
+        return AIMessage(text)
+
+    passage = PASSAGE.model_copy(update={"page_content": "TOEFL 80"})
+    chat = ChatModel(RunnableLambda(reply), is_fake=True)
+    return ask("88 yeter mi?", RunnableLambda(lambda _: []), chat, lambda _: [passage]), prompts
+
+
+def test_a_refused_sentence_is_written_again_once():
+    answer, prompts = _ask_with("80 gerekir, 88 yeter. [1]", "En az 80 gerekir. [1]")
+    assert answer.answer == "En az 80 gerekir. [1]"
+    assert answer.removed_claims == 0
+    assert "80 gerekir, 88 yeter. [1]" in prompts[1][-2].content
+    # A good answer and "not found" cost one request.
+    assert len(_ask_with("En az 80 gerekir. [1]")[1]) == 1
+    assert len(_ask_with("BULUNAMADI")[1]) == 1
+
+
+@pytest.mark.parametrize("second", ["BULUNAMADI", "88 yeter. [1]", RuntimeError("quota")])
+def test_a_second_try_never_makes_the_answer_worse(second):
+    answer, prompts = _ask_with("En az 80 gerekir. [1]\n88 yeter. [1]", second)
+    assert answer.answer == "En az 80 gerekir. [1]"
+    assert len(prompts) == 2
+
+
+TURKISH_PROMPT_SHA256 = "49e33c9d045a794bbc701d761d6b0a98cd73d28dbacb2dd0dce6ec228770e34a"
 
 
 def test_turkish_prompt_changes_only_on_purpose():
